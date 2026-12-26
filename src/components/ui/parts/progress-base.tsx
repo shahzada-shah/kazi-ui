@@ -3,18 +3,20 @@
 import { useId, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { look } from "@/lib/look";
-import { buttonColors, Count, Stack, useStill } from "./button-parts";
+import { buttonColors, Count, fact, Stack, useStill } from "./button-parts";
 import { readPace } from "./choice-parts";
 import type { ProgressBaseProps } from "./progress-props";
 
-const bars = { small: "[--thick:0.25rem]", medium: "[--thick:0.5rem]", large: "[--thick:0.75rem]" };
+const bars = { small: "[--thick:0.125rem]", medium: "[--thick:0.375rem]", large: "[--thick:0.625rem]" };
 const rings = { small: 32, medium: 56, large: 96 };
 
-export function ProgressBase({ value, max = 1, label, hint, shows = "percent", variant = "bar", size = "medium", steps, state = "running", fillMotion = "glide", fillSpeed = "slow", locale = "en-US", accent, theme, motion, corners, className, style, id, bar, side, ...props }: ProgressBaseProps & {
+export function ProgressBase({ value, max = 1, label, hint, shows = "percent", variant = "bar", size = "medium", steps, state = "running", fillMotion = "glide", fillSpeed = "slow", locale = "en-US", accent, theme, motion, corners, className, style, id, bar, side, piece, ...props }: ProgressBaseProps & {
   /** Drawn in place of the filled part. */
   bar?: ReactNode;
   /** Shown before the number at the end. */
   side?: ReactNode;
+  /** Shapes each piece of the bar, in place of its round ends. */
+  piece?: CSSProperties;
 }) {
   const own = useId();
   const base = id ?? own;
@@ -49,7 +51,7 @@ export function ProgressBase({ value, max = 1, label, hint, shows = "percent", v
 
   if (variant === "ring") {
     const across = rings[size];
-    const thick = size === "small" ? 3 : size === "medium" ? 4 : 6;
+    const thick = size === "small" ? 2.5 : size === "medium" ? 3 : 4;
     const radius = (across - thick) / 2;
     return (
       <div {...frame} className={cn("inline-flex min-w-0 items-center gap-3 text-start align-middle text-sm text-(--btn-text)", className)}>
@@ -68,7 +70,7 @@ export function ProgressBase({ value, max = 1, label, hint, shows = "percent", v
             />
           </svg>
           {size !== "small" && (
-            <span aria-hidden className={cn("col-start-1 row-start-1 font-medium", size === "medium" ? "text-xs" : "text-xl tracking-tight")}>
+            <span aria-hidden className={cn("col-start-1 row-start-1 font-mono tracking-tight", size === "medium" ? "text-[0.6875rem]" : "text-lg")}>
               <Stack at={ended ? 1 : 0} still={still} items={[number, <span key="sign" className="flex text-[1.6em]">{sign}</span>]} />
             </span>
           )}
@@ -88,8 +90,8 @@ export function ProgressBase({ value, max = 1, label, hint, shows = "percent", v
     <div {...frame} className={cn("w-full min-w-0 text-start text-sm text-(--btn-text)", bars[size], className)}>
       {(label || number || side) && (
         <div className="mb-2 flex items-baseline justify-between gap-4">
-          <span id={`${base}-label`} className="min-w-0 truncate font-medium">{label}</span>
-          <span aria-hidden className="flex shrink-0 items-baseline gap-2 text-(--btn-muted)">
+          <span id={`${base}-label`} className="min-w-0 truncate font-medium tracking-[-0.005em]">{label}</span>
+          <span aria-hidden className={cn("flex shrink-0 items-baseline gap-2 text-(--btn-muted)", fact)}>
             {side}
             {ended ? <Stack at={1} still={still} className="justify-items-end" items={[number, <span key="sign" className={cn("flex text-base", state === "failed" ? "text-(--btn-red)" : "text-(--btn-tone)")}>{sign}</span>]} /> : number}
           </span>
@@ -100,7 +102,7 @@ export function ProgressBase({ value, max = 1, label, hint, shows = "percent", v
           Array.from({ length: pieces }, (_, index) => {
             const filled = Math.min(1, Math.max(0, part * pieces - index));
             return (
-              <span key={index} className="relative h-full min-w-0 flex-1 overflow-hidden rounded-(--btn-corner) bg-(--btn-soft-hover)">
+              <span key={index} className={cn("relative h-full min-w-0 flex-1 overflow-hidden bg-(--btn-soft-hover)", !piece && "rounded-(--btn-corner)")} style={piece}>
                 {known ? (
                   // It slides in whole, so its round end keeps its shape.
                   <span className={cn("absolute inset-0 rounded-[inherit]", fill)} style={{ translate: `${(filled - 1) * 100}% 0`, ...move("translate") }} />

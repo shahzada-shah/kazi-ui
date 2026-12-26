@@ -4,7 +4,7 @@ import { useId, useState, type ComponentProps, type KeyboardEvent, type ReactNod
 import { cn } from "@/lib/cn";
 import { look, type Look } from "@/lib/look";
 import type { ButtonSize } from "./parts/button-props";
-import { buttonColors, lineInside, useStill } from "./parts/button-parts";
+import { buttonColors, edged, fact, lineInside, useStill } from "./parts/button-parts";
 import { readPace } from "./parts/choice-parts";
 import { Reveal } from "./parts/reveal";
 
@@ -82,7 +82,7 @@ export function Accordion({ items = NO_ITEMS, mode = "single", value, defaultVal
   }
 
   const lined = variant === "line";
-  const surface = "border border-(--btn-line) bg-(--btn-panel) rounded-[min(1rem,var(--btn-corner))]";
+  const surface = cn(edged, "rounded-[min(1rem,var(--btn-corner))] [--fill:var(--btn-panel)]");
   return (
     <div
       {...props}
@@ -101,7 +101,7 @@ export function Accordion({ items = NO_ITEMS, mode = "single", value, defaultVal
         const on = open.includes(name);
         const each = `${base}-${index}`;
         return (
-          <div key={name} className={cn(variant === "split" ? cn(surface, "overflow-clip transition-colors duration-200", !on && !item.disabled && "hover:border-(--btn-faint)") : "not-first:border-t not-first:border-(--btn-line)")}>
+          <div key={name} className={cn(variant === "split" ? cn(surface, "overflow-clip transition-colors duration-200", !on && !item.disabled && "hover:[--btn-edge:linear-gradient(var(--btn-faint),var(--btn-faint))]") : "not-first:border-t not-first:border-(--btn-line)")}>
             <Title className="text-[length:inherit] font-medium">
               <button
                 type="button"
@@ -115,16 +115,16 @@ export function Accordion({ items = NO_ITEMS, mode = "single", value, defaultVal
               >
                 {item.icon && <span aria-hidden className="flex text-(--btn-muted) [&_svg]:size-[1.2em]">{item.icon}</span>}
                 <span className="min-w-0 flex-1">
-                  <span className="block text-pretty">{item.title}</span>
+                  <span className="block tracking-[-0.005em] text-pretty">{item.title}</span>
                   {item.hint && <span className="block text-[0.9em] font-normal text-(--btn-muted)">{item.hint}</span>}
                 </span>
-                {item.detail !== undefined && <span className="text-[0.9em] font-normal text-(--btn-muted) tabular-nums">{item.detail}</span>}
+                {item.detail !== undefined && <span className={cn("text-(--btn-muted)", fact)}>{item.detail}</span>}
                 <Sign kind={sign} on={on} time={kind === "none" ? 0 : time} />
               </button>
             </Title>
             <Reveal id={`${each}-body`} role="region" aria-labelledby={`${each}-title`} open={on} time={time} still={kind === "none"}>
               <div
-                className={cn("pb-(--y) leading-relaxed text-(--btn-muted)", lined ? "px-0.5" : "px-(--x)", item.icon && (lined ? "ps-[calc(0.125rem+1.2em+0.75rem)]" : "ps-[calc(var(--x)+1.2em+0.75rem)]"))}
+                className={cn("leading-relaxed text-(--btn-muted)", lined ? cn("px-0.5 pb-(--y)", item.icon && "ps-[calc(0.125rem+1.2em+0.75rem)]") : "mx-1 mb-1 rounded-[min(0.75rem,var(--btn-corner))] border border-(--btn-line) bg-(--btn-well) px-[calc(var(--x)-0.3125rem)] py-[calc(var(--y)*0.85)]")}
                 style={kind === "settle" ? { translate: on ? "0 0" : "0 -0.5rem", transition: `translate ${time * 1.2}ms cubic-bezier(0.22, 1, 0.36, 1)` } : undefined}
               >
                 {item.content}

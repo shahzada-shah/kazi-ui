@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type CSSProperties, type PointerEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { look, type Look } from "@/lib/look";
 import { Button } from "../button";
 import { CloseButton } from "../close-button";
-import { buttonColors, Spinner, useStill } from "./button-parts";
+import { buttonColors, edged, Spinner, useStill } from "./button-parts";
 import { store, type Entry, type ToastTone } from "./toast-store";
 
 export type ToasterBaseProps = Omit<ComponentProps<"section">, "children"> &
@@ -130,6 +130,25 @@ const Words = ({ entry: { title, detail } }: { entry: Entry }) => (
   </>
 );
 
+/** The surface of a message. */
+export const toastShape = cn(edged, "rounded-[min(1rem,var(--btn-corner))] [--fill:var(--btn-shell)]");
+
+/** What a message says: its sign on a small tile, the words, and at most one button. */
+export function ToastFace({ title, detail, tone = "neutral", icon, sign, action, onClose, closeLabel }: { title: ReactNode; detail?: ReactNode; tone?: ToastTone; icon?: ReactNode; sign?: ReactNode; action?: ReactNode; onClose?: () => void; closeLabel?: string }) {
+  const front = sign ?? icon ?? (tone !== "neutral" && <Sign tone={tone} />);
+  return (
+    <div className="flex items-center gap-3 p-2.5 text-sm">
+      {front && <span aria-hidden className={cn("flex size-9 shrink-0 items-center justify-center self-start text-base", !icon && cn(edged, "rounded-[min(0.625rem,var(--btn-corner))] [--fill:var(--btn-panel)]"), tones[tone])}>{front}</span>}
+      <div className={cn("min-w-0 flex-1", !front && "ps-2 py-1.5")}>
+        <p className="leading-5 font-medium tracking-[-0.005em] text-pretty">{title}</p>
+        {detail && <p className="text-[0.8125rem] leading-[1.15rem] text-pretty text-(--btn-muted)">{detail}</p>}
+      </div>
+      {action}
+      <CloseButton size="small" variant="quiet" label={closeLabel} onClose={onClose} className="-ms-1.5" />
+    </div>
+  );
+}
+
 type Rest = { y: number; scale: number; height?: number };
 
 function Message({ entry, at, shown, top, kind, closeLabel, running, seconds, rest, onHeight }: { entry: Entry; at: number; shown: boolean; top: boolean; kind: "slide" | "fade" | "none"; closeLabel: string; running: boolean; seconds: number; rest: Rest; onHeight: (height: number) => void }) {
@@ -221,36 +240,44 @@ function Message({ entry, at, shown, top, kind, closeLabel, running, seconds, re
         store.close(id);
       }}
       data-tone={tone}
-      className={cn("absolute inset-x-0 touch-pan-y overflow-clip rounded-[min(1rem,var(--btn-corner))] border border-(--btn-line) bg-(--btn-float) select-none", top ? "top-0 origin-bottom" : "bottom-0 origin-top", !shown && "opacity-0")}
+      className={cn("absolute inset-x-0 touch-pan-y overflow-clip select-none", toastShape, top ? "top-0 origin-bottom" : "bottom-0 origin-top", !shown && "opacity-0")}
       style={{ zIndex: 200 - at * 2 + Number(Boolean(leaving)), height, translate: `0 ${way * y}px`, scale, transition: kind === "none" ? "none" : `translate 320ms ${SOFT}, scale 320ms ${SOFT}, height 320ms ${SOFT}, opacity 320ms, transform 320ms ${SOFT}` } as CSSProperties}
     >
-      <div ref={inner} className={cn("flex items-start gap-3 py-3 ps-4 pe-2.5 text-sm transition-opacity duration-200", height !== undefined && "opacity-0")}>
-        {(sign || busy || icon || tone !== "neutral") && <span aria-hidden className={cn("flex h-5 items-center text-base", tones[tone])}>{sign ? sign(running) : busy ? <Spinner /> : (icon ?? <Sign tone={tone} />)}</span>}
-        <div className="min-w-0 flex-1">
-          <p className="font-medium text-pretty">{title}</p>
-          {detail && <p className="mt-0.5 text-pretty text-(--btn-muted)">{detail}</p>}
-        </div>
-        {action && (
-          <Button
-            size="small"
-            variant="soft"
-            className="-my-1.5"
-            onClick={() => {
-              action.onPress();
-              store.close(id);
-            }}
-          >
-            {action.label}
-          </Button>
-        )}
-        <CloseButton size="small" variant="quiet" label={closeLabel} onClose={() => store.close(id)} className="-my-0.5" />
+      <div ref={inner} className={cn("transition-opacity duration-200", height !== undefined && "opacity-0")}>
+        <ToastFace
+          title={title}
+          detail={detail}
+          tone={tone}
+          icon={busy ? undefined : icon}
+          sign={sign ? sign(running) : busy ? <Spinner /> : undefined}
+          onClose={() => store.close(id)}
+          closeLabel={closeLabel}
+          action={
+            action && (
+              <Button
+                size="small"
+                variant="soft"
+                onClick={() => {
+                  action.onPress();
+                  store.close(id);
+                }}
+              >
+                {action.label}
+              </Button>
+            )
+          }
+        />
       </div>
+      {/* How long it stays, along its foot. It waits when the message does. */}
+      {stay > 0 && !sign && shown && height === undefined && kind !== "none" && (
+        <span key={version} aria-hidden className="absolute inset-x-4 bottom-0 h-px origin-left animate-[look-drain_linear_both] bg-(--btn-tone) opacity-35 rtl:origin-right" style={{ animationDuration: `${stay}ms`, animationPlayState: running && !leaving ? "running" : "paused" }} />
+      )}
     </li>
   );
 }
 
 const tones: Record<ToastTone, string> = {
-  neutral: "text-(--btn-muted) [&_svg]:size-[1.15em]",
+  neutral: "text-(--btn-tone) [&_svg]:size-[1.15em]",
   success: "text-(--btn-green) [&_svg]:size-[1.15em]",
   warning: "text-(--btn-amber) [&_svg]:size-[1.15em]",
   danger: "text-(--btn-red) [&_svg]:size-[1.15em]",

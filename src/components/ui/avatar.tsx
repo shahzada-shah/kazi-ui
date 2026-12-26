@@ -34,6 +34,15 @@ export const initials = (name: string) => {
   return [words[0], words.length > 1 ? words[words.length - 1] : ""].map((word) => [...(word ?? "")][0] ?? "").join("").toLocaleUpperCase();
 };
 
+/** Two shades and a slant, made from the name, so people without a picture do not all look the same. */
+const shade = (name: string): CSSProperties => {
+  let sum = 7;
+  for (const letter of name) sum = (sum * 31 + letter.codePointAt(0)!) >>> 0;
+  const [from, to] = [26 + (sum % 5) * 5, 7 + ((sum >>> 4) % 4) * 3];
+  const mix = (amount: number) => `color-mix(in srgb, var(--btn-tone) ${amount}%, var(--btn-panel))`;
+  return { backgroundImage: `linear-gradient(${(sum >>> 8) % 360}deg, ${mix(from)}, ${mix(to)})` };
+};
+
 export function Avatar({ name = "", src, icon, size = 40, status, statusLabel, active = false, loadMotion = "clear", accent, theme, motion, corners, className, style, ...props }: AvatarProps) {
   const [loaded, setLoaded] = useState<string>();
   const [failed, setFailed] = useState<string>();
@@ -57,7 +66,7 @@ export function Avatar({ name = "", src, icon, size = 40, status, statusLabel, a
       style={{ ...buttonColors(Boolean(theme), Boolean(accent)), "--size": `${size}px`, "--btn-corner": "min(var(--corner, 9999px), calc(var(--size) * 0.5))", ...accented, ...style } as CSSProperties}
     >
       {active && <span aria-hidden className="absolute -inset-[max(3px,calc(var(--size)*0.09))] animate-pulse rounded-[calc(var(--btn-corner)+max(3px,var(--size)*0.09))] border-[1.5px] border-(--btn-tone) opacity-60 motion-reduce:animate-none" />}
-      <span aria-hidden className="relative grid size-full place-items-center overflow-hidden rounded-[inherit] bg-(--btn-on-soft) [&_svg]:size-[1.3em]" style={{ maskImage: bite, WebkitMaskImage: bite }}>
+      <span aria-hidden className="relative grid size-full place-items-center overflow-hidden rounded-[inherit] [&_svg]:size-[1.3em]" style={{ ...shade(name), maskImage: bite, WebkitMaskImage: bite }}>
         <span className={cn("col-start-1 row-start-1 flex", ready && "opacity-0")}>{icon ?? initials(name)}</span>
         {pictured && (
           <img
@@ -74,6 +83,8 @@ export function Avatar({ name = "", src, icon, size = 40, status, statusLabel, a
             className={cn("col-start-1 row-start-1 size-full object-cover", !ready && "opacity-0", !ready && kind === "clear" && "scale-105 blur-[6px]", kind !== "none" && "transition-[opacity,filter,scale] duration-500 ease-out")}
           />
         )}
+        {/* A thin edge, so a pale picture ends somewhere on a pale page. */}
+        <span className="absolute inset-0 rounded-[inherit] border border-(--btn-soft-hover)" />
       </span>
       {status && <Dot status={status} size={dot} />}
     </span>
@@ -140,7 +151,7 @@ export function AvatarGroup({ children, max = 4, total, size = 40, label, spread
       ))}
       {rest > 0 && (
         <span className={piece}>
-          <span role="img" aria-label={`${rest} more`} className="inline-grid place-items-center rounded-[min(var(--corner,9999px),50%)] bg-(--btn-on-soft) font-medium tabular-nums" style={{ width: size, height: size, fontSize: size * (rest > 99 ? 0.28 : 0.34) }}>
+          <span role="img" aria-label={`${rest} more`} className="inline-grid place-items-center rounded-[min(var(--corner,9999px),50%)] border border-(--btn-line) bg-(--btn-shell) font-mono tracking-tight text-(--btn-muted) tabular-nums" style={{ width: size, height: size, fontSize: size * (rest > 99 ? 0.28 : 0.34) }}>
             +{rest}
           </span>
         </span>

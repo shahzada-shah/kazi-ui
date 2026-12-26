@@ -69,6 +69,13 @@ export function RadioGroup({ label, hint, error, items = NO_ITEMS, value, defaul
     const find = (value: string | null) => (value === null ? null : box.current?.querySelector<HTMLElement>(`[data-dot="${CSS.escape(value)}"]`));
     const [old, now] = [find(from), find(picked)];
     if (!now) return;
+    // On cards, the line around the old one travels to the new one.
+    const [was, is] = [old, now].map((each) => each?.closest("label")?.querySelector<HTMLElement>("[data-frame]")?.getBoundingClientRect());
+    if (kind === "glide" && was && is)
+      now.closest("label")!.querySelector("[data-frame]")!.animate(
+        [{ translate: `${was.left - is.left}px ${was.top - is.top}px`, width: `${was.width}px`, height: `${was.height}px`, opacity: 1 }, { translate: "0 0", width: `${is.width}px`, height: `${is.height}px`, opacity: 1 }],
+        { duration: time * 1.25, easing: "cubic-bezier(0.32, 0.9, 0.3, 1)" },
+      );
     const [a, b] = [old?.getBoundingClientRect(), now.getBoundingClientRect()];
     // Straight up or down it can glide. Sideways it would run over the words.
     if (kind === "glide" && a && Math.abs(a.left - b.left) < 2) {
@@ -116,7 +123,7 @@ export function RadioGroup({ label, hint, error, items = NO_ITEMS, value, defaul
               // The one with the dot lies on top, so the dot is never under another card on its way.
               className={on ? "z-1" : undefined}
               mark={
-                <span className={cn("relative grid size-(--mark) place-items-center rounded-full border transition-[border-color,scale] duration-200", lineAround, on ? "border-(--btn-solid)" : "border-(--btn-faint)", Boolean(error) && !on && "border-(--btn-red)", kind !== "none" && "group-active/choice:has-enabled:scale-90")}>
+                <span className={cn("relative grid size-(--mark) place-items-center rounded-full border bg-(--btn-well) transition-[border-color,scale] duration-200", lineAround, on ? "border-(--btn-solid)" : "border-(--btn-faint)", Boolean(error) && !on && "border-(--btn-red)", kind !== "none" && "group-active/choice:has-enabled:scale-90")}>
                   <input
                     {...namedBy(each, { label: true, note: Boolean(item.hint), detail: Boolean(item.detail) })}
                     ref={index === 0 ? first : undefined}
@@ -134,7 +141,7 @@ export function RadioGroup({ label, hint, error, items = NO_ITEMS, value, defaul
                     }}
                     className={realInput}
                   />
-                  <span data-dot={item.value} aria-hidden className={cn("size-[calc(var(--mark)*0.5)] rounded-full bg-(--btn-solid)", !on && "opacity-0")} />
+                  <span data-dot={item.value} aria-hidden className={cn("size-[calc(var(--mark)*0.44)] rounded-full bg-(--btn-solid)", !on && "opacity-0")} />
                 </span>
               }
             />

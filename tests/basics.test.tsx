@@ -142,3 +142,10 @@ describe("Avatar and Badge", () => {
     await expectReadable();
   });
 });
+
+describe("The sharper look", () => {
+  it("puts a note across from the buttons of a dialog", () => {
+    render(<Dialog defaultOpen title="Share" note="4 people can see it" actions={<button type="button">Send</button>} />);
+    expect(screen.getByRole("dialog", { name: "Share" }).textContent).toContain("4 people can see it");
+  });
+});

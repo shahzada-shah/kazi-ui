@@ -23,7 +23,7 @@ import { Calendar, Dropdown, ThinkingOrbs } from "kazi-ui";
 <a href="docs/dropdown.md"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/media/dropdown-dark.png"><img src=".github/media/dropdown-light.png" alt="Dropdown: an open menu with Rename, Duplicate, Move, Share and Archive" width="49%"></picture></a>
 <a href="docs/input.md"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/media/input-dark.png"><img src=".github/media/input-light.png" alt="Input: an email, an address and a city" width="49%"></picture></a>
 <a href="docs/dialog.md"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/media/dialog-dark.png"><img src=".github/media/dialog-light.png" alt="Dialog: Invite people, with a field and two buttons" width="49%"></picture></a>
-<a href="docs/accordion.md"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/media/accordion-dark.png"><img src=".github/media/accordion-light.png" alt="Accordion: dates, payment and keys, with the dates open" width="49%"></picture></a>
+<a href="docs/accordion.md"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/media/accordion-dark.png"><img src=".github/media/accordion-light.png" alt="Accordion: build, test and deploy, with the build open" width="49%"></picture></a>
 <a href="docs/progress.md"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/media/progress-dark.png"><img src=".github/media/progress-light.png" alt="Progress: two bars and a ring" width="49%"></picture></a>
 </p>
 

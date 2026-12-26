@@ -96,7 +96,7 @@ function Box({ on, mixed, kind, time, wrong, children }: { on: boolean; mixed: b
     ...run(pop ? ["scale", "opacity"] : ["stroke-dashoffset", "opacity"], active, time * (kind === "fill" ? 0.35 : 0.2), pop ? SPRING : SOFT),
   });
   return (
-    <span className={cn("relative grid size-(--mark) place-items-center rounded-[min(calc(var(--mark)*0.31),var(--btn-corner))] border border-(--btn-faint) text-(--btn-on)", lineAround, wrong && "border-(--btn-red)", kind !== "none" && "transition-[scale,border-color] duration-150 ease-out group-active/choice:has-enabled:scale-88")}>
+    <span className={cn("relative grid size-(--mark) place-items-center rounded-[min(calc(var(--mark)*0.31),var(--btn-corner))] border border-(--btn-faint) bg-(--btn-well) text-(--btn-on)", lineAround, wrong && "border-(--btn-red)", kind !== "none" && "transition-[scale,border-color] duration-150 ease-out group-active/choice:has-enabled:scale-88")}>
       {children}
       <span aria-hidden className="absolute -inset-px rounded-[inherit] bg-(--btn-solid)" style={fill} />
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="relative size-[88%]">

@@ -3,7 +3,7 @@
 import type { ComponentProps, CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { look, type Look } from "@/lib/look";
-import { buttonColors, Count, useStill } from "./parts/button-parts";
+import { buttonColors, Count, edged, useStill } from "./parts/button-parts";
 import { CloseButton } from "./close-button";
 
 export type BadgeProps = ComponentProps<"span"> &
@@ -43,9 +43,9 @@ const sizes = {
 };
 
 const variants = {
-  soft: "bg-(--badge-surface) text-(--badge-text)",
+  soft: "border border-[color-mix(in_srgb,var(--badge-text)_16%,transparent)] bg-(--badge-surface) text-(--badge-text)",
   solid: "bg-(--badge-solid,var(--badge-text)) text-(--badge-on)",
-  outline: "border border-(--btn-line) text-(--badge-text)",
+  outline: cn(edged, "text-(--btn-tone) [--fill:var(--btn-panel)]"),
   plain: "px-0 text-(--badge-text)",
 };
 
@@ -65,14 +65,20 @@ export function Badge({ children, tone = "neutral", variant, size = "medium", ic
   const looks = variant ?? (pinned ? "solid" : "soft");
   const only = pinned && children === undefined && count === undefined;
   const hidden = pinned && count === 0;
-  const point = <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full bg-current", live && "animate-pulse [animation-duration:1.8s] motion-reduce:animate-none")} />;
+  const colors = looks === "outline" && "text-(--badge-text)";
+  const point = (
+    <span aria-hidden className={cn("relative size-1.5 shrink-0 rounded-full bg-current", colors)}>
+      {/* A ring goes out from it, for something that is going on right now. */}
+      {live && <span className="absolute inset-0 animate-ping rounded-[inherit] bg-current [animation-duration:1.8s] motion-reduce:animate-none" />}
+    </span>
+  );
 
   const badge = (
     <span
       {...props}
       {...attributes}
       className={cn(
-        "inline-flex max-w-full items-center justify-center rounded-(--btn-corner) align-middle font-medium whitespace-nowrap tabular-nums [&_svg]:size-[1.15em] [&_svg]:shrink-0",
+        "inline-flex max-w-full items-center justify-center rounded-(--btn-corner) align-middle font-medium tracking-[-0.005em] whitespace-nowrap tabular-nums [&_svg]:size-[1.15em] [&_svg]:shrink-0",
         sizes[pinned ? "small" : size],
         variants[looks],
         // A number alone is as wide as it is tall, or wider.
@@ -90,7 +96,7 @@ export function Badge({ children, tone = "neutral", variant, size = "medium", ic
       <span aria-hidden={label ? true : undefined} className="contents">
         {only && live && <span className="size-full animate-pulse rounded-full bg-(--btn-panel) opacity-40 [animation-duration:1.8s] motion-reduce:animate-none" />}
         {(dot || (live && !only)) && point}
-        {icon}
+        {icon && <span className={cn("contents", colors)}>{icon}</span>}
         {children !== undefined && <span className="truncate">{children}</span>}
         {count !== undefined && (count > max ? <span className={cn(children !== undefined && "opacity-65")}>{max}+</span> : <span className={cn("flex", children !== undefined && "opacity-65")}><Count value={count} still={still} /></span>)}
       </span>

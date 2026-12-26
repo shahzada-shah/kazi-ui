@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { look, type Look } from "@/lib/look";
 import type { ButtonSize } from "./button-props";
-import { buttonColors, paces } from "./button-parts";
+import { buttonColors, edged, fact, outlined, paces } from "./button-parts";
 
 /* What a check box, a radio button and a switch are drawn with. Under each is the real input, so forms, keys and screen readers work as they always do. */
 
@@ -22,7 +22,7 @@ export const lineAround = "has-focus-visible:outline-1 has-focus-visible:outline
 
 export const readPace = (speed: keyof typeof paces | number) => (typeof speed === "number" ? Math.max(0, Math.min(speed, 800)) : paces[speed]);
 
-const card = "rounded-[min(0.875rem,var(--btn-corner))] border border-(--btn-line) bg-(--btn-panel) p-3.5 transition-[border-color,background-color] duration-200";
+const card = cn(edged, "rounded-[min(0.875rem,var(--btn-corner))] p-3.5 [--fill:var(--btn-panel)]");
 
 /** The mark and the words beside it, on one line of text. A press anywhere on it counts. */
 export function Choice({
@@ -49,16 +49,16 @@ export function Choice({
         "group/choice relative inline-flex max-w-full gap-2.5 text-start select-none",
         off ? "cursor-default opacity-45" : "cursor-pointer",
         last && "justify-between gap-4",
-        boxed && cn(card, "flex w-full", on ? "border-(--btn-muted)" : !off && "hover:border-(--btn-faint)"),
-        boxed && Boolean(error) && "border-(--btn-red)",
+        boxed && cn(card, "flex w-full", !on && !off && "hover:[--btn-edge:linear-gradient(var(--btn-faint),var(--btn-faint))]"),
         className,
       )}
     >
+      {boxed && <span data-frame="" aria-hidden className={cn(outlined, "origin-top-left transition-opacity duration-200", error ? "border-(--btn-red)" : !on && "opacity-0")} />}
       {!last && place}
       {icon && <span aria-hidden className="flex h-(--text-line) shrink-0 items-center text-(--btn-muted) [&_svg]:size-[1.2em]">{icon}</span>}
       {(label || note) && (
         <span className="min-w-0 flex-1">
-          <span id={`${id}-label`} className={cn("block text-pretty", (boxed || note) && "font-medium")}>{label}</span>
+          <span id={`${id}-label`} className={cn("block tracking-[-0.005em] text-pretty", (boxed || note) && "font-medium")}>{label}</span>
           {note && (
             <span id={`${id}-note`} className={cn("block text-[0.925em] leading-snug text-pretty", error ? "text-(--btn-red)" : "text-(--btn-muted)")}>
               {note}
@@ -66,7 +66,7 @@ export function Choice({
           )}
         </span>
       )}
-      {detail && <span id={`${id}-detail`} className="shrink-0 text-(--btn-muted) tabular-nums">{detail}</span>}
+      {detail && <span id={`${id}-detail`} className={cn("flex h-(--text-line) shrink-0 items-center text-(--btn-muted)", fact)}>{detail}</span>}
       {last && place}
     </label>
   );

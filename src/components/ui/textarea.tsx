@@ -81,10 +81,10 @@ export function Textarea({ rows = 3, maxRows = 10, bar, onSend, label, labelAt =
         placeholder={placeholder ?? " "}
         aria-invalid={Boolean(error) || undefined}
         aria-describedby={[props["aria-describedby"], (error || hint) && `${name}-note`].filter(Boolean).join(" ") || undefined}
-        className={cn(typed, "peer block resize-none px-3 py-2 leading-[1.5] [scrollbar-width:thin]", inside && "pt-6 placeholder:opacity-0 focus:placeholder:opacity-100")}
+        className={cn(typed, "peer block resize-none px-3.5 py-2.5 leading-[1.5] [scrollbar-width:thin]", inside && "pt-6 placeholder:opacity-0 focus:placeholder:opacity-100")}
       />
       {inside && <InsideLabel tall id={name} still={still}>{label}</InsideLabel>}
-      {bar && <div className="flex cursor-default items-center gap-1 p-1.5 pt-0">{bar}</div>}
+      {bar && <div className="flex cursor-default items-center gap-1 p-2 pt-1">{bar}</div>}
     </Field>
   );
 }

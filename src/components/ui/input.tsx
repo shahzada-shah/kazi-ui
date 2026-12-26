@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import { useStill } from "./parts/button-parts";
+import { fact, useStill } from "./parts/button-parts";
 import { Field, fieldButton, InsideLabel, join, typed, useText } from "./parts/field-parts";
 import type { FieldBaseProps } from "./parts/field-props";
 
@@ -36,12 +36,15 @@ export function Input({ type = "text", icon, before, after, end, clearable = fal
   const still = useStill(motion);
   const { text, onChange: follow, write } = useText(input, { value, defaultValue, onChange, onValueChange });
   const inside = labelAt === "inside" && Boolean(label);
+  const part = Boolean(before) && !inside && !icon;
 
   return (
     <Field id={name} text={text} max={props.maxLength} off={disabled} given={{ label, labelAt, hint, error, variant, size, count, errorMotion, accent, theme, motion, corners, className, style }}>
       {icon && <span aria-hidden className="flex text-(--btn-muted) [&_svg]:size-[1.15em]">{icon}</span>}
+      {/* Fixed words have a part of the field to themselves. */}
+      {part && <span className={cn("-ms-3 flex h-full shrink-0 items-center rounded-s-[min(0.625rem,var(--btn-corner))] border-e border-(--btn-line) bg-(--btn-soft) px-3 text-(--btn-muted) select-none", fact)}>{before}</span>}
       <span className={cn("relative flex h-full min-w-0 flex-1 items-center", inside && "items-end pb-1.5")}>
-        {before && <span className={cn("shrink-0 text-(--btn-muted) transition-opacity select-none", inside && "group-[:not(:focus-within):has(:placeholder-shown)]/field:opacity-0")}>{before}</span>}
+        {before && !part && <span className={cn("shrink-0 text-(--btn-muted) transition-opacity select-none", inside && "group-[:not(:focus-within):has(:placeholder-shown)]/field:opacity-0")}>{before}</span>}
         <input
           {...props}
           ref={join(input, ref)}
@@ -57,7 +60,7 @@ export function Input({ type = "text", icon, before, after, end, clearable = fal
           aria-describedby={[props["aria-describedby"], (error || hint) && `${name}-note`].filter(Boolean).join(" ") || undefined}
           className={cn(typed, "peer", !inside && "h-full", inside && "placeholder:opacity-0 focus:placeholder:opacity-100", type === "number" && "[appearance:textfield] tabular-nums [&::-webkit-inner-spin-button]:appearance-none", type === "search" && "[&::-webkit-search-cancel-button]:appearance-none", after && "field-sizing-content w-auto max-w-full", type === "password" && "[&::-ms-reveal]:hidden")}
         />
-        {after && <span className={cn("shrink-0 ps-1 text-(--btn-muted) select-none", inside && "transition-opacity group-[:not(:focus-within):has(:placeholder-shown)]/field:opacity-0")}>{after}</span>}
+        {after && <span className={cn("shrink-0 ps-1.5 text-(--btn-muted) select-none", fact, inside && "transition-opacity group-[:not(:focus-within):has(:placeholder-shown)]/field:opacity-0")}>{after}</span>}
         {inside && <InsideLabel id={name} still={still}>{label}</InsideLabel>}
       </span>
       {clearable && !disabled && !props.readOnly && (

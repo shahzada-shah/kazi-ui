@@ -4,7 +4,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type HTMLAttribute
 import { cn } from "@/lib/cn";
 import { look } from "@/lib/look";
 import { rove } from "@/lib/rove";
-import { buttonColors, line, lineInside, sizes, useStill } from "./button-parts";
+import { buttonColors, edged, line, lineInside, sizes, useStill } from "./button-parts";
 import { readPace } from "./choice-parts";
 import type { TabItem, TabsBaseProps } from "./tabs-props";
 
@@ -35,6 +35,7 @@ export function TabsBase({
   style,
   id,
   tabProps,
+  under,
   after,
   end,
   scrolls = true,
@@ -42,6 +43,8 @@ export function TabsBase({
 }: TabsBaseProps & {
   /** Adds to a tab, for tabs that can do more. */
   tabProps?: (tab: ReadTab, index: number) => HTMLAttributes<HTMLElement>;
+  /** Shown under the tabs. Only for looks. */
+  under?: ReactNode;
   /** Shown in a tab after its words. */
   after?: (tab: ReadTab) => ReactNode;
   /** Shown after the last tab. */
@@ -126,9 +129,10 @@ export function TabsBase({
             "relative flex max-w-full min-w-0",
             vertical ? "flex-col items-stretch" : cn("items-center", scrolls && "overflow-x-auto overscroll-x-contain [scrollbar-width:none]"),
             stretch && "w-full",
-            underlined ? (vertical ? "-ms-px" : cn("-mb-px", !stretch && "gap-1")) : track ? cn("gap-0.5 bg-(--btn-soft) p-[3px]", vertical ? "rounded-[min(1rem,var(--btn-corner))]" : "rounded-(--btn-corner)") : "gap-1",
+            underlined ? (vertical ? "-ms-px" : cn("-mb-px", !stretch && "gap-1")) : track ? cn("gap-0.5 p-[2px]", edged, "[--fill:var(--btn-well)]", vertical ? "rounded-[min(1rem,var(--btn-corner))]" : "rounded-(--btn-corner)") : "gap-1",
           )}
         >
+          {under}
           {list.map((tab, index) => {
             const on = tab.value === at;
             const more = tabProps?.(tab, index);
@@ -160,13 +164,13 @@ export function TabsBase({
                     "absolute -z-1",
                     !on && "hidden",
                     underlined
-                      ? cn("rounded-full bg-(--btn-tone)", vertical ? "inset-y-1.5 start-0 w-0.5" : "bottom-0 left-0 h-0.5 w-full")
-                      : cn("top-0 left-0 size-full rounded-[inherit]", track ? "border border-(--btn-line) bg-(--btn-float)" : "bg-(--btn-soft-hover)"),
+                      ? cn("rounded-full bg-(--btn-tone)", vertical ? "inset-y-2 start-0 w-[1.5px]" : "bottom-0 left-0 h-[1.5px] w-full")
+                      : cn("top-0 left-0 size-full rounded-[inherit]", track ? cn(edged, "[--fill:var(--btn-shell)]") : "bg-(--btn-soft-hover)"),
                   )}
                 />
                 {tab.icon && <span aria-hidden className="flex">{tab.icon}</span>}
                 <span className="truncate">{tab.label}</span>
-                {tab.detail !== undefined && <span className="text-[0.92em] font-normal tabular-nums opacity-65">{tab.detail}</span>}
+                {tab.detail !== undefined && <span className="rounded-[min(0.3125rem,var(--btn-corner))] bg-(--btn-soft) px-[0.4em] font-mono text-[0.8em] leading-[1.55] font-normal tabular-nums opacity-80">{tab.detail}</span>}
                 {after?.(tab)}
               </button>
             );

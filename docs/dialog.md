@@ -28,6 +28,7 @@ export function Example() {
       trigger={<Button>Invite people</Button>}
       title="Invite people"
       description="They can read everything in this project."
+      note="4 people can see it"
       actions={(close) => <Button onClick={close}>Send</Button>}
     >
       <Input label="Email" type="email" />
@@ -94,6 +95,7 @@ For settings and details. On a phone it takes almost the full width.
 | `description` | `ReactNode` |  | A quieter line under the title. |
 | `children` | `Inside` |  | What is in it. As a function it gets `close`. |
 | `actions` | `Inside` |  | The buttons at the bottom. As a function it gets `close`. |
+| `note` | `ReactNode` |  | A few quiet words across from the buttons, such as who can see it or a key to press. |
 | `placement` | `"center" \| "side" \| "bottom"` | `"center"` | In the middle, along the side, or up from the bottom as a sheet. |
 | `size` | `"small" \| "medium" \| "large"` | `"medium"` | How wide it is, up to the width of the screen. |
 | `locked` | `boolean` | `false` | Takes the cross away, and keeps Escape and a press outside from closing it. For something that needs an answer. |

@@ -2,6 +2,16 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a new middle number can change how something is used.
 
+## 0.3.0
+
+- A sharper look for the everyday components: thin borders that catch the light, panels set in a frame, and exact numbers in a mono face
+- Input and Textarea: a line runs along the field you step into, and fixed text such as `https://` has a part of its own
+- Radio Group: the line around the old card travels to the new one
+- Dialog: the buttons sit on the frame, with `note` for a few words across from them
+- Toast: a hairline shows how long a message stays
+- Tooltip: keys are drawn as they are on a keyboard
+- Avatar: without a picture, each name has a shade of its own
+
 ## 0.2.0
 
 - Buttons: Button, Button Group, Close Button, Toggle Button, Toggle Button Group and Reaction Button

@@ -5,6 +5,7 @@ import { useFloating } from "@/hooks/use-floating";
 import { cn } from "@/lib/cn";
 import { look, type Look } from "@/lib/look";
 import { buttonColors, useStill } from "./parts/button-parts";
+import { Keys, noteShape } from "./parts/tooltip-parts";
 
 export type TooltipProps = Look & {
   /** What it says. A few words: it goes away again, so nothing that people need belongs only here. */
@@ -111,8 +112,8 @@ export function Tooltip({ text, keys, children, side = "top", variant = "ink", d
         onPointerEnter={() => clearTimeout(timer.current)}
         onPointerLeave={() => hide(80)}
         className={cn(
-          "fixed inset-auto m-0! hidden w-max max-w-64 items-baseline gap-2 rounded-[min(0.5rem,var(--btn-corner))] border px-2.5 py-1.5 text-start text-[0.8125rem] leading-snug font-medium text-pretty whitespace-normal open:flex",
-          variant === "ink" ? "border-transparent bg-(--btn-solid) text-(--btn-on)" : "border-(--btn-line) bg-(--btn-float) font-normal text-(--btn-text)",
+          "fixed inset-auto m-0! hidden open:flex",
+          noteShape(variant, Boolean(keys)),
           "data-[side=bottom]:[--from:-0.25rem] data-[side=top]:[--from:0.25rem]",
           kind !== "none" && "opacity-0 transition-[opacity,translate,scale,display,overlay] transition-discrete duration-100 open:opacity-100 open:duration-200 open:ease-[cubic-bezier(0.22,1,0.36,1)] starting:open:opacity-0",
           kind === "rise" && "scale-[0.97] open:scale-100 starting:open:translate-y-(--from) starting:open:scale-[0.97]",
@@ -121,7 +122,7 @@ export function Tooltip({ text, keys, children, side = "top", variant = "ink", d
         style={{ ...buttonColors(Boolean(theme), Boolean(accent)), ...style }}
       >
         {text}
-        {keys && <kbd dir="ltr" className="shrink-0 font-[inherit] tracking-wide opacity-60">{keys}</kbd>}
+        {keys && <Keys keys={keys} />}
       </span>
     </>
   );

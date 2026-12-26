@@ -4,7 +4,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties
 import { cn } from "@/lib/cn";
 import { look } from "@/lib/look";
 import { CloseButton } from "../close-button";
-import { buttonColors, line, useStill } from "./button-parts";
+import { buttonColors, edged, line, useStill } from "./button-parts";
 import { readPace } from "./choice-parts";
 import type { DialogBaseProps } from "./dialog-props";
 import { join } from "./field-parts";
@@ -41,6 +41,35 @@ const hidden = {
   bottom: "translate-y-full starting:open:translate-y-full",
 };
 
+/** The frame around a dialog. What it is about lies in it as a panel, and the buttons sit on the frame itself. */
+export const shell = cn(edged, "[--fill:var(--btn-shell)]");
+
+/** What is in a dialog: the panel, and the row of buttons under it. */
+export function DialogFace({ base, title, description, children, foot, note, placement = "center", onClose, closeLabel }: { base: string; children?: ReactNode; foot?: ReactNode; onClose?: () => void } & Pick<DialogBaseProps, "title" | "description" | "note" | "placement" | "closeLabel">) {
+  const under = foot || note;
+  return (
+    <>
+      <div className={cn("relative m-1 flex min-h-0 flex-1 flex-col overflow-clip rounded-[max(0px,calc(min(1.375rem,var(--btn-corner))-0.3125rem))] border border-(--btn-line) bg-(--btn-panel)", under && "mb-0")}>
+        {(title || description) && (
+          <div className={cn("shrink-0 px-5 pt-5", children === undefined ? "pb-5" : "pb-1", onClose && "pe-13")}>
+            {title && <h2 id={`${base}-title`} className="text-[1.0625rem] leading-snug font-semibold tracking-[-0.015em] text-pretty">{title}</h2>}
+            {description && <p id={`${base}-about`} className="mt-1 text-[0.875rem] leading-normal text-pretty text-(--btn-muted)">{description}</p>}
+          </div>
+        )}
+        {children !== undefined && <div className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-3 pb-5 [scrollbar-width:thin]", !title && !description && "pt-5")}>{children}</div>}
+        {/* Last, so the keyboard starts with what the dialog is for. */}
+        {onClose && <CloseButton size="small" variant="quiet" label={closeLabel} onClose={onClose} className={cn("absolute end-3 top-3.5", line)} />}
+      </div>
+      {under && (
+        <div className={cn("flex shrink-0 flex-wrap items-center justify-end gap-2 p-2.5", placement === "bottom" && "pb-[max(0.625rem,env(safe-area-inset-bottom))]")}>
+          {note && <div className="me-auto ps-2.5 text-[0.8125rem] text-(--btn-muted)">{note}</div>}
+          {foot}
+        </div>
+      )}
+    </>
+  );
+}
+
 export function DialogBase({
   trigger,
   open: given,
@@ -50,6 +79,7 @@ export function DialogBase({
   description,
   children,
   actions,
+  note,
   placement = "center",
   size = "medium",
   locked = false,
@@ -154,7 +184,8 @@ export function DialogBase({
           pressed.current = false;
         }}
         className={cn(
-          "fixed inset-0 hidden overflow-visible border border-(--btn-line) bg-(--btn-float) p-0! text-start text-[0.9375rem] text-(--btn-text) outline-none open:flex",
+          "fixed inset-0 hidden overflow-visible p-0! text-start text-[0.9375rem] text-(--btn-text) outline-none open:flex",
+          shell,
           places[placement],
           widths[size],
           placement === "bottom" && size === "medium" && "max-w-[36rem]",
@@ -176,18 +207,9 @@ export function DialogBase({
           {there && (
             <>
               {top?.(close)}
-              {(title || description) && (
-                <div className={cn("shrink-0 px-6 pt-6 pb-1", !locked && "pe-14")}>
-                  {title && <h2 id={`${base}-title`} className="text-[1.0625rem] leading-snug font-semibold text-pretty">{title}</h2>}
-                  {description && <p id={`${base}-about`} className="mt-1 text-pretty text-(--btn-muted)">{description}</p>}
-                </div>
-              )}
-              {children !== undefined && (
-                <div className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-3 [scrollbar-width:thin]", !title && !description && "pt-6", !foot && "pb-6")}>{fill(children)}</div>
-              )}
-              {foot && <div className={cn("flex shrink-0 flex-wrap items-center justify-end gap-2 px-6 pt-3 pb-5", placement === "bottom" && "pb-[max(1.25rem,env(safe-area-inset-bottom))]", placement === "side" && "mt-auto")}>{foot}</div>}
-              {/* Last, so the keyboard starts with what the dialog is for. */}
-              {!locked && <CloseButton variant="quiet" label={closeLabel} onClose={close} className={cn("absolute end-3.5", top ? "top-6" : "top-4", line)} />}
+              <DialogFace base={base} title={title} description={description} foot={foot} note={note} placement={placement} onClose={locked ? undefined : close} closeLabel={closeLabel}>
+                {children === undefined ? undefined : fill(children)}
+              </DialogFace>
             </>
           )}
         </div>

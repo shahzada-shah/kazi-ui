@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef, useState, type ChangeEvent, type PointerEvent,
 import { useFormReset } from "@/hooks/use-form-reset";
 import { cn } from "@/lib/cn";
 import { look } from "@/lib/look";
-import { buttonColors, Count, sizes, useStill } from "./button-parts";
+import { buttonColors, Count, edged, fact, outlined, sizes, useStill } from "./button-parts";
 import type { FieldBaseProps } from "./field-props";
 import { Reveal } from "./reveal";
 
@@ -43,9 +43,9 @@ export function useText<Kind extends Typed>(input: RefObject<Kind | null>, given
 }
 
 const boxes = {
-  outline: "border-(--btn-line) bg-(--btn-panel) hover:border-(--btn-faint) focus-within:border-(--btn-muted) hover:focus-within:border-(--btn-muted)",
-  soft: "border-transparent bg-(--btn-soft) hover:bg-(--btn-soft-hover) focus-within:border-(--btn-faint) focus-within:bg-(--btn-panel) hover:focus-within:bg-(--btn-panel)",
-  quiet: "border-transparent hover:bg-(--btn-soft) focus-within:border-(--btn-line) focus-within:bg-(--btn-panel) hover:focus-within:bg-(--btn-panel)",
+  outline: cn(edged, "[--fill:var(--btn-well)] hover:[--btn-edge:linear-gradient(var(--btn-faint),var(--btn-faint))]"),
+  soft: "border-transparent bg-(--btn-soft) hover:bg-(--btn-soft-hover) focus-within:bg-(--btn-well) hover:focus-within:bg-(--btn-well)",
+  quiet: "border-transparent hover:bg-(--btn-soft) focus-within:bg-(--btn-well) hover:focus-within:bg-(--btn-well)",
 };
 
 /** The words someone types, without anything a browser draws itself. On a phone they are large enough that it does not zoom in. */
@@ -91,7 +91,7 @@ export function Field({
   return (
     <div {...attributes} className={cn("group/field w-full min-w-0 text-start text-(--btn-text)", sizes[size], off && "opacity-50", className)} style={{ ...buttonColors(Boolean(theme), Boolean(accent)), ...accented, ...style }}>
       {label && !inside && (
-        <label htmlFor={id} className="mb-1.5 block w-fit font-medium">
+        <label htmlFor={id} className="mb-2 block w-fit text-[0.93em] leading-none font-medium tracking-[-0.005em]">
           {label}
         </label>
       )}
@@ -105,14 +105,18 @@ export function Field({
           document.getElementById(id)?.focus();
         }}
         className={cn(
-          "relative flex cursor-text gap-2 rounded-[min(0.75rem,var(--btn-corner))] border px-3 transition-[border-color,background-color] duration-150 [&_svg]:shrink-0",
+          "group/box relative flex cursor-text gap-2.5 rounded-[min(0.6875rem,var(--btn-corner))] border px-3 [&_svg]:shrink-0",
           tall ? "flex-col gap-0 px-0" : cn("items-center", inside ? "h-[calc(var(--btn)+0.75rem)]" : "h-(--btn)"),
           boxes[variant],
-          wrong && "border-(--btn-red) hover:border-(--btn-red) focus-within:border-(--btn-red) hover:focus-within:border-(--btn-red)",
           off && "pointer-events-none",
         )}
       >
         {children}
+        {/* A line that runs along the field as someone steps into it. */}
+        <span
+          aria-hidden
+          className={cn(outlined, !still && "transition-[clip-path,opacity] duration-450 ease-[cubic-bezier(0.22,1,0.36,1)]", wrong ? "border-(--btn-red)" : "opacity-0 [clip-path:inset(0_100%_0_0)] group-focus-within/box:opacity-100 group-focus-within/box:[clip-path:inset(0)] rtl:[clip-path:inset(0_0_0_100%)] rtl:group-focus-within/box:[clip-path:inset(0)]")}
+        />
       </div>
       <Reveal open={Boolean(said) || Boolean(count)} still={still}>
         <div className="flex gap-3 pt-1.5 text-[0.8125rem] leading-snug text-(--btn-muted)">
@@ -120,7 +124,7 @@ export function Field({
             {said ?? last}
           </p>
           {count && (
-            <span className={cn("shrink-0 tabular-nums transition-colors", left !== undefined && left <= 0 && "text-(--btn-red)")}>
+            <span className={cn("shrink-0 transition-colors", fact, "text-[0.92em] leading-[1.6]", left !== undefined && left <= 0 && "text-(--btn-red)")}>
               <Count value={text.length} still={still} locale="en-US" />
               {max !== undefined && ` / ${max}`}
             </span>

@@ -22,6 +22,8 @@ export type DialogBaseProps = Omit<ComponentProps<"dialog">, "open" | "title" | 
     children?: Inside;
     /** The buttons at the bottom. As a function it gets `close`. */
     actions?: Inside;
+    /** A few quiet words across from the buttons, such as who can see it or a key to press. */
+    note?: ReactNode;
     /** In the middle, along the side, or up from the bottom as a sheet. */
     placement?: "center" | "side" | "bottom";
     /** How wide it is, up to the width of the screen. */
