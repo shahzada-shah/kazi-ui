@@ -32,18 +32,8 @@ Each page has examples, every prop and the keys it listens to.
 
 ## Install
 
-> [!NOTE]
-> The first version is not on npm yet. Until it is, build the package from this repository.
-
 ```bash
-npm install
-npm run package
-```
-
-Then add the file it makes to your project.
-
-```bash
-npm install ../kazi-ui/package/kazi-ui-0.1.0.tgz
+npm install kazi-ui
 ```
 
 Bring in the styles once, where your app starts.
