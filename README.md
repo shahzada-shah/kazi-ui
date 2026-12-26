@@ -65,7 +65,7 @@ It works with React 18.2 or later. There is no provider to wrap your app in.
 
 ## Contributing
 
-[CONTRIBUTING.md](CONTRIBUTING.md) has the setup, and what a component needs before it goes in. Found a security problem? [SECURITY.md](SECURITY.md) says how to report it.
+[CONTRIBUTING.md](CONTRIBUTING.md) has the setup, and what a component needs before it goes in. The [code of conduct](CODE_OF_CONDUCT.md) says how we treat each other. Found a security problem? [SECURITY.md](SECURITY.md) says how to report it.
 
 ## License
 

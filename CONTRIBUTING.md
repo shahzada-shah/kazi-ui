@@ -35,4 +35,6 @@ GitHub runs the same on every change.
 
 For a fix, open a pull request. For a new option or a new component, open an issue first, so nobody builds something that does not fit.
 
+Everyone here follows the [code of conduct](CODE_OF_CONDUCT.md).
+
 A new version goes out as [docs/releasing.md](docs/releasing.md) describes.
