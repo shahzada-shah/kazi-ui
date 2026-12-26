@@ -1,0 +1,73 @@
+/*
+ * The Kazi UI foundation: every color, in light and dark, named for the job it does.
+ * Every component reads these, so a change here reaches all of them.
+ * Plain CSS, for any project. The npm package has it as kazi-ui/variables.css.
+ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --background: #ffffff;
+  --surface: #ffffff;
+  --raised: #eeeef0;
+  --raised-hover: #e4e4e7;
+  --tile: #f6f6f7;
+
+  --line: rgb(0 0 0 / 0.08);
+  --line-strong: rgb(0 0 0 / 0.16);
+
+  --foreground: #0a0a0b;
+  --muted: #5c5c63;
+  --subtle: #6b6b73;
+
+  --primary-from: #35353b;
+  --primary-to: #1a1a1e;
+  --primary-foreground: #fafafa;
+
+  --info: #35353b;
+  --info-solid: #1a1a1e;
+  --info-surface: #ececee;
+  --success: #17733f;
+  --success-surface: #e0f4e8;
+  --warning: #8f5600;
+  --warning-surface: #fcf0d9;
+  --danger: #c02a2a;
+  --danger-surface: #fde8e8;
+
+  /* What is mixed into an accent so it reads as text. */
+  --accent-text: black 14%;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #0e0e0e;
+  --surface: #141414;
+  --raised: #282829;
+  --raised-hover: #323234;
+  --tile: #1c1c1c;
+
+  --line: rgb(255 255 255 / 0.075);
+  --line-strong: rgb(255 255 255 / 0.16);
+
+  --foreground: #ededed;
+  --muted: #a0a0a0;
+  --subtle: #929292;
+
+  --primary-from: #ffffff;
+  --primary-to: #dfdfe2;
+  --primary-foreground: #141414;
+
+  --info: #dfdfe2;
+  --info-solid: #ededed;
+  --info-surface: #2a2a2c;
+  --success: #62cf8f;
+  --success-surface: #12301f;
+  --warning: #eeb257;
+  --warning-surface: #38280e;
+  --danger: #ff8080;
+  --danger-surface: #3f1818;
+
+  --accent-text: white 42%;
+}

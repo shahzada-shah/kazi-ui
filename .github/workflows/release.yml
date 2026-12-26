@@ -1,0 +1,35 @@
+# Builds the npm package and leaves it in npm's waiting room. A person approves
+# it on npmjs.com. See docs/releasing.md. It only runs when someone starts it.
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency: release
+
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # Proves to npm that this workflow is ours, so there is no key to steal.
+    steps:
+      # Pinned to exact commits, so nobody can change what runs here.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm run safe
+      - run: npm run lint
+      - run: npm test
+      - run: npm run package -- --release
+      - run: npx --yes npm@11.21.3 stage publish
+        working-directory: package

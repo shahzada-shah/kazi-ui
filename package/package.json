@@ -1,0 +1,42 @@
+{
+  "name": "kazi-ui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "React components with some life in them.",
+  "keywords": ["react", "components", "ui", "ai", "agents", "tailwindcss"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shahzada-shah/kazi-ui.git",
+    "directory": "package"
+  },
+  "type": "module",
+  "sideEffects": ["*.css"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./tailwind.css": "./dist/tailwind.css",
+    "./theme.css": "./dist/theme.css",
+    "./variables.css": "./dist/variables.css",
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "CHANGELOG.md"],
+  "dependencies": {
+    "@internationalized/date": "^3.12.4",
+    "clsx": "^2.1.1",
+    "react-aria": "^3.54.0",
+    "react-stately": "^3.52.0",
+    "tailwind-merge": "^3.7.3"
+  },
+  "peerDependencies": {
+    "react": ">=18.2",
+    "react-dom": ">=18.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

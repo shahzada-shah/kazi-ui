@@ -1,0 +1,13 @@
+name: An idea
+description: A new option or a new component.
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes:
+      label: What are you trying to make?
+      description: The screen or the moment, before the option you have in mind.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: How do you get by today?

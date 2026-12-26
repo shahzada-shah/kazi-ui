@@ -1,0 +1,41 @@
+{
+  "name": "kazi-ui-library",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "lint": "eslint",
+    "types": "tsc --noEmit",
+    "test": "vitest run",
+    "safe": "npm audit --audit-level=high && npm audit signatures",
+    "package": "node package/build.mjs && node package/check.mjs"
+  },
+  "dependencies": {
+    "@internationalized/date": "^3.12.4",
+    "clsx": "^2.1.1",
+    "react": "19.3.1",
+    "react-aria": "^3.54.0",
+    "react-dom": "19.3.1",
+    "react-stately": "^3.52.0",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.6",
+    "@tailwindcss/node": "4.3.3",
+    "@tailwindcss/oxide": "4.3.3",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "axe-core": "^4.14.1",
+    "eslint": "^10",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "jsdom": "^29.1.1",
+    "lightningcss": "1.32.0",
+    "publint": "0.3.25",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^4.1.12"
+  }
+}
