@@ -17,8 +17,13 @@ const expect = (fine, problem) => fine || problems.push(problem);
 
 /* What people install along with it. Adding one is a decision, so it is written down here too. */
 const ALLOWED = ["@internationalized/date", "clsx", "react-aria", "react-stately", "tailwind-merge"];
-/** The code in kilobytes after gzip. */
-const LIMIT = 55;
+/** What an app gets that uses one component, in kilobytes after gzip, with our own code it needs and without the packages above. The library can grow. What someone pays for one button must not. */
+const ONE_COMPONENT = 15;
+/** All components together, so that nothing large slips in unseen. Raise it when new components need it, after a look at the list this prints. */
+const ALL_COMPONENTS = 100;
+/** An app with one icon, and all of them, in kilobytes after gzip. Apps load the ones they use. */
+const ONE_ICON = 1;
+const ALL_ICONS = 100;
 
 expect(!info.scripts, "package/package.json has scripts. A package that runs code when installed is not safe.");
 expect(!info.bin, "package/package.json has a bin.");
@@ -42,8 +47,28 @@ const web = readdirSync(join(HERE, "dist")).filter((file) => file.endsWith(".js"
 const read = (file) => readFileSync(join(HERE, "dist", file), "utf8");
 for (const file of web) if (/\buse(State|Effect|Ref|LayoutEffect|SyncExternalStore)\(/.test(read(file))) expect(read(file).startsWith('"use client";'), `${file} uses hooks but has no "use client".`);
 
-const size = gzipSync(web.map(read).join("\n")).length / 1024;
-expect(size <= LIMIT, `The code is ${size.toFixed(1)} kB. The limit is ${LIMIT} kB.`);
+const isIcon = (file) => /^icons?[-.]/.test(file);
+const kilobytes = (code) => gzipSync(code).length / 1024;
+const size = kilobytes(web.filter((file) => !isIcon(file)).map(read).join("\n"));
+expect(size <= ALL_COMPONENTS, `The components are ${size.toFixed(1)} kB together. The limit is ${ALL_COMPONENTS} kB.`);
+const allIcons = kilobytes(web.filter(isIcon).map(read).join("\n"));
+expect(allIcons <= ALL_ICONS, `The icons are ${allIcons.toFixed(1)} kB. The limit is ${ALL_ICONS} kB.`);
+for (const file of web) if (!isIcon(file)) expect(!/from "\.\/icons/.test(read(file)), `${file} loads every icon. Import from the one file it needs.`);
+
+// What an app gets that uses one thing. Vite comes along with vitest.
+const { build } = await import("vite");
+async function appWith(name, file) {
+  const app = "app-with-one";
+  const made = await build({
+    configFile: false,
+    logLevel: "silent",
+    plugins: [{ name: app, resolveId: (id) => (id.endsWith(app) ? id : null), load: (id) => (id.endsWith(app) ? `export { ${name} } from ${JSON.stringify(join(HERE, "dist", file))};` : null) }],
+    build: { write: false, lib: { entry: app, formats: ["es"], fileName: "app" }, rolldownOptions: { external: [/^react/, ...ALLOWED.map((from) => new RegExp(`^${from}(/|$)`))] } },
+  });
+  return kilobytes([made].flat()[0].output[0].code);
+}
+const oneIcon = await appWith("BellIcon", "icons.js");
+expect(oneIcon <= ONE_ICON, `An app with one icon gets ${oneIcon.toFixed(1)} kB. The limit is ${ONE_ICON} kB, so something keeps the others in.`);
 
 /* ---------- Our own rules ---------- */
 
@@ -73,7 +98,7 @@ for (const [index, theme] of themes.entries())
   }
 
 // The types people load stop at our own, so a strict or older TypeScript has nothing else to trip over.
-const reached = new Set(["index.d.ts"]);
+const reached = new Set(["index.d.ts", "icons.d.ts"]);
 for (const file of reached)
   for (const [, from] of read(file).matchAll(/from "([^"]+)"|import\("([^"]+)"\)/g)) {
     if (from?.startsWith("./")) reached.add(`${from.slice(2, -3)}.d.ts`);
@@ -85,10 +110,24 @@ for (const file of reached)
 const { createElement } = await import("react");
 const { renderToString } = await import("react-dom/server");
 const library = await import(join(HERE, "dist/index.js"));
+const costs = [];
 for (const [name, Component] of Object.entries(library)) {
   if (!/^[A-Z]/.test(name)) continue; // look(), which is not a component.
   const html = renderToString(createElement(Component));
+  costs.push([name, await appWith(name, "index.js")]);
   expect(html.includes("data-kazi"), `${name} has no data-kazi on its outer element, so the ready-made styles miss it.`);
+}
+
+costs.sort(([, a], [, b]) => b - a);
+for (const [name, cost] of costs) expect(cost <= ONE_COMPONENT, `An app with only ${name} gets ${cost.toFixed(1)} kB. The limit is ${ONE_COMPONENT} kB.`);
+console.log(`What one component adds to an app, in kB: ${costs.map(([name, cost]) => `${name} ${cost.toFixed(1)}`).join(", ")}.`);
+
+const icons = Object.entries(await import(join(HERE, "dist/icons.js")));
+expect(icons.length > 200, `Only ${icons.length} icons are in it.`);
+for (const [name, Icon] of icons) {
+  expect(/^[A-Z]\w+Icon$/.test(name), `${name} is in the icons and is not one.`);
+  const html = renderToString(createElement(Icon)) + renderToString(createElement(Icon, { variant: "solid" }));
+  expect(html.split("<path").length > 2 && html.includes("aria-hidden") && !/NaN|undefined/.test(html), `${name} does not draw.`);
 }
 
 const bin = (name, ...args) => {
@@ -115,4 +154,4 @@ if (problems.length) {
   console.error(`The package is not ready:\n\n${problems.map((problem) => `- ${problem}`).join("\n")}`);
   process.exit(1);
 }
-console.log(`${info.name} ${info.version}: ${packed.files.length} files, ${size.toFixed(1)} kB of code, nothing out of place.`);
+console.log(`${info.name} ${info.version}: ${packed.files.length} files, ${size.toFixed(1)} kB of code in all, at most ${costs[0][1].toFixed(1)} kB for one component, ${icons.length} icons of which one adds ${oneIcon.toFixed(1)} kB, nothing out of place.`);

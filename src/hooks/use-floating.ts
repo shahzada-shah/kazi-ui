@@ -5,7 +5,9 @@ import { useLayoutEffect, type RefObject } from "react";
 type Options = {
   /** What it hangs from: an element, or a spot such as where someone right-clicked. */
   from: () => DOMRect | undefined;
-  align?: "start" | "end";
+  align?: "start" | "center" | "end";
+  /** The side it takes when both have room. */
+  prefer?: "top" | "bottom";
   gap?: number;
   /** Makes it exactly as wide as what it hangs from. */
   matchWidth?: boolean;
@@ -16,11 +18,11 @@ type Options = {
 const EDGE = 8;
 
 /**
- * Opens a `popover` panel under something, or over it when there is more room there.
+ * Opens a `popover` panel under something, or over it when there is more room there. `prefer` turns that around.
  * It picks a side once and grows away from it, so a list that gets shorter or longer
  * never makes it jump. The room it has is in `--room`, and the side in `data-side`.
  */
-export function useFloating(panelRef: RefObject<HTMLElement | null>, open: boolean, { from, align = "start", gap = 6, matchWidth = false, onLost }: Options) {
+export function useFloating(panelRef: RefObject<HTMLElement | null>, open: boolean, { from, align = "start", prefer = "bottom", gap = 6, matchWidth = false, onLost }: Options) {
   useLayoutEffect(() => {
     const panel = panelRef.current;
     if (!open || !panel) return;
@@ -40,7 +42,7 @@ export function useFloating(panelRef: RefObject<HTMLElement | null>, open: boole
       const under = bottom - rect.bottom - gap - EDGE;
       if (above === undefined) {
         style.setProperty("--room", "100dvh");
-        above = panel.offsetHeight > under && over > under;
+        above = prefer === "top" ? panel.offsetHeight <= over || over > under : panel.offsetHeight > under && over > under;
       }
       style.setProperty("--room", `${Math.max(above ? over : under, 96)}px`);
       panel.dataset.side = above ? "top" : "bottom";
@@ -49,7 +51,7 @@ export function useFloating(panelRef: RefObject<HTMLElement | null>, open: boole
 
       const { offsetWidth: width } = panel;
       const right = (align === "end") !== (getComputedStyle(panel).direction === "rtl");
-      const left = right ? rect.right - width : rect.left;
+      const left = align === "center" ? rect.left + (rect.width - width) / 2 : right ? rect.right - width : rect.left;
       style.left = `${Math.max(EDGE, Math.min(left, document.documentElement.clientWidth - width - EDGE))}px`;
     }
 
@@ -71,5 +73,5 @@ export function useFloating(panelRef: RefObject<HTMLElement | null>, open: boole
     };
     // It places itself again on every move. New functions on each drawing change nothing.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, align, gap, matchWidth]);
+  }, [open, align, prefer, gap, matchWidth]);
 }

@@ -20,6 +20,21 @@ if (typeof window !== "undefined") {
   HTMLElement.prototype.hidePopover ??= function () {
     this.style.display = "none";
   };
+  globalThis.ResizeObserver ??= class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  } as unknown as typeof ResizeObserver;
+  // The page behind is not blocked here, and Escape is sent by the test.
+  HTMLDialogElement.prototype.showModal ??= function (this: HTMLDialogElement) {
+    this.open = true;
+    this.querySelector<HTMLElement>("input, textarea, button")?.focus();
+  };
+  HTMLDialogElement.prototype.close ??= function (this: HTMLDialogElement) {
+    if (!this.open) return;
+    this.open = false;
+    this.dispatchEvent(new Event("close"));
+  };
 }
 
 /** Fails when a screen reader would have trouble. Colors are checked with the package. */

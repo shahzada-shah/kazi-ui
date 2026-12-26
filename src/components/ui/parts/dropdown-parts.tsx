@@ -125,7 +125,7 @@ export function colors(themed: boolean, accented: boolean) {
     "--drop-solid": solid,
     "--drop-on": themed && !accented ? "var(--surface)" : "var(--primary-foreground, Canvas)",
     "--drop-tone": "var(--tone, var(--drop-text))",
-    "--drop-danger": "var(--danger, var(--destructive, #c62828))",
+    "--drop-danger": "var(--danger, var(--destructive, light-dark(#c02a2a, #ff8080)))",
     "--drop-soft": mix(text, 76),
     "--drop-muted": mix(text, 60),
     "--drop-faint": mix(text, 36),

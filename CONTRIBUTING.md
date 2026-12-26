@@ -23,7 +23,7 @@ GitHub runs the same on every change.
 ## Before a component goes in
 
 - It works with only a keyboard, and a screen reader can say what it is.
-- It looks right in light and dark, with Tailwind and without.
+- It looks right in every mode it offers, with Tailwind and without. If it does not look good in light or in dark, leave that mode out, and give it a surface of its own.
 - It holds still for people who prefer less motion.
 - It has no shadow, glow or focus ring. Thin borders and surfaces do that work.
 - It uses the colors in `src/theme`, never one of its own.

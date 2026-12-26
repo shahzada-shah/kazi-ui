@@ -4,7 +4,7 @@
 <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#components">Components</a> &nbsp;·&nbsp; <a href="docs/README.md">Docs</a> &nbsp;·&nbsp; <a href="docs/theme.md">Theme</a> &nbsp;·&nbsp; <a href="package/CHANGELOG.md">Changelog</a> &nbsp;·&nbsp; <a href="CONTRIBUTING.md">Contributing</a>
 </p>
 
-Kazi UI is a small set of React components, each one finished properly. They come styled, in light and dark, and you change them with a few plain props or your own Tailwind classes.
+Kazi UI is a set of 24 React components and 285 icons, each one finished properly. They come styled, in light and dark, and you change them with a few plain props or your own Tailwind classes.
 
 ```jsx
 import { Calendar, Dropdown, ThinkingOrbs } from "kazi-ui";
@@ -21,12 +21,54 @@ import { Calendar, Dropdown, ThinkingOrbs } from "kazi-ui";
 <a href="docs/swell.md"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset=".github/media/swell-dark.png"><source media="(prefers-reduced-motion: reduce)" srcset=".github/media/swell-light.png"><source media="(prefers-color-scheme: dark)" srcset=".github/media/swell-dark.webp"><img src=".github/media/swell-light.webp" alt="Swell: a glass ball with ripples that travel across it" width="49%"></picture></a>
 <a href="docs/calendar.md"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/media/calendar-dark.png"><img src=".github/media/calendar-light.png" alt="Calendar: June, with the 16th to the 25th picked" width="49%"></picture></a>
 <a href="docs/dropdown.md"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/media/dropdown-dark.png"><img src=".github/media/dropdown-light.png" alt="Dropdown: an open menu with Rename, Duplicate, Move, Share and Archive" width="49%"></picture></a>
+<a href="docs/input.md"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/media/input-dark.png"><img src=".github/media/input-light.png" alt="Input: an email, an address and a city" width="49%"></picture></a>
+<a href="docs/dialog.md"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/media/dialog-dark.png"><img src=".github/media/dialog-light.png" alt="Dialog: Invite people, with a field and two buttons" width="49%"></picture></a>
+<a href="docs/accordion.md"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/media/accordion-dark.png"><img src=".github/media/accordion-light.png" alt="Accordion: dates, payment and keys, with the dates open" width="49%"></picture></a>
+<a href="docs/progress.md"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/media/progress-dark.png"><img src=".github/media/progress-light.png" alt="Progress: two bars and a ring" width="49%"></picture></a>
 </p>
 
-- **[Thinking Orbs](docs/thinking-orbs.md)** show what an agent is doing, and flow into a new shape as the work moves on.
-- **[Swell](docs/swell.md)** is a ball of liquid glass that stands for an assistant. Black in the dark, clear in the light.
-- **[Calendar](docs/calendar.md)** picks a day or a range, by clicking, dragging or typing “24 to 30 june”.
-- **[Dropdown](docs/dropdown.md)** picks one, picks several, or does something, with search and lists from a server.
+### Actions
+
+- **[Button](docs/button.md)** does one thing, and shows when it is busy
+- **[Button Group](docs/button-group.md)** joins buttons that belong together
+- **[Close Button](docs/close-button.md)** is the cross that puts something away
+- **[Toggle Button](docs/toggle-button.md)** turns one thing on and off
+- **[Toggle Button Group](docs/toggle-button-group.md)** picks one or several from a short row
+- **[Reaction Button](docs/reaction-button.md)** counts an emoji
+
+### Forms
+
+- **[Input](docs/input.md)** takes one line of text
+- **[Textarea](docs/textarea.md)** takes more, and grows with it
+- **[Checkbox](docs/checkbox.md)** says yes to one thing, or to several
+- **[Radio Group](docs/radio-group.md)** picks one from a few
+- **[Switch](docs/switch.md)** turns a setting on or off at once
+- **[Dropdown](docs/dropdown.md)** picks one, picks several, or does something, with search
+- **[Calendar](docs/calendar.md)** picks a day or a range
+
+### Structure
+
+- **[Tabs](docs/tabs.md)** shows one of several views in the same place
+- **[Accordion](docs/accordion.md)** opens the parts someone wants to read
+- **[Dialog](docs/dialog.md)** asks for one thing before going on, in the middle, at the side or from the bottom
+- **[Tooltip](docs/tooltip.md)** says a word about what someone points at
+
+### Feedback
+
+- **[Avatar](docs/avatar.md)** shows who it is, alone or in a group
+- **[Badge](docs/badge.md)** shows a state or a count
+- **[Progress](docs/progress.md)** shows how far it is, as a bar or a ring
+- **[Toast](docs/toast.md)** says what happened, and goes
+
+### Agents and visuals
+
+- **[Thinking Orbs](docs/thinking-orbs.md)** show what an agent is doing, and flow into a new shape as the work moves on
+- **[Swell](docs/swell.md)** is a ball of liquid glass that stands for an assistant
+- **[Flock](docs/flock.md)** gathers thousands of points into a shape, always on dark
+
+### Icons
+
+- 285 of our own, from `kazi-ui/icons`, as outline or solid in three weights
 
 Each page has examples, every prop and the keys it listens to.
 

@@ -3,7 +3,8 @@
  *
  *   npm run package
  *
- * Every component in src/components/ui goes in, with the files it imports. The
+ * Every component in src/components/ui goes in, with the files it imports. The icons
+ * are an entry of their own, so nobody loads them along with the components. The
  * output is plain, readable JavaScript: one file for each source file, not minified.
  */
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -51,9 +52,12 @@ function collect(path) {
   writeFileSync(join(STAGE, name), code);
 }
 for (const file of components) collect(join(UI, file));
+collect(join(UI, "icons/icons.ts"));
 
+/** Functions people call themselves. Every other export that starts with a small letter is ours. */
+const CALLED = "toast|closeToast";
 const exportsOf = (path) =>
-  readFileSync(path, "utf8").match(/^export (?:function|const) [A-Z]\w*|^export type (?!\{)[A-Z]\w*/gm).map((line) => line.split(" "));
+  readFileSync(path, "utf8").match(new RegExp(`^export (?:function|const) (?:[A-Z]\\w*|(?:${CALLED})\\b)|^export type (?!\\{)[A-Z]\\w*`, "gm")).map((line) => line.split(" "));
 
 /** Names each export, so nothing internal becomes something people rely on. */
 function index(files, extra = "") {
@@ -100,7 +104,7 @@ function emit(files, outDir, rootDir) {
     process.exit(1);
   }
 }
-emit([join(STAGE, "index.ts")], DIST, STAGE);
+emit([join(STAGE, "index.ts"), join(STAGE, "icons.ts")], DIST, STAGE);
 
 /* ---------- Styles ---------- */
 
@@ -117,7 +121,7 @@ const compiler = await compile('@import "tailwindcss/theme.css";\n@import "tailw
   base: ROOT,
   onDependency() {},
 });
-const classes = new Scanner({ sources: [{ base: DIST, pattern: "*.js", negated: false }] }).scan();
+const classes = new Scanner({ sources: [{ base: DIST, pattern: "*.js", negated: false }, { base: DIST, pattern: "icon*.js", negated: true }] }).scan();
 const targets = { chrome: 111 << 16, safari: (16 << 16) | (4 << 8), firefox: 128 << 16 };
 const inside = {
   type: "pseudo-class",
@@ -149,12 +153,15 @@ const reset = `${own}, ${own}::before, ${own}::after {
   padding: 0;
   border: 0 solid;
 }
-${own}:where(button, input) {
+${own}:where(button, input, textarea) {
   border-radius: 0;
   background: transparent;
   color: inherit;
   font: inherit;
   letter-spacing: inherit;
+}
+${own}:where(h2, h3, h4, h5, h6) {
+  font: inherit;
 }
 ${own}:where(button) {
   cursor: pointer;
