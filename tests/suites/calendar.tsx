@@ -29,6 +29,11 @@ export const calendarSuite = (name: string, Calendar: typeof Free) =>
       expect(document.querySelector<HTMLInputElement>("input[name=due]")!.value).toBe("2026-06-10");
     });
 
+    it("says the day its icon shows", () => {
+      render(<Calendar variant="field" label="Due" defaultValue="2026-06-10" />);
+      expect(screen.getByRole("button", { name: "Open the calendar, 10" })).toBeTruthy();
+    });
+
     it("stays on the month when a neighbor of it is picked", async () => {
       const user = userEvent.setup();
       const change = vi.fn();

@@ -85,6 +85,9 @@ function Field<Value>({
   );
   const title = label ?? placeholder ?? words.open;
 
+  /** The number in the icon. Its button says it too, for people who ask for what they see. */
+  const shown = ready && today ? dateOf(picked[0] ?? today) : undefined;
+
   return (
     <>
       {label && (
@@ -102,7 +105,7 @@ function Field<Value>({
         <button
           type="button"
           tabIndex={-1}
-          aria-label={words.open}
+          aria-label={[words.open, shown].filter(Boolean).join(", ")}
           onClick={() => {
             if (open) return close();
             reveal();
@@ -110,7 +113,7 @@ function Field<Value>({
           }}
           className="text-(--cal-muted) outline-none"
         >
-          <CalendarIcon day={ready && today ? dateOf(picked[0] ?? today) : undefined} />
+          <CalendarIcon day={shown} />
         </button>
         <input
           ref={inputRef}

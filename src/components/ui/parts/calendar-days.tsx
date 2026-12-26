@@ -119,7 +119,7 @@ export function Days<Value>({ picker, from: page, oneWeek = false, outside = tru
                 !on && !off && "hover:bg-(--cal-hover)",
                 [0, 6].includes(weekday(day)) && "text-(--cal-soft)",
                 day === today && !on && "font-semibold text-(--cal-tone)",
-                !inMonth(day) && "text-(--cal-faint)",
+                !inMonth(day) && "text-(--cal-muted)",
                 !reached && !on && "text-(--cal-faint)",
                 off && "cursor-not-allowed text-(--cal-faint)",
                 off && !isBlocked(day, { min: limits.min, max: limits.max }) && "line-through decoration-1",
