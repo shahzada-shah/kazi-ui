@@ -10,13 +10,34 @@ import { expectReadable } from "../setup";
 
 export const escape = () => fireEvent(screen.getByRole("dialog"), new Event("cancel", { cancelable: true }));
 
-/** What is in both the free library and Pro. */
-export const basicsSuite = (name: string, { Dialog, Input, Progress, Tabs, Toaster, toast, closeToast }: { Dialog: typeof FreeDialog; Input: typeof FreeInput; Progress: typeof FreeProgress; Tabs: typeof FreeTabs; Toaster: typeof FreeToaster; toast: typeof FreeToast; closeToast: typeof FreeClose }) => {
+/** What these components do, wherever they are used. */
+export const basicsSuite = (
+  name: string,
+  {
+    Dialog,
+    Input,
+    Progress,
+    Tabs,
+    Toaster,
+    toast,
+    closeToast,
+  }: {
+    Dialog: typeof FreeDialog;
+    Input: typeof FreeInput;
+    Progress: typeof FreeProgress;
+    Tabs: typeof FreeTabs;
+    Toaster: typeof FreeToaster;
+    toast: typeof FreeToast;
+    closeToast: typeof FreeClose;
+  },
+) => {
   describe(`${name}: Input`, () => {
     it("has its label, hint and error read out", async () => {
       const { rerender } = render(<Input label="Email" hint="We never share it" />);
       const input = screen.getByRole("textbox", { name: "Email" });
-      expect(document.getElementById(input.getAttribute("aria-describedby")!)?.textContent).toContain("We never share it");
+      expect(document.getElementById(input.getAttribute("aria-describedby")!)?.textContent).toContain(
+        "We never share it",
+      );
       await expectReadable();
       rerender(<Input label="Email" error="Not an address" />);
       expect(input.getAttribute("aria-invalid")).toBe("true");
@@ -49,7 +70,11 @@ export const basicsSuite = (name: string, { Dialog, Input, Progress, Tabs, Toast
   });
 
   describe(`${name}: Tabs`, () => {
-    const items = [{ label: "One", content: "First" }, { label: "Off", content: "Never", disabled: true }, { label: "Two", content: "Second" }];
+    const items = [
+      { label: "One", content: "First" },
+      { label: "Off", content: "Never", disabled: true },
+      { label: "Two", content: "Second" },
+    ];
 
     it("moves with the arrows, past one that is off", async () => {
       const user = userEvent.setup();
@@ -82,7 +107,11 @@ export const basicsSuite = (name: string, { Dialog, Input, Progress, Tabs, Toast
     it("opens from its button and closes with Escape or the cross", async () => {
       const user = userEvent.setup();
       const change = vi.fn();
-      render(<Dialog trigger={<button>Open</button>} title="Invite" description="They can read it" onOpenChange={change}><input aria-label="Email" /></Dialog>);
+      render(
+        <Dialog trigger={<button>Open</button>} title="Invite" description="They can read it" onOpenChange={change}>
+          <input aria-label="Email" />
+        </Dialog>,
+      );
       await user.click(screen.getByRole("button", { name: "Open" }));
       expect(change).toHaveBeenLastCalledWith(true);
       expect(screen.getByRole("dialog", { name: "Invite" })).toBeTruthy();
@@ -98,7 +127,15 @@ export const basicsSuite = (name: string, { Dialog, Input, Progress, Tabs, Toast
     it("needs an answer when it is locked", async () => {
       const user = userEvent.setup();
       const change = vi.fn();
-      render(<Dialog defaultOpen locked title="Delete it?" onOpenChange={change} actions={(close) => <button onClick={close}>Keep</button>} />);
+      render(
+        <Dialog
+          defaultOpen
+          locked
+          title="Delete it?"
+          onOpenChange={change}
+          actions={(close) => <button onClick={close}>Keep</button>}
+        />,
+      );
       escape();
       expect(change).not.toHaveBeenCalled();
       expect(screen.queryByRole("button", { name: "Close" })).toBeNull();

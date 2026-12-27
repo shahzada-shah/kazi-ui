@@ -18,7 +18,13 @@ export const readItems = (items: ToggleGroupBaseProps<ToggleMode>["items"] = NO_
   });
 
 /** Keeps what is picked, or follows the value it is given. */
-export function usePicked<Mode extends ToggleMode>({ mode, value, defaultValue, onValueChange, max }: Pick<ToggleGroupBaseProps<Mode>, "mode" | "value" | "defaultValue" | "onValueChange" | "max">) {
+export function usePicked<Mode extends ToggleMode>({
+  mode,
+  value,
+  defaultValue,
+  onValueChange,
+  max,
+}: Pick<ToggleGroupBaseProps<Mode>, "mode" | "value" | "defaultValue" | "onValueChange" | "max">) {
   const several = mode === "multiple";
   const [kept, setKept] = useState<string | string[] | null>(defaultValue ?? (several ? [] : null));
   const saved: string | string[] | null = value === undefined ? kept : value;
@@ -71,7 +77,8 @@ export function ToggleGroupBase<Mode extends ToggleMode = "single">({
   const radio = !several && !clearable;
   const box = useRef<HTMLDivElement>(null);
   const [reached, setReached] = useState<string | null>(null);
-  const isOff = (item: (typeof list)[number]) => disabled || Boolean(item.disabled) || (full && !picked.includes(item.value));
+  const isOff = (item: (typeof list)[number]) =>
+    disabled || Boolean(item.disabled) || (full && !picked.includes(item.value));
   const usable = list.filter((item) => !isOff(item)).map((item) => item.value);
   /** The one Tab goes to. The arrows do the rest. */
   const stop = [radio ? undefined : reached, picked[0], usable[0]].find((each) => each && usable.includes(each));
@@ -88,7 +95,11 @@ export function ToggleGroupBase<Mode extends ToggleMode = "single">({
     if (!from || !to) return;
     to.querySelector("[data-mark]")?.animate(
       [
-        { translate: `${from.offsetLeft - to.offsetLeft}px ${from.offsetTop - to.offsetTop}px`, width: `${from.offsetWidth}px`, height: `${from.offsetHeight}px` },
+        {
+          translate: `${from.offsetLeft - to.offsetLeft}px ${from.offsetTop - to.offsetTop}px`,
+          width: `${from.offsetWidth}px`,
+          height: `${from.offsetHeight}px`,
+        },
         { translate: "0", width: `${to.offsetWidth}px`, height: `${to.offsetHeight}px` },
       ],
       { duration: 340, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
@@ -116,13 +127,26 @@ export function ToggleGroupBase<Mode extends ToggleMode = "single">({
       aria-orientation={radio && vertical ? "vertical" : undefined}
       onKeyDown={onKeyDown}
       {...attributes}
-      className={cn("relative", groupShape({ variant, size, vertical }), stretch && "flex w-full", motion && "moves", className)}
-      style={{ ...buttonColors(Boolean(theme), Boolean(accent)), ...onTrack, ...groupCorners(vertical), ...accented, ...style }}
+      className={cn(
+        "relative",
+        groupShape({ variant, size, vertical }),
+        stretch && "flex w-full",
+        motion && "moves",
+        className,
+      )}
+      style={{
+        ...buttonColors(Boolean(theme), Boolean(accent)),
+        ...onTrack,
+        ...groupCorners(vertical),
+        ...accented,
+        ...style,
+      }}
       {...props}
     >
       {list.map((item, index) => {
         const on = picked.includes(item.value);
-        const beside = (step: number) => several && on && Boolean(list[index + step]) && picked.includes(list[index + step].value);
+        const beside = (step: number) =>
+          several && on && Boolean(list[index + step]) && picked.includes(list[index + step].value);
         const bare = iconOnly && item.icon;
         return (
           <button
@@ -149,7 +173,10 @@ export function ToggleGroupBase<Mode extends ToggleMode = "single">({
               bare ? (vertical ? "px-[calc((var(--item)-1.15em)/2)]" : "w-(--item)") : "px-[calc(var(--pad)*0.85)]",
               stretch && "min-w-0 flex-1 px-2",
               !on && "text-(--btn-muted) hover:text-(--btn-tone)",
-              on && (fill === "solid" ? "z-1 text-(--btn-on) hover:bg-transparent hover:text-(--btn-on)" : "z-1 text-(--btn-tone) hover:bg-transparent"),
+              on &&
+                (fill === "solid"
+                  ? "z-1 text-(--btn-on) hover:bg-transparent hover:text-(--btn-on)"
+                  : "z-1 text-(--btn-tone) hover:bg-transparent"),
             )}
           >
             {/* Two that touch become one shape. */}
@@ -159,18 +186,31 @@ export function ToggleGroupBase<Mode extends ToggleMode = "single">({
               className={cn(
                 "absolute top-0 left-0 size-full rounded-[inherit]",
                 fill === "solid" ? "bg-(--btn-solid)" : "bg-(--btn-on-soft)",
-                several ? cn("opacity-0", !still && "transition-[opacity,border-radius] duration-200", on && "opacity-100") : !on && "hidden",
+                several
+                  ? cn("opacity-0", !still && "transition-[opacity,border-radius] duration-200", on && "opacity-100")
+                  : !on && "hidden",
                 beside(-1) && (vertical ? "rounded-t-none" : "rounded-s-none"),
                 beside(1) && (vertical ? "rounded-b-none" : "rounded-e-none"),
               )}
             />
-            {item.icon && <span aria-hidden className="relative flex">{item.icon}</span>}
+            {item.icon && (
+              <span aria-hidden className="relative flex">
+                {item.icon}
+              </span>
+            )}
             {!bare && <span className="relative truncate">{item.label}</span>}
-            {item.detail && <span className="relative text-[0.92em] font-normal tabular-nums opacity-65">{item.detail}</span>}
+            {item.detail && (
+              <span className="relative text-[0.92em] font-normal tabular-nums opacity-65">{item.detail}</span>
+            )}
           </button>
         );
       })}
-      {name && (several ? picked.map((each) => <input key={each} type="hidden" name={name} value={each} />) : <input type="hidden" name={name} value={picked[0] ?? ""} />)}
+      {name &&
+        (several ? (
+          picked.map((each) => <input key={each} type="hidden" name={name} value={each} />)
+        ) : (
+          <input type="hidden" name={name} value={picked[0] ?? ""} />
+        ))}
     </div>
   );
 }

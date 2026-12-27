@@ -1,6 +1,6 @@
 # Badge
 
-A word or a number that says what state something is in.
+A small label for a status or a count.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="../.github/media/badge-dark.png"><img src="../.github/media/badge-light.png" alt="Badge" width="560"></picture>
 
@@ -9,7 +9,6 @@ A word or a number that says what state something is in.
 - A number that rolls, alone or on the corner of a button
 - A dot that breathes while something goes on
 - A cross to take it off
-- Light and dark, corners, motion and an accent, like every component
 
 ## When to use it
 
@@ -23,7 +22,9 @@ import { Badge } from "kazi-ui";
 
 export function Example() {
   return (
-    <Badge tone="success" dot>Live</Badge>
+    <Badge tone="success" dot>
+      Live
+    </Badge>
   );
 }
 ```
@@ -35,7 +36,11 @@ export function Example() {
 Give it what it sits on. A label says what the number means.
 
 ```tsx
-<Badge count={3} label="3 unread" on={<Button variant="soft" icon={<BellIcon />} aria-label="News" />} />
+<Badge
+  count={3}
+  label="3 unread"
+  on={<Button variant="soft" icon={<BellIcon />} aria-label="News" />}
+/>
 ```
 
 ### Kinds
@@ -43,9 +48,15 @@ Give it what it sits on. A label says what the number means.
 Say it in words too, since not everyone sees the color.
 
 ```tsx
-<Badge tone="success" dot>Live</Badge>
-<Badge tone="warning" dot>Late</Badge>
-<Badge tone="danger" dot>Failed</Badge>
+<Badge tone="success" dot>
+  Live
+</Badge>
+<Badge tone="warning" dot>
+  Late
+</Badge>
+<Badge tone="danger" dot>
+  Failed
+</Badge>
 ```
 
 ### Tags
@@ -53,11 +64,18 @@ Say it in words too, since not everyone sees the color.
 Name each cross after what it takes off.
 
 ```tsx
-{tags.map((name) => (
-  <Badge key={name} size="large" onRemove={() => remove(name)} removeLabel={`Remove ${name}`}>
-    {name}
-  </Badge>
-))}
+{
+  tags.map((name) => (
+    <Badge
+      key={name}
+      size="large"
+      onRemove={() => remove(name)}
+      removeLabel={`Remove ${name}`}
+    >
+      {name}
+    </Badge>
+  ));
+}
 ```
 
 ## Props

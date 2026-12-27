@@ -28,14 +28,17 @@ mkdirSync(STAGE, { recursive: true });
 /* ---------- Collect ---------- */
 
 const IMPORT = /((?:from|import)\s+)"(@\/[^"]+|\.{1,2}\/[^"]+)"/g;
-const components = readdirSync(UI).filter((file) => file.endsWith(".tsx")).sort();
+const components = readdirSync(UI)
+  .filter((file) => file.endsWith(".tsx"))
+  .sort();
 const taken = new Map();
 
 /** Copies a file and what it imports into one flat folder, and points the imports at it. */
 function collect(path) {
   const name = basename(path);
   if (taken.has(name)) {
-    if (taken.get(name) !== path) throw new Error(`Two files are called ${name}. Rename one: they share a folder in the package.`);
+    if (taken.get(name) !== path)
+      throw new Error(`Two files are called ${name}. Rename one: they share a folder in the package.`);
     return;
   }
   taken.set(name, path);
@@ -52,12 +55,16 @@ function collect(path) {
   writeFileSync(join(STAGE, name), code);
 }
 for (const file of components) collect(join(UI, file));
-collect(join(UI, "icons/icons.ts"));
+/** Entries beside the components. Each is one file people import from. */
+const ICONS = ["icons/icons.ts", "icons/icons-animated.tsx", "icons/icons-dynamic.tsx", "icons/icons-meta.ts"];
+for (const file of ICONS) collect(join(UI, file));
 
 /** Functions people call themselves. Every other export that starts with a small letter is ours. */
 const CALLED = "toast|closeToast";
 const exportsOf = (path) =>
-  readFileSync(path, "utf8").match(new RegExp(`^export (?:function|const) (?:[A-Z]\\w*|(?:${CALLED})\\b)|^export type (?!\\{)[A-Z]\\w*`, "gm")).map((line) => line.split(" "));
+  readFileSync(path, "utf8")
+    .match(new RegExp(`^export (?:function|const) (?:[A-Z]\\w*|(?:${CALLED})\\b)|^export type (?!\\{)[A-Z]\\w*`, "gm"))
+    .map((line) => line.split(" "));
 
 /** Names each export, so nothing internal becomes something people rely on. */
 function index(files, extra = "") {
@@ -68,7 +75,12 @@ function index(files, extra = "") {
         const values = found.filter(([, kind]) => kind !== "type").map(([, , name]) => name);
         const types = found.filter(([, kind]) => kind === "type").map(([, , name]) => name);
         // Types a component passes on, such as `export type { OrbState }`.
-        const passed = [...readFileSync(path, "utf8").matchAll(/^export type \{([^}]+)\}/gm)].flatMap(([, names]) => names.split(",").map((name) => name.trim().split(" as ").pop()).filter(Boolean));
+        const passed = [...readFileSync(path, "utf8").matchAll(/^export type \{([^}]+)\}/gm)].flatMap(([, names]) =>
+          names
+            .split(",")
+            .map((name) => name.trim().split(" as ").pop())
+            .filter(Boolean),
+        );
         return `export { ${[...values, ...[...types, ...passed].map((name) => `type ${name}`)].join(", ")} } from "${from}";`;
       })
       .join("\n") + `\n${extra}`
@@ -100,11 +112,17 @@ function emit(files, outDir, rootDir) {
   });
   const problems = [...ts.getPreEmitDiagnostics(program), ...program.emit().diagnostics];
   if (problems.length) {
-    console.error(ts.formatDiagnostics(problems, { getCanonicalFileName: (f) => f, getCurrentDirectory: () => ROOT, getNewLine: () => "\n" }));
+    console.error(
+      ts.formatDiagnostics(problems, {
+        getCanonicalFileName: (f) => f,
+        getCurrentDirectory: () => ROOT,
+        getNewLine: () => "\n",
+      }),
+    );
     process.exit(1);
   }
 }
-emit([join(STAGE, "index.ts"), join(STAGE, "icons.ts")], DIST, STAGE);
+emit([join(STAGE, "index.ts"), ...ICONS.map((file) => join(STAGE, basename(file)))], DIST, STAGE);
 
 /* ---------- Styles ---------- */
 
@@ -114,14 +132,22 @@ const look = readFileSync(join(SRC, "lib/look.css"), "utf8");
 for (const file of ["variables.css", "theme.css"]) copyFileSync(join(SRC, "theme", file), join(DIST, file));
 
 // For projects with Tailwind: it finds the classes in the package and makes only those.
-writeFileSync(join(DIST, "tailwind.css"), `/* Kazi UI, for projects with Tailwind CSS 4. Import it after tailwindcss. */\n@source "./*.js";\n\n${look}`);
+writeFileSync(
+  join(DIST, "tailwind.css"),
+  `/* Kazi UI, for projects with Tailwind CSS 4. Import it after tailwindcss. */\n@source "./*.js";\n\n${look}`,
+);
 
 // For everyone else: the classes ready made, and kept to Kazi UI components.
 const compiler = await compile('@import "tailwindcss/theme.css";\n@import "tailwindcss/utilities.css" source(none);', {
   base: ROOT,
   onDependency() {},
 });
-const classes = new Scanner({ sources: [{ base: DIST, pattern: "*.js", negated: false }, { base: DIST, pattern: "icon*.js", negated: true }] }).scan();
+const classes = new Scanner({
+  sources: [
+    { base: DIST, pattern: "*.js", negated: false },
+    { base: DIST, pattern: "icon*.js", negated: true },
+  ],
+}).scan();
 const targets = { chrome: 111 << 16, safari: (16 << 16) | (4 << 8), firefox: 128 << 16 };
 const inside = {
   type: "pseudo-class",
@@ -138,7 +164,9 @@ const scoped = transform({
   targets,
   visitor: {
     Selector(selector) {
-      const root = selector.some((part) => part.type === "pseudo-class" && (part.kind === "root" || part.kind === "host"));
+      const root = selector.some(
+        (part) => part.type === "pseudo-class" && (part.kind === "root" || part.kind === "host"),
+      );
       if (root) return [{ type: "attribute", name: "data-kazi" }];
       const at = selector.findIndex((part) => part.type === "pseudo-element");
       return at < 0 ? [...selector, inside] : [...selector.slice(0, at), inside, ...selector.slice(at)];
@@ -160,8 +188,29 @@ ${own}:where(button, input, textarea) {
   font: inherit;
   letter-spacing: inherit;
 }
-${own}:where(h2, h3, h4, h5, h6) {
+${own}:where(h1, h2, h3, h4, h5, h6) {
   font: inherit;
+}
+${own}:where(a) {
+  color: inherit;
+  text-decoration: inherit;
+}
+${own}:where(ol, ul, menu) {
+  list-style: none;
+}
+${own}:where(table) {
+  border-color: inherit;
+  border-collapse: collapse;
+  text-indent: 0;
+}
+${own}:where(b, strong) {
+  font-weight: bolder;
+}
+${own}:where(img, video) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
 }
 ${own}:where(button) {
   cursor: pointer;

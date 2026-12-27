@@ -11,7 +11,19 @@ import { LEVELS, type CalendarPicker } from "./use-calendar";
 type Arrows = Pick<CalendarAria, "prevButtonProps" | "nextButtonProps">;
 
 /** What React Aria needs around a calendar. It also reads out a new month and a new pick. */
-export function CalendarFrame<Value>({ picker, name, locale, className, children }: { picker: CalendarPicker<Value>; name?: string; locale: string; className?: string; children: (arrows: Arrows) => ReactNode }) {
+export function CalendarFrame<Value>({
+  picker,
+  name,
+  locale,
+  className,
+  children,
+}: {
+  picker: CalendarPicker<Value>;
+  name?: string;
+  locale: string;
+  className?: string;
+  children: (arrows: Arrows) => ReactNode;
+}) {
   const { state, ready, today } = picker;
   const frame = { name, className, children, dir: isRTL(locale) ? "rtl" : undefined };
   return (
@@ -31,9 +43,20 @@ export function CalendarFrame<Value>({ picker, name, locale, className, children
   );
 }
 
-type FrameProps<State> = { state: State; name?: string; className?: string; dir?: string; children: (arrows: Arrows) => ReactNode };
+type FrameProps<State> = {
+  state: State;
+  name?: string;
+  className?: string;
+  dir?: string;
+  children: (arrows: Arrows) => ReactNode;
+};
 
-function DayFrame({ state, name, children, ...props }: FrameProps<CalendarState<"single"> | CalendarState<"multiple">>) {
+function DayFrame({
+  state,
+  name,
+  children,
+  ...props
+}: FrameProps<CalendarState<"single"> | CalendarState<"multiple">>) {
   const { calendarProps, ...arrows } = useCalendar({ "aria-label": name }, state as CalendarState);
   return (
     <div {...calendarProps} {...props}>
@@ -57,20 +80,37 @@ export function Arrow({ by, label, ...props }: { by: 1 | -1; label: string } & A
   const element = useRef<HTMLButtonElement>(null);
   const { buttonProps } = useButton({ ...props, "aria-label": label }, element);
   return (
-    <button {...buttonProps} ref={element} className={cn(plainButton, "size-8 text-(--cal-muted) hover:text-(--cal-text) disabled:pointer-events-none disabled:opacity-30")}>
+    <button
+      {...buttonProps}
+      ref={element}
+      className={cn(
+        plainButton,
+        "size-8 text-(--cal-muted) hover:text-(--cal-text) disabled:pointer-events-none disabled:opacity-30",
+      )}
+    >
       <Chevron className={cn("size-4", by < 0 ? "rotate-180 rtl:rotate-0" : "rtl:rotate-180")} />
     </button>
   );
 }
 
 /** Goes back to today, once it is out of sight. */
-export function BackToToday<Value>({ picker: { level, today, isShown, limits, show }, children }: { picker: CalendarPicker<Value>; children: ReactNode }) {
-  if (level !== "days" || !today || isShown(today) || isBlocked(today, { min: limits.min, max: limits.max })) return null;
+export function BackToToday<Value>({
+  picker: { level, today, isShown, limits, show },
+  children,
+}: {
+  picker: CalendarPicker<Value>;
+  children: ReactNode;
+}) {
+  if (level !== "days" || !today || isShown(today) || isBlocked(today, { min: limits.min, max: limits.max }))
+    return null;
   return (
     <button
       type="button"
       onClick={() => show(today)}
-      className={cn(plainButton, "h-8 px-2.5 text-[0.8125rem] font-medium text-(--cal-muted) hover:text-(--cal-text) motion-safe:animate-[look-label-in_0.3s_ease-out]")}
+      className={cn(
+        plainButton,
+        "h-8 px-2.5 text-[0.8125rem] font-medium text-(--cal-muted) hover:text-(--cal-text) motion-safe:animate-[look-label-in_0.3s_ease-out]",
+      )}
     >
       {children}
     </button>
@@ -104,7 +144,13 @@ export function TitleButton<Value>({
       {level === "years" ? (
         `${yearOf(day)} – ${yearOf(day) + 11}`
       ) : (
-        <span key={day} className={cn("inline-block whitespace-nowrap", turned && !still && "motion-safe:animate-[look-label-in_0.35s_cubic-bezier(0.22,1,0.36,1)]")}>
+        <span
+          key={day}
+          className={cn(
+            "inline-block whitespace-nowrap",
+            turned && !still && "motion-safe:animate-[look-label-in_0.35s_cubic-bezier(0.22,1,0.36,1)]",
+          )}
+        >
           {level === "days" && <>{formatDay(day, locale, { month: "long" })} </>}
           <span className={level === "days" ? "text-(--cal-muted)" : undefined}>{yearOf(day)}</span>
         </span>
@@ -120,7 +166,15 @@ export function TitleButton<Value>({
 }
 
 /** The names of the days above their columns. */
-export const Weekdays = ({ weekStart, locale, className }: { weekStart: number; locale: string; className?: string }) => (
+export const Weekdays = ({
+  weekStart,
+  locale,
+  className,
+}: {
+  weekStart: number;
+  locale: string;
+  className?: string;
+}) => (
   <div className={cn("flex h-7 items-center ps-(--lead) text-[0.6875rem] font-medium text-(--cal-muted)", className)}>
     {weekdayNames(weeksOf("2026-06-01", weekStart)[0], locale).map((name, day) => (
       <span key={day} className="w-(--day) text-center">
@@ -158,7 +212,10 @@ export function CalendarPage<Value>({
         event.preventDefault();
         clear();
       }}
-      className={cn("relative h-[calc(var(--day)*var(--rows)+1.75rem)] touch-pan-y overflow-clip select-none", !still && "transition-[height] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]")}
+      className={cn(
+        "relative h-[calc(var(--day)*var(--rows)+1.75rem)] touch-pan-y overflow-clip select-none",
+        !still && "transition-[height] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]",
+      )}
       style={{ "--rows": level === "days" ? rows : 6 } as CSSProperties}
     >
       <div aria-hidden className={cn("transition-opacity duration-200", level !== "days" && "opacity-0")}>

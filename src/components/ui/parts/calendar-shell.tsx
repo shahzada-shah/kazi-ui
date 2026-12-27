@@ -16,7 +16,21 @@ type ShellProps<Value> = {
   words: CalendarLabels;
   /** Whether the text in a field can only be read. */
   readOnly?: boolean;
-  given: Pick<CalendarBaseProps, "size" | "weekNumbers" | "label" | "placeholder" | "name" | "accent" | "theme" | "motion" | "corners" | "className" | "style" | "id">;
+  given: Pick<
+    CalendarBaseProps,
+    | "size"
+    | "weekNumbers"
+    | "label"
+    | "placeholder"
+    | "name"
+    | "accent"
+    | "theme"
+    | "motion"
+    | "corners"
+    | "className"
+    | "style"
+    | "id"
+  >;
   children: ReactNode;
 } & Omit<ComponentProps<"div">, "children">;
 
@@ -26,7 +40,20 @@ export function CalendarShell<Value>({
   shape,
   words,
   readOnly,
-  given: { size = "medium", weekNumbers, label, placeholder, name, accent, theme, motion, corners, className, style, id },
+  given: {
+    size = "medium",
+    weekNumbers,
+    label,
+    placeholder,
+    name,
+    accent,
+    theme,
+    motion,
+    corners,
+    className,
+    style,
+    id,
+  },
   children,
   ...props
 }: ShellProps<Value>) {
@@ -47,14 +74,17 @@ export function CalendarShell<Value>({
         disabled && "opacity-50",
         className,
       )}
-      style={{ ...colors(Boolean(theme), Boolean(accent)), "--lead": weekNumbers ? "1.75rem" : "0px", ...attributes.style, ...style } as CSSProperties}
+      style={
+        {
+          ...colors(Boolean(theme), Boolean(accent)),
+          "--lead": weekNumbers ? "1.75rem" : "0px",
+          ...attributes.style,
+          ...style,
+        } as CSSProperties
+      }
       {...props}
     >
-      {field ? (
-        <Field {...{ picker, words, readOnly, label, placeholder, id }}>{children}</Field>
-      ) : (
-        children
-      )}
+      {field ? <Field {...{ picker, words, readOnly, label, placeholder, id }}>{children}</Field> : children}
       {name && <input type="hidden" name={name} value={rules.send(saved)} />}
     </div>
   );
@@ -62,14 +92,36 @@ export function CalendarShell<Value>({
 
 /** A date to type, with the calendar under it. */
 function Field<Value>({
-  picker: { rules, saved, picked, today, still, typed, setTyped, preview, commit, change, clear, open, reveal, close, input: inputRef, panel: panelRef, disabled, ready },
+  picker: {
+    rules,
+    saved,
+    picked,
+    today,
+    still,
+    typed,
+    setTyped,
+    preview,
+    commit,
+    change,
+    clear,
+    open,
+    reveal,
+    close,
+    input: inputRef,
+    panel: panelRef,
+    disabled,
+    ready,
+  },
   words,
   readOnly,
   label,
   placeholder,
   id,
   children,
-}: { id?: string; label?: string; placeholder?: string } & Pick<ShellProps<Value>, "picker" | "words" | "readOnly" | "children">) {
+}: { id?: string; label?: string; placeholder?: string } & Pick<
+  ShellProps<Value>,
+  "picker" | "words" | "readOnly" | "children"
+>) {
   const box = useRef<HTMLDivElement>(null);
   const own = useId();
   useFloating(panelRef, open, { from: () => box.current?.getBoundingClientRect(), onLost: () => close() });
@@ -147,7 +199,11 @@ function Field<Value>({
             if (event.key === "Enter" && (typed !== null || open)) {
               event.preventDefault();
               if (typed === null) close();
-              else if (!commit() && !still) box.current?.animate({ translate: ["0", "-5px", "4px", "-2px", "0"] }, { duration: 260, easing: "ease-out" });
+              else if (!commit() && !still)
+                box.current?.animate(
+                  { translate: ["0", "-5px", "4px", "-2px", "0"] },
+                  { duration: 260, easing: "ease-out" },
+                );
             }
             if (event.key === "Escape" && (open || typed !== null)) {
               event.stopPropagation();
@@ -158,7 +214,11 @@ function Field<Value>({
               event.preventDefault();
               reveal();
               if (preview) change(preview);
-              requestAnimationFrame(() => panelRef.current?.querySelector<HTMLElement>('[data-page="now"] [data-day][tabindex="0"]')?.focus({ preventScroll: true }));
+              requestAnimationFrame(() =>
+                panelRef.current
+                  ?.querySelector<HTMLElement>('[data-page="now"] [data-day][tabindex="0"]')
+                  ?.focus({ preventScroll: true }),
+              );
             }
           }}
           className="h-full min-w-0 flex-1 truncate bg-transparent outline-none placeholder:text-(--cal-muted)"
@@ -171,9 +231,20 @@ function Field<Value>({
               clear();
               inputRef.current?.focus({ preventScroll: true });
             }}
-            className={cn(plainButton, "size-7.5 text-(--cal-muted) opacity-0 group-focus-within/field:opacity-100 group-hover/field:opacity-100 hover:text-(--cal-text) focus-visible:opacity-100 pointer-coarse:opacity-100")}
+            className={cn(
+              plainButton,
+              "size-7.5 text-(--cal-muted) opacity-0 group-focus-within/field:opacity-100 group-hover/field:opacity-100 hover:text-(--cal-text) focus-visible:opacity-100 pointer-coarse:opacity-100",
+            )}
           >
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden className="size-3.5">
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              aria-hidden
+              className="size-3.5"
+            >
               <path d="m4 4 8 8M12 4l-8 8" />
             </svg>
           </button>

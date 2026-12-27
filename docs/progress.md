@@ -1,6 +1,6 @@
 # Progress
 
-How far it is, as a bar, in steps or as a ring.
+Progress as a bar, a ring or steps.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="../.github/media/progress-dark.png"><img src="../.github/media/progress-light.png" alt="Progress" width="560"></picture>
 
@@ -8,7 +8,6 @@ How far it is, as a bar, in steps or as a ring.
 - A number that rolls along, as a percentage or a count
 - Moves by itself while nobody knows how long
 - Done and failed, with a sign that draws itself
-- Light and dark, corners, motion and an accent, like every component
 
 ## When to use it
 
@@ -42,7 +41,14 @@ Leave the value out until there is one.
 Set max to how many there are, and show the count.
 
 ```tsx
-<Progress label="Your boat" steps={4} max={4} value={2} shows="count" fillMotion="spring" />
+<Progress
+  label="Your boat"
+  steps={4}
+  max={4}
+  value={2}
+  shows="count"
+  fillMotion="spring"
+/>
 ```
 
 ### A ring
@@ -59,7 +65,12 @@ The large one holds a number. The small one goes beside a line of text.
 Say in the hint what happened and what to do.
 
 ```tsx
-<Progress label="Films" value={0.58} state="failed" hint="The connection broke at 7 of 12" />
+<Progress
+  label="Films"
+  value={0.58}
+  state="failed"
+  hint="The connection broke at 7 of 12"
+/>
 ```
 
 ## Props

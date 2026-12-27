@@ -1,6 +1,6 @@
 # Tooltip
 
-A word about something, for whoever points at it.
+A short label on hover or keyboard focus.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="../.github/media/tooltip-dark.png"><img src="../.github/media/tooltip-light.png" alt="Tooltip" width="560"></picture>
 
@@ -8,7 +8,6 @@ A word about something, for whoever points at it.
 - Follows the keyboard as well as the pointer
 - Ink for a word, paper for a sentence
 - Shows the keys that do the same
-- Light and dark, corners, motion and an accent, like every component
 
 ## When to use it
 
@@ -19,6 +18,7 @@ A word about something, for whoever points at it.
 
 ```tsx
 import { Button, Tooltip } from "kazi-ui";
+import { CopyIcon } from "kazi-ui/icons";
 
 export function Example() {
   return (
@@ -46,8 +46,16 @@ A good place to teach a shortcut.
 Paper has the color of a menu, which is easier to read when there is more to say.
 
 ```tsx
-<Tooltip variant="paper" side="bottom" text="Counts each run once, also when it was started again.">
-  <Button variant="quiet" icon={<InfoIcon />} aria-label="How this is counted" />
+<Tooltip
+  variant="paper"
+  side="bottom"
+  text="Counts each run once, also when it was started again."
+>
+  <Button
+    variant="quiet"
+    icon={<InfoIcon />}
+    aria-label="How this is counted"
+  />
 </Tooltip>
 ```
 
@@ -58,7 +66,7 @@ Paper has the color of a menu, which is easier to read when there is more to say
 | `text` | `ReactNode` |  | What it says. A few words: it goes away again, so nothing that people need belongs only here. |
 | `keys` | `string` |  | The keys that do the same, such as `⌘K`. |
 | `children` | `ReactNode` |  | What it belongs to: one element that can be reached with the keyboard, such as a button. |
-| `side` | `"top" \| "bottom"` | `"top"` | The side it shows on, when there is room. |
+| `side` | `"top" \| "bottom" \| "start" \| "end"` | `"top"` | The side it shows on, when there is room. |
 | `variant` | `"ink" \| "paper"` | `"ink"` | Ink stands out from the page. Paper has the color of a menu, for a longer text. |
 | `delay` | `number` | `500` | How long the pointer rests before it shows, in milliseconds. The one next to it then shows at once. |
 | `enterMotion` | `"rise" \| "fade" \| "none"` | `"rise"` | How it comes in: it rises a little, fades, or is there at once. |

@@ -9,12 +9,22 @@ import type { ToggleButton as FreeToggle } from "@/components/ui/toggle-button";
 import type { ToggleButtonGroup as FreeToggles } from "@/components/ui/toggle-button-group";
 import { expectReadable } from "../setup";
 
-type Family = { Button: typeof FreeButton; ButtonGroup: typeof FreeGroup; CloseButton: typeof FreeClose; ToggleButton: typeof FreeToggle; ToggleButtonGroup: typeof FreeToggles; ReactionButton: typeof FreeReaction };
+type Family = {
+  Button: typeof FreeButton;
+  ButtonGroup: typeof FreeGroup;
+  CloseButton: typeof FreeClose;
+  ToggleButton: typeof FreeToggle;
+  ToggleButtonGroup: typeof FreeToggles;
+  ReactionButton: typeof FreeReaction;
+};
 
 const icon = <svg aria-hidden />;
 const focusedItem = () => (document.activeElement as HTMLElement).dataset.item;
 
-export const buttonSuite = (name: string, { Button, ButtonGroup, CloseButton, ToggleButton, ToggleButtonGroup, ReactionButton }: Family) =>
+export const buttonSuite = (
+  name: string,
+  { Button, ButtonGroup, CloseButton, ToggleButton, ToggleButtonGroup, ReactionButton }: Family,
+) =>
   describe(name, () => {
     it("presses with a mouse and the keys, and not while it works", async () => {
       const user = userEvent.setup();
@@ -23,7 +33,11 @@ export const buttonSuite = (name: string, { Button, ButtonGroup, CloseButton, To
       await user.click(screen.getByRole("button", { name: "Save" }));
       await user.keyboard("{Enter} ");
       expect(press).toHaveBeenCalledTimes(3);
-      rerender(<Button onClick={press} busy="Saving">Save</Button>);
+      rerender(
+        <Button onClick={press} busy="Saving">
+          Save
+        </Button>,
+      );
       const button = screen.getByRole("button", { name: "Saving" });
       expect(button.getAttribute("aria-busy")).toBe("true");
       await user.click(button);
@@ -36,7 +50,13 @@ export const buttonSuite = (name: string, { Button, ButtonGroup, CloseButton, To
       const user = userEvent.setup();
       const press = vi.fn();
       const send = vi.fn((event: React.FormEvent) => event.preventDefault());
-      render(<form onSubmit={send}><Button type="submit" onClick={press} disabled="Pick a file first">Upload</Button></form>);
+      render(
+        <form onSubmit={send}>
+          <Button type="submit" onClick={press} disabled="Pick a file first">
+            Upload
+          </Button>
+        </form>,
+      );
       await user.tab();
       const button = screen.getByRole("button", { name: "Upload" });
       expect(document.activeElement).toBe(button);
@@ -51,7 +71,11 @@ export const buttonSuite = (name: string, { Button, ButtonGroup, CloseButton, To
     it("is a real link with an address, until it is off", () => {
       const { rerender } = render(<Button href="/guide">Guide</Button>);
       expect(screen.getByRole("link", { name: "Guide" }).getAttribute("href")).toBe("/guide");
-      rerender(<Button href="/guide" disabled>Guide</Button>);
+      rerender(
+        <Button href="/guide" disabled>
+          Guide
+        </Button>,
+      );
       const link = screen.getByRole("link", { name: "Guide" });
       expect(link.hasAttribute("href")).toBe(false);
       expect(link.getAttribute("aria-disabled")).toBe("true");
@@ -59,7 +83,12 @@ export const buttonSuite = (name: string, { Button, ButtonGroup, CloseButton, To
 
     it("groups buttons, and turns all of them off", async () => {
       const press = vi.fn();
-      render(<ButtonGroup label="Pages" disabled><Button onClick={press}>Previous</Button><Button icon={icon} aria-label="Next" /></ButtonGroup>);
+      render(
+        <ButtonGroup label="Pages" disabled>
+          <Button onClick={press}>Previous</Button>
+          <Button icon={icon} aria-label="Next" />
+        </ButtonGroup>,
+      );
       expect(screen.getByRole("group", { name: "Pages" })).toBeTruthy();
       for (const button of screen.getAllByRole("button")) expect(button).toHaveProperty("disabled", true);
       await expectReadable();
@@ -106,7 +135,15 @@ export const buttonSuite = (name: string, { Button, ButtonGroup, CloseButton, To
     it("picks one with the arrows, and sends it with a form", async () => {
       const user = userEvent.setup();
       const change = vi.fn();
-      const { container } = render(<ToggleButtonGroup label="View" name="view" items={["Day", { label: "Week", disabled: true }, "Month"]} defaultValue="Day" onValueChange={change} />);
+      const { container } = render(
+        <ToggleButtonGroup
+          label="View"
+          name="view"
+          items={["Day", { label: "Week", disabled: true }, "Month"]}
+          defaultValue="Day"
+          onValueChange={change}
+        />,
+      );
       expect(screen.getByRole("radiogroup", { name: "View" })).toBeTruthy();
       await user.tab();
       await user.keyboard("{ArrowRight}");
@@ -121,7 +158,15 @@ export const buttonSuite = (name: string, { Button, ButtonGroup, CloseButton, To
     it("picks several, up to a most, and can be emptied", async () => {
       const user = userEvent.setup();
       const change = vi.fn();
-      render(<ToggleButtonGroup mode="multiple" label="Style" max={2} items={["Bold", "Italic", "Underline"]} onValueChange={change} />);
+      render(
+        <ToggleButtonGroup
+          mode="multiple"
+          label="Style"
+          max={2}
+          items={["Bold", "Italic", "Underline"]}
+          onValueChange={change}
+        />,
+      );
       await user.tab();
       await user.keyboard(" {ArrowRight} ");
       expect(change).toHaveBeenLastCalledWith(["Bold", "Italic"]);

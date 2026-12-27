@@ -11,7 +11,13 @@ export const flockSuite = (Flock: ComponentType<FlockProps>) =>
   describe("Flock", () => {
     // The browser made up for tests can't say what is on screen, so nothing is drawn.
     beforeAll(() => {
-      vi.stubGlobal("IntersectionObserver", class { observe() {} disconnect() {} });
+      vi.stubGlobal(
+        "IntersectionObserver",
+        class {
+          observe() {}
+          disconnect() {}
+        },
+      );
       return () => void vi.unstubAllGlobals();
     });
 

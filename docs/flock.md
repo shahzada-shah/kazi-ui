@@ -1,6 +1,6 @@
 # Flock
 
-Thousands of points that gather into a shape.
+Thousands of points that gather into a shape you choose.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="../.github/media/flock-dark.png"><img src="../.github/media/flock-light.png" alt="Flock" width="560"></picture>
 
@@ -61,8 +61,15 @@ It fills the box you give it. Zoom in to let it run past the edges, and turn it 
 
 ```tsx
 <section className="relative w-full overflow-hidden rounded-2xl border border-white/10 bg-[#141414] py-24 text-center text-white">
-  <Flock shape="ribbon" zoom={2.4} speed={0.5} className="absolute inset-0 h-full bg-transparent opacity-30" />
-  <h2 className="relative text-3xl font-medium tracking-tight">Every run in one place</h2>
+  <Flock
+    shape="ribbon"
+    zoom={2.4}
+    speed={0.5}
+    className="absolute inset-0 h-full bg-transparent opacity-30"
+  />
+  <h2 className="relative text-3xl font-medium tracking-tight">
+    Every run in one place
+  </h2>
 </section>
 ```
 

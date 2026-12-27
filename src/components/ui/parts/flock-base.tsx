@@ -5,7 +5,18 @@ import { useInView } from "@/hooks/use-in-view";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { cn } from "@/lib/cn";
 import { look, type Look } from "@/lib/look";
-import { between, build, drawFlock, MOST, newFlock, send, type Flock, type FlockPicture, type FlockShape, type Force } from "../flock-engine";
+import {
+  between,
+  build,
+  drawFlock,
+  MOST,
+  newFlock,
+  send,
+  type Flock,
+  type FlockPicture,
+  type FlockShape,
+  type Force,
+} from "../flock-engine";
 
 export type FlockBaseProps = Omit<ComponentProps<"div">, "children"> &
   Omit<Look, "theme" | "motion" | "corners"> & {
@@ -50,7 +61,21 @@ const MOVE = 1.5;
 const START = 2;
 
 /** Draws a flock. Points are light, so it is always dark and brings its own surface, for pages that are not. The component around it says which shapes there are. */
-export function FlockBase({ shape, force, step, points, dot, speed = 1, zoom = 1, progress, label, accent, className, children, ...props }: FlockBaseProps & Drawing) {
+export function FlockBase({
+  shape,
+  force,
+  step,
+  points,
+  dot,
+  speed = 1,
+  zoom = 1,
+  progress,
+  label,
+  accent,
+  className,
+  children,
+  ...props
+}: FlockBaseProps & Drawing) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const inView = useInView(canvas);
   const still = useReducedMotion();
@@ -131,7 +156,15 @@ export function FlockBase({ shape, force, step, points, dot, speed = 1, zoom = 1
           pen!,
           flock,
           // A smaller one has fewer and finer points, so it stays light, and the last of it fades.
-          { time: state.time, count: Math.round(count * Math.min(1, grow)), dot: state.dot * sharp * Math.sqrt(grow), wave: 0.05 + loud * 0.16, unit: unit * sharp * grow, color: [red, green, blue, solid * Math.min(1, grow * 3)], ...moved },
+          {
+            time: state.time,
+            count: Math.round(count * Math.min(1, grow)),
+            dot: state.dot * sharp * Math.sqrt(grow),
+            wave: 0.05 + loud * 0.16,
+            unit: unit * sharp * grow,
+            color: [red, green, blue, solid * Math.min(1, grow * 3)],
+            ...moved,
+          },
           force,
           extra,
         );
@@ -147,11 +180,22 @@ export function FlockBase({ shape, force, step, points, dot, speed = 1, zoom = 1
 
   return (
     <div
-      {...(!label ? { "aria-hidden": !children || undefined } : { "aria-label": label, role: children ? "group" : "img" })}
-      {...(label && progress !== undefined && { role: "progressbar", "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": Math.round(Math.min(1, Math.max(0, progress)) * 100) })}
+      {...(!label
+        ? { "aria-hidden": !children || undefined }
+        : { "aria-label": label, role: children ? "group" : "img" })}
+      {...(label &&
+        progress !== undefined && {
+          role: "progressbar",
+          "aria-valuemin": 0,
+          "aria-valuemax": 100,
+          "aria-valuenow": Math.round(Math.min(1, Math.max(0, progress)) * 100),
+        })}
       {...attributes}
       {...props}
-      className={cn("relative h-80 w-full rounded-2xl bg-[var(--surface,#141414)] text-[color:var(--tone,var(--foreground,#ededed))]", className)}
+      className={cn(
+        "relative h-80 w-full rounded-2xl bg-[var(--surface,#141414)] text-[color:var(--tone,var(--foreground,#ededed))]",
+        className,
+      )}
       style={{ ...style, ...props.style }}
     >
       <canvas ref={canvas} aria-hidden className="absolute inset-0 size-full" />

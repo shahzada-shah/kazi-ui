@@ -5,7 +5,18 @@ import { useRef, type ComponentProps, type ReactNode } from "react";
 import { useCalendarCell, useCalendarGrid } from "react-aria";
 import type { CalendarState, RangeCalendarState } from "react-stately";
 import { cn } from "@/lib/cn";
-import { addDays, dateOf, formatDay, isBlocked, monthEnd, monthStart, rangeFits, weekday, weekNumber, weeksOf } from "../calendar-dates";
+import {
+  addDays,
+  dateOf,
+  formatDay,
+  isBlocked,
+  monthEnd,
+  monthStart,
+  rangeFits,
+  weekday,
+  weekNumber,
+  weeksOf,
+} from "../calendar-dates";
 import type { CalendarPicker } from "./use-calendar";
 
 /** What a day says besides its number. */
@@ -35,11 +46,36 @@ export type DaysProps<Value> = {
 type State = CalendarState<"single"> | CalendarState<"multiple"> | RangeCalendarState;
 
 /** The days of a month, or of one week. */
-export function Days<Value>({ picker, from: page, oneWeek = false, outside = true, weekNumbers, locale, extra, live }: DaysProps<Value>) {
-  const { rules, limits, picked: days, done, anchor, held, near, today, still, weekStart, state, pick, setNear } = picker;
+export function Days<Value>({
+  picker,
+  from: page,
+  oneWeek = false,
+  outside = true,
+  weekNumbers,
+  locale,
+  extra,
+  live,
+}: DaysProps<Value>) {
+  const {
+    rules,
+    limits,
+    picked: days,
+    done,
+    anchor,
+    held,
+    near,
+    today,
+    still,
+    weekStart,
+    state,
+    pick,
+    setNear,
+  } = picker;
   const { kind } = rules;
   const month = oneWeek ? null : page;
-  const weeks = oneWeek ? [Array.from({ length: 7 }, (_, index) => addDays(page, index))] : weeksOf(page, weekStart, outside);
+  const weeks = oneWeek
+    ? [Array.from({ length: 7 }, (_, index) => addDays(page, index))]
+    : weeksOf(page, weekStart, outside);
   const all = weeks.flat();
   const inMonth = (day: string) => !month || monthStart(day) === month;
   const drawn = (day: string) => outside || inMonth(day);
@@ -129,7 +165,9 @@ export function Days<Value>({ picker, from: page, oneWeek = false, outside = tru
                 <>
                   {dateOf(day)}
                   {more?.below?.(on)}
-                  {day === today && !more?.replacesDot && <span aria-hidden className="absolute bottom-[12%] size-[3px] rounded-full bg-current" />}
+                  {day === today && !more?.replacesDot && (
+                    <span aria-hidden className="absolute bottom-[12%] size-[3px] rounded-full bg-current" />
+                  )}
                 </>
               ),
             };
@@ -141,7 +179,12 @@ export function Days<Value>({ picker, from: page, oneWeek = false, outside = tru
                   {...face}
                   tabIndex={-1}
                   aria-disabled={off || undefined}
-                  aria-label={[formatDay(day, locale, { weekday: "long", month: "long", day: "numeric", year: "numeric" }), more?.spoken].filter(Boolean).join(", ")}
+                  aria-label={[
+                    formatDay(day, locale, { weekday: "long", month: "long", day: "numeric", year: "numeric" }),
+                    more?.spoken,
+                  ]
+                    .filter(Boolean)
+                    .join(", ")}
                   onClick={() => pick(day)}
                   onPointerEnter={(event) => event.pointerType === "mouse" && setNear(day)}
                 />
@@ -163,7 +206,12 @@ function LiveDay({ state, spoken, ...face }: FaceProps & { state: State; spoken?
   const { cellProps, buttonProps } = useCalendarCell({ date: parseDate(face.day) }, state, element);
   return (
     <span {...cellProps} className={place}>
-      <Face {...face} {...buttonProps} element={element} aria-label={[buttonProps["aria-label"], spoken].filter(Boolean).join(", ")} />
+      <Face
+        {...face}
+        {...buttonProps}
+        element={element}
+        aria-label={[buttonProps["aria-label"], spoken].filter(Boolean).join(", ")}
+      />
     </span>
   );
 }

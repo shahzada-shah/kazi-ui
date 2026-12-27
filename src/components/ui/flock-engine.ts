@@ -35,7 +35,8 @@ export function dice(seed: number) {
 }
 
 /** Two numbers for each point that spread evenly, however many of the points are drawn. */
-const spread = (index: number) => [(0.5 + index * 0.7548776662466927) % 1, (0.5 + index * 0.5698402909980532) % 1] as const;
+const spread = (index: number) =>
+  [(0.5 + index * 0.7548776662466927) % 1, (0.5 + index * 0.5698402909980532) % 1] as const;
 
 /** Works something out the first time it is asked for. */
 export function once<T>(make: () => T) {
@@ -44,7 +45,9 @@ export function once<T>(make: () => T) {
 }
 
 /** The points from left to right. They keep that order in every shape, so they flow from one to the next. */
-export const leftToRight = once(() => Uint32Array.from({ length: MOST }, (_, index) => index).sort((a, b) => spread(a)[0] - spread(b)[0]));
+export const leftToRight = once(() =>
+  Uint32Array.from({ length: MOST }, (_, index) => index).sort((a, b) => spread(a)[0] - spread(b)[0]),
+);
 
 /** Where a point is, and the way the surface faces there. */
 export type Place = [point: Point, facing: Point];
@@ -108,7 +111,10 @@ const dust = once<FlockShape>(() => ({
   ...gather((random) => {
     const [around, up, far] = [random() * TURN, random() * 2 - 1, 0.5 + 1.1 * Math.sqrt(random())];
     const wide = Math.sqrt(1 - up * up);
-    return [[wide * Math.cos(around) * far * 1.25, up * far * 0.85, wide * Math.sin(around) * far * 0.8], [0, 0, 0]];
+    return [
+      [wide * Math.cos(around) * far * 1.25, up * far * 0.85, wide * Math.sin(around) * far * 0.8],
+      [0, 0, 0],
+    ];
   }),
   reach: [1, 1],
   turn: (time) => [0, time * 0.12, 0],
@@ -151,7 +157,8 @@ function matrix([x, y, z]: Point) {
 }
 const straight = [1, 0, 0, 0, 1, 0, 0, 0, 1];
 const turned = (shape: FlockShape | undefined, time: number) => (shape ? matrix(shape.turn(time)) : straight);
-const turnBy = (m: number[], from: Float32Array, i: number) => [0, 1, 2].map((axis) => m[axis] * from[i] + m[axis + 3] * from[i + 1] + m[axis + 6] * from[i + 2]);
+const turnBy = (m: number[], from: Float32Array, i: number) =>
+  [0, 1, 2].map((axis) => m[axis] * from[i] + m[axis + 3] * from[i + 1] + m[axis + 6] * from[i + 2]);
 
 /** The part of the way each point has come: some leave later than others. The shader does the same. */
 function part(along: number, late: number, rise = 0) {
@@ -192,7 +199,11 @@ export type Force = {
   /** Gives `lit(vec3 point)`, how much of its light a point keeps. */
   lit: string;
 };
-const noForce: Force = { uniforms: "", bend: "vec3 bend(vec3 p, vec3 luck) { return p; }", lit: "float lit(vec3 p) { return 1.0; }" };
+const noForce: Force = {
+  uniforms: "",
+  bend: "vec3 bend(vec3 p, vec3 luck) { return p; }",
+  lit: "float lit(vec3 p) { return 1.0; }",
+};
 
 const vertex = ({ uniforms, bend, lit }: Force) => `
 precision highp float;
@@ -272,14 +283,19 @@ function open(force: Force): Studio | null {
   const gl = canvas.getContext("webgl", { premultipliedAlpha: true, antialias: false, depth: false });
   const program = gl?.createProgram();
   if (!gl || !program) return null;
-  for (const [type, source] of [[gl.VERTEX_SHADER, vertex(force)], [gl.FRAGMENT_SHADER, fragment]] as const) {
+  for (const [type, source] of [
+    [gl.VERTEX_SHADER, vertex(force)],
+    [gl.FRAGMENT_SHADER, fragment],
+  ] as const) {
     const shader = gl.createShader(type);
     if (!shader) return null;
     gl.shaderSource(shader, source);
     gl.compileShader(shader);
     gl.attachShader(program, shader);
   }
-  ["from", "to", "luck", "fromFacing", "toFacing"].forEach((name, index) => gl.bindAttribLocation(program, index, name));
+  ["from", "to", "luck", "fromFacing", "toFacing"].forEach((name, index) =>
+    gl.bindAttribLocation(program, index, name),
+  );
   gl.linkProgram(program);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
   gl.useProgram(program);
@@ -318,7 +334,13 @@ export type FlockPicture = {
 };
 
 /** Draws a flock that fills the canvas. False when this browser cannot. `extra` holds the numbers a force adds. */
-export function drawFlock(pen: CanvasRenderingContext2D, flock: Flock, { time, count, dot, unit, color, wave, lamp = [-0.55, 0.8, 0.45], lean = [0, 0], down = 0 }: FlockPicture, force = noForce, extra: Record<string, number[]> = {}) {
+export function drawFlock(
+  pen: CanvasRenderingContext2D,
+  flock: Flock,
+  { time, count, dot, unit, color, wave, lamp = [-0.55, 0.8, 0.45], lean = [0, 0], down = 0 }: FlockPicture,
+  force = noForce,
+  extra: Record<string, number[]> = {},
+) {
   // The graphics card can be taken away, such as after sleep. Then it starts over.
   if (!studios.has(force) || studios.get(force)?.gl.isContextLost()) studios.set(force, open(force));
   const studio = studios.get(force);
@@ -345,7 +367,14 @@ export function drawFlock(pen: CanvasRenderingContext2D, flock: Flock, { time, c
   gl.uniformMatrix3fv(at("turnFrom"), false, turned(flock.left, time));
   gl.uniformMatrix3fv(at("turnTo"), false, turned(flock.to, time));
   gl.uniformMatrix3fv(at("lean"), false, matrix([lean[0], lean[1], 0]));
-  const numbers = { along: flock.along, rise: flock.rise, time, broad: dot, wave: wave * between(flock, ({ soft }) => soft), sheet: between(flock, ({ sheet = 0 }) => sheet) };
+  const numbers = {
+    along: flock.along,
+    rise: flock.rise,
+    time,
+    broad: dot,
+    wave: wave * between(flock, ({ soft }) => soft),
+    sheet: between(flock, ({ sheet = 0 }) => sheet),
+  };
   for (const [name, value] of Object.entries(numbers)) gl.uniform1f(at(name), value);
   gl.uniform3fv(at("lamp"), lamp);
   gl.uniform2f(at("unit"), (unit * 2) / width, (unit * 2) / height);

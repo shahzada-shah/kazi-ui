@@ -1,6 +1,6 @@
 # Toast
 
-A short message that comes, says what happened, and goes.
+A short message in the corner that goes away by itself.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="../.github/media/toast-dark.png"><img src="../.github/media/toast-light.png" alt="Toast" width="560"></picture>
 
@@ -9,7 +9,6 @@ A short message that comes, says what happened, and goes.
 - Four kinds of news, each with a sign that draws itself
 - Waits while someone is on it, and can be swiped away
 - Changes in place, for something that takes a while
-- Light and dark, corners, motion and an accent, like every component
 
 ## When to use it
 
@@ -41,7 +40,10 @@ Bad news is read out at once. The rest waits for a pause.
 
 ```tsx
 toast("Booked for the 14th", { tone: "success" });
-toast("The card was turned down", { tone: "danger", detail: "Nothing was charged." });
+toast("The card was turned down", {
+  tone: "danger",
+  detail: "Nothing was charged.",
+});
 ```
 
 ### Something to do

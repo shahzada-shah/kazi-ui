@@ -5,7 +5,18 @@ import { useInView } from "@/hooks/use-in-view";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { cn } from "@/lib/cn";
 import { look, type Look } from "@/lib/look";
-import { advance, appearance, createOrb, dotCount, dotSize, palette, tone, type Dot, type Orb as OrbMemory, type Shape } from "../thinking-orbs-engine";
+import {
+  advance,
+  appearance,
+  createOrb,
+  dotCount,
+  dotSize,
+  palette,
+  tone,
+  type Dot,
+  type Orb as OrbMemory,
+  type Shape,
+} from "../thinking-orbs-engine";
 
 /** What every orb takes, whichever states it has. */
 export type OrbProps = Omit<ComponentProps<"span">, "children"> &
@@ -173,7 +184,13 @@ export function OrbBase({
           variant === "glass" && theme && "bg-(--surface)",
         )}
       >
-        <canvas ref={canvas} className={cn("absolute max-w-none", roomy ? "pointer-events-none -inset-[30%] size-[160%]" : "inset-0 size-full")} />
+        <canvas
+          ref={canvas}
+          className={cn(
+            "absolute max-w-none",
+            roomy ? "pointer-events-none -inset-[30%] size-[160%]" : "inset-0 size-full",
+          )}
+        />
       </span>
       {showLabel ? (
         <Label text={label ?? name} busy={state !== "done" && state !== "waiting"} />
@@ -206,11 +223,21 @@ function Label({ text, busy }: { text: string; busy: boolean }) {
   return (
     <span ref={box} className="relative inline-block whitespace-nowrap">
       {shown.old && (
-        <span key={`${shown.old} ${text}`} aria-hidden className="absolute top-0 left-0 opacity-0 motion-safe:animate-[look-label-out_0.28s_ease-in]">
+        <span
+          key={`${shown.old} ${text}`}
+          aria-hidden
+          className="absolute top-0 left-0 opacity-0 motion-safe:animate-[look-label-out_0.28s_ease-in]"
+        >
           {shown.old}
         </span>
       )}
-      <span key={text} className={cn("inline-block", shown.old && "motion-safe:animate-[look-label-in_0.5s_cubic-bezier(0.22,1,0.36,1)_0.08s_backwards]")}>
+      <span
+        key={text}
+        className={cn(
+          "inline-block",
+          shown.old && "motion-safe:animate-[look-label-in_0.5s_cubic-bezier(0.22,1,0.36,1)_0.08s_backwards]",
+        )}
+      >
         <span className={cn("inline-block", busy && shine)}>{text}</span>
       </span>
     </span>

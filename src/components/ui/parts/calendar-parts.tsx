@@ -54,7 +54,15 @@ export function Choices({
 }
 
 /** Shows one page at a time. The next comes in from the side it lies on, or from above or below in scale. */
-export function Pages({ at, still, children }: { at: string; still: boolean; children: (at: string, leaving: boolean) => ReactNode }) {
+export function Pages({
+  at,
+  still,
+  children,
+}: {
+  at: string;
+  still: boolean;
+  children: (at: string, leaving: boolean) => ReactNode;
+}) {
   const incoming = useRef<HTMLDivElement>(null);
   const outgoing = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState({ at, old: "" });
@@ -65,7 +73,8 @@ export function Pages({ at, still, children }: { at: string; still: boolean; chi
   useLayoutEffect(() => {
     if (!old || !incoming.current || !outgoing.current) return;
     // Turning back quickly brings the same page in again, so it must not keep an earlier fade.
-    for (const page of [incoming.current, outgoing.current]) page.getAnimations().forEach((animation) => animation.cancel());
+    for (const page of [incoming.current, outgoing.current])
+      page.getAnimations().forEach((animation) => animation.cancel());
     const [kind, day] = now.split("|");
     const [oldKind, oldDay] = old.split("|");
     const easing = "cubic-bezier(0.22, 1, 0.36, 1)";
@@ -78,8 +87,18 @@ export function Pages({ at, still, children }: { at: string; still: boolean; chi
           ? [{}, {}]
           : [{ scale: `${1 - inner * 0.08}` }, { scale: `${1 + inner * 0.05}` }];
     // The old page is almost gone before the new one shows, so their numbers never mix.
-    incoming.current.animate([{ opacity: 0, ...enter }, { opacity: 1, translate: "0", scale: "1" }], { duration: 320, delay: 60, easing, fill: "backwards" });
-    const leaving = outgoing.current.animate([{ opacity: 1 }, { opacity: 0, ...leave }], { duration: 110, easing: "ease-out", fill: "forwards" });
+    incoming.current.animate(
+      [
+        { opacity: 0, ...enter },
+        { opacity: 1, translate: "0", scale: "1" },
+      ],
+      { duration: 320, delay: 60, easing, fill: "backwards" },
+    );
+    const leaving = outgoing.current.animate([{ opacity: 1 }, { opacity: 0, ...leave }], {
+      duration: 110,
+      easing: "ease-out",
+      fill: "forwards",
+    });
     leaving.onfinish = () => setShown((latest) => (latest.at === now ? { at: now, old: "" } : latest));
   }, [now, old]);
 
@@ -102,7 +121,16 @@ export function Pages({ at, still, children }: { at: string; still: boolean; chi
 /** Points right. */
 export function Chevron({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className}>
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      className={className}
+    >
       <path d="m6 3.5 4.5 4.5L6 12.5" />
     </svg>
   );
@@ -111,7 +139,15 @@ export function Chevron({ className }: { className?: string }) {
 /** A page of a calendar, with the picked day on it. */
 export function CalendarIcon({ day }: { day?: number }) {
   return (
-    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" aria-hidden className="size-4.5">
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.4"
+      strokeLinecap="round"
+      aria-hidden
+      className="size-4.5"
+    >
       <rect x="2.7" y="3.7" width="14.6" height="13.6" rx="3.6" />
       <path d="M6.7 2v3M13.3 2v3" />
       <text x="10" y="14" textAnchor="middle" stroke="none" fill="currentColor" className="text-[7.5px] font-bold">
@@ -123,7 +159,8 @@ export function CalendarIcon({ day }: { day?: number }) {
 
 /* ---------- Style ---------- */
 
-export const isRightToLeft = (element: Element | null) => Boolean(element && getComputedStyle(element).direction === "rtl");
+export const isRightToLeft = (element: Element | null) =>
+  Boolean(element && getComputedStyle(element).direction === "rtl");
 
 export const daySize = {
   small: "[--day:2.125rem] text-[0.8125rem]",

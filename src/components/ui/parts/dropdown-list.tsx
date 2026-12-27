@@ -1,7 +1,26 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode, type RefObject } from "react";
-import { useAutocomplete, useListBox, useMenu, useMenuItem, useOption, type AriaListBoxOptions, type AriaMenuOptions, type AutocompleteAria } from "react-aria";
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentProps,
+  type KeyboardEvent,
+  type ReactNode,
+  type RefObject,
+} from "react";
+import {
+  useAutocomplete,
+  useListBox,
+  useMenu,
+  useMenuItem,
+  useOption,
+  type AriaListBoxOptions,
+  type AriaMenuOptions,
+  type AutocompleteAria,
+} from "react-aria";
 import { Item, useListState, type ListState, type TreeState } from "react-stately";
 import { cn } from "@/lib/cn";
 import { isReachable, type DropdownMode, type Row, type Section } from "../dropdown-items";
@@ -78,7 +97,30 @@ type State = ListState<object>;
 
 /** The inside of a dropdown: a search box, the options, and how many are picked. React Aria handles the keys, the focus and what a screen reader hears. */
 export function DropdownList(props: DropdownListProps) {
-  const { name, words, mode, sections, creating, picked, max, onChoose, onChooseMany, pickable, query, search, start, plain, waiting, failed, asking, onAsk, still, view: viewRef, onKey, current: currentRef } = props;
+  const {
+    name,
+    words,
+    mode,
+    sections,
+    creating,
+    picked,
+    max,
+    onChoose,
+    onChooseMany,
+    pickable,
+    query,
+    search,
+    start,
+    plain,
+    waiting,
+    failed,
+    asking,
+    onAsk,
+    still,
+    view: viewRef,
+    onKey,
+    current: currentRef,
+  } = props;
   const actions = mode === "actions";
   const several = mode === "multiple";
   const rows = [...sections.flatMap(({ rows }) => rows), ...(creating ? [creating] : [])];
@@ -89,7 +131,10 @@ export function DropdownList(props: DropdownListProps) {
   const [spoken, setSpoken] = useState<string | null>(null);
   const unused = useRef<HTMLInputElement>(null);
   const inputRef = search?.input ?? unused;
-  const own = useAutocomplete<object>({ inputRef, collectionRef: viewRef }, { inputValue: query, setInputValue: props.onQuery, focusedNodeId: spoken, setFocusedNodeId: setSpoken });
+  const own = useAutocomplete<object>(
+    { inputRef, collectionRef: viewRef },
+    { inputValue: query, setInputValue: props.onQuery, focusedNodeId: spoken, setFocusedNodeId: setSpoken },
+  );
   const boxed = search && !search.auto ? own : undefined;
   const auto = search?.auto ?? boxed;
 
@@ -110,14 +155,16 @@ export function DropdownList(props: DropdownListProps) {
   const signature = JSON.stringify(rows.map(({ key, item }) => [key, item.label, item.href, item.disabled]));
   const children = useMemo(
     () =>
-      (JSON.parse(signature) as [string, string, string | undefined, boolean | string | undefined][]).map(([key, label, href, disabled]) => {
-        const link = href && !disabled ? { href, ...(!actions && { onAction: () => open(key) }) } : {};
-        return (
-          <Item key={key} textValue={label} {...link}>
-            {label}
-          </Item>
-        );
-      }),
+      (JSON.parse(signature) as [string, string, string | undefined, boolean | string | undefined][]).map(
+        ([key, label, href, disabled]) => {
+          const link = href && !disabled ? { href, ...(!actions && { onAction: () => open(key) }) } : {};
+          return (
+            <Item key={key} textValue={label} {...link}>
+              {label}
+            </Item>
+          );
+        },
+      ),
     // `open` only reads what is latest.
     [signature, actions],
   );
@@ -136,7 +183,10 @@ export function DropdownList(props: DropdownListProps) {
       const changed = rows.filter(({ key }) => keys.has(key) !== chosen.includes(key));
       if (changed.length === 1) return onChoose(changed[0]);
       const hidden = picked.filter((value) => !rows.some((row) => row.value === value));
-      onChooseMany([...hidden, ...after.filter(({ create, item }) => !create && !item.disabled).map(({ value }) => value)]);
+      onChooseMany([
+        ...hidden,
+        ...after.filter(({ create, item }) => !create && !item.disabled).map(({ value }) => value),
+      ]);
     },
   });
   const { selectionManager: focus } = state;
@@ -204,12 +254,21 @@ export function DropdownList(props: DropdownListProps) {
   useLayoutEffect(() => {
     const box = viewRef.current;
     const row = box?.querySelector<HTMLElement>("[data-picked]");
-    if (!plain && box && row && row.offsetTop + row.offsetHeight > box.clientHeight) box.scrollTop = row.offsetTop - (box.clientHeight - row.offsetHeight) / 2;
+    if (!plain && box && row && row.offsetTop + row.offsetHeight > box.clientHeight)
+      box.scrollTop = row.offsetTop - (box.clientHeight - row.offsetHeight) / 2;
   }, [viewRef, plain]);
 
   /* ---------- Drawing ---------- */
 
-  const wait = (row: Row) => (props.together ? Math.min(rows.findIndex(({ key }) => key === row.key), 10) * props.check.time * 0.09 : 0);
+  const wait = (row: Row) =>
+    props.together
+      ? Math.min(
+          rows.findIndex(({ key }) => key === row.key),
+          10,
+        ) *
+        props.check.time *
+        0.09
+      : 0;
   const face = (row: Row) => {
     const { item } = row;
     const on = !actions && picked.includes(row.value);
@@ -244,12 +303,16 @@ export function DropdownList(props: DropdownListProps) {
   const drawRow = (row: Row, live: boolean) => {
     // A row can be on its way out of the collection for a moment.
     if (!live || !state.collection.getItem(row.key)) return <Face key={row.key} {...face(row)} />;
-    return actions ? <ActionRow key={row.key} state={state} {...face(row)} onChoose={onChoose} /> : <OptionRow key={row.key} state={state} {...face(row)} />;
+    return actions ? (
+      <ActionRow key={row.key} state={state} {...face(row)} onChoose={onChoose} />
+    ) : (
+      <OptionRow key={row.key} state={state} {...face(row)} />
+    );
   };
 
   /** Something is said in place of the options. */
   const noted = failed || rows.length === 0;
-    const List = actions ? MenuFrame : ListFrame;
+  const List = actions ? MenuFrame : ListFrame;
 
   return (
     <div
@@ -267,55 +330,74 @@ export function DropdownList(props: DropdownListProps) {
       {props.header && <div className="border-b border-(--drop-line) px-3.5 py-3">{props.header}</div>}
       {boxed && (
         <div className="flex h-[calc(var(--row)+0.375rem)] shrink-0 items-center gap-2.5 border-b border-(--drop-line) px-[calc(0.625rem+5px)]">
-          <Icon className="size-4 shrink-0 text-(--drop-muted)" d="M7.25 11.75a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM10.5 10.5l3 3" />
+          <Icon
+            className="size-4 shrink-0 text-(--drop-muted)"
+            d="M7.25 11.75a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM10.5 10.5l3 3"
+          />
           <SearchBox auto={boxed} input={inputRef} menu={actions} words={words} view={viewRef} query={query} />
-          <span aria-hidden className={cn("size-3.5 shrink-0 rounded-full border-[1.5px] border-(--drop-line-strong) border-t-(--drop-muted) opacity-0 transition-opacity duration-200", waiting && "animate-spin opacity-100 delay-150")} />
+          <span
+            aria-hidden
+            className={cn(
+              "size-3.5 shrink-0 rounded-full border-[1.5px] border-(--drop-line-strong) border-t-(--drop-muted) opacity-0 transition-opacity duration-200",
+              waiting && "animate-spin opacity-100 delay-150",
+            )}
+          />
         </div>
       )}
       {props.above}
       <div className="relative flex min-h-0 flex-col">
-      <List
-        state={state}
-        view={viewRef}
-        auto={auto}
-        name={name}
-        busy={waiting}
-        autoFocus={auto || plain || !start ? false : start === "none" ? true : start}
-        onScroll={soften}
-        // The highlight goes with the mouse. Beside a text box it stays, since Enter still picks it.
-        onLeave={() => !asking && !auto && focus.setFocusedKey(null)}
-        className={cn(
-          "relative min-h-0 overflow-x-hidden overflow-y-auto overscroll-contain p-[5px] outline-none [scrollbar-width:thin]",
-          "[mask-image:linear-gradient(to_bottom,transparent,#000_var(--above,0px),#000_calc(100%-var(--below,0px)),transparent)]",
-          props.steady && "h-[calc(var(--row)*6+10px)]",
-          !plain && "max-h-80",
-          noted && "min-h-[calc(6rem+10px)]",
-        )}
-      >
-        <span
-          ref={marker}
-          aria-hidden
+        <List
+          state={state}
+          view={viewRef}
+          auto={auto}
+          name={name}
+          busy={waiting}
+          autoFocus={auto || plain || !start ? false : start === "none" ? true : start}
+          onScroll={soften}
+          // The highlight goes with the mouse. Beside a text box it stays, since Enter still picks it.
+          onLeave={() => !asking && !auto && focus.setFocusedKey(null)}
           className={cn(
-            "pointer-events-none absolute inset-x-[5px] top-0 rounded-(--drop-corner-row) bg-(--drop-hover) opacity-0",
-            !still && "transition-[translate,height,opacity] duration-130 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            "relative min-h-0 overflow-x-hidden overflow-y-auto overscroll-contain p-[5px] outline-none [scrollbar-width:thin]",
+            "[mask-image:linear-gradient(to_bottom,transparent,#000_var(--above,0px),#000_calc(100%-var(--below,0px)),transparent)]",
+            props.steady && "h-[calc(var(--row)*6+10px)]",
+            !plain && "max-h-80",
+            noted && "min-h-[calc(6rem+10px)]",
           )}
-        />
-        {/* Placed by the list itself, so the highlight can be too. */}
-        <div key={props.page} ref={page} role="presentation" className={cn("transition-opacity duration-150", waiting && rows.length > 0 && "opacity-50")}>
-          {draw(sections, true)}
-          {creating && (
-            <div role="presentation" className={cn(sections.length > 0 && "mt-[5px] border-t border-(--drop-line) pt-[5px]")}>
-              {drawRow(creating, true)}
-            </div>
-          )}
-        </div>
-        {props.over?.((sections) => draw(sections, false))}
-      </List>
-      {noted && <Notice {...props} />}
+        >
+          <span
+            ref={marker}
+            aria-hidden
+            className={cn(
+              "pointer-events-none absolute inset-x-[5px] top-0 rounded-(--drop-corner-row) bg-(--drop-hover) opacity-0",
+              !still && "transition-[translate,height,opacity] duration-130 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            )}
+          />
+          {/* Placed by the list itself, so the highlight can be too. */}
+          <div
+            key={props.page}
+            ref={page}
+            role="presentation"
+            className={cn("transition-opacity duration-150", waiting && rows.length > 0 && "opacity-50")}
+          >
+            {draw(sections, true)}
+            {creating && (
+              <div
+                role="presentation"
+                className={cn(sections.length > 0 && "mt-[5px] border-t border-(--drop-line) pt-[5px]")}
+              >
+                {drawRow(creating, true)}
+              </div>
+            )}
+          </div>
+          {props.over?.((sections) => draw(sections, false))}
+        </List>
+        {noted && <Notice {...props} />}
       </div>
       {several && (
         <div className="flex h-[calc(var(--row)+0.375rem)] shrink-0 items-center justify-between gap-3 border-t border-(--drop-line) ps-[calc(0.625rem+5px)] pe-[5px] text-[0.8125rem] text-(--drop-muted)">
-          <span aria-live="polite" className="tabular-nums">{max === undefined ? words.picked(picked.length) : `${words.picked(picked.length)} / ${max}`}</span>
+          <span aria-live="polite" className="tabular-nums">
+            {max === undefined ? words.picked(picked.length) : `${words.picked(picked.length)} / ${max}`}
+          </span>
           <button
             type="button"
             disabled={!picked.length && (props.steady || max !== undefined)}
@@ -341,7 +423,10 @@ function Notice({ waiting, failed, words, query, onRetry, search }: DropdownList
       <div role="status" aria-label={words.loading} className="absolute inset-0 p-[5px]">
         {[58, 42, 66, 36, 50].map((width) => (
           <div key={width} className="flex h-(--row) items-center gap-2.5 px-2.5">
-            <span className="h-2.5 rounded-full bg-(--drop-hover) motion-safe:animate-pulse" style={{ width: `${width}%` }} />
+            <span
+              className="h-2.5 rounded-full bg-(--drop-hover) motion-safe:animate-pulse"
+              style={{ width: `${width}%` }}
+            />
           </div>
         ))}
       </div>
@@ -385,7 +470,21 @@ export function boxProps(auto: Auto, menu: boolean) {
   };
 }
 
-function SearchBox({ auto, input, menu, words, view: viewRef, query }: { auto: Auto; input: RefObject<HTMLInputElement | null>; menu: boolean; words: ListWords; view: RefObject<HTMLDivElement | null>; query: string }) {
+function SearchBox({
+  auto,
+  input,
+  menu,
+  words,
+  view: viewRef,
+  query,
+}: {
+  auto: Auto;
+  input: RefObject<HTMLInputElement | null>;
+  menu: boolean;
+  words: ListWords;
+  view: RefObject<HTMLDivElement | null>;
+  query: string;
+}) {
   const box = boxProps(auto, menu);
   return (
     <input
@@ -437,12 +536,28 @@ function ListFrame({ state, view, auto, name, autoFocus, ...rest }: FrameProps) 
 }
 
 function MenuFrame({ state, view, auto, name, autoFocus, ...rest }: FrameProps) {
-  const options = { ...auto?.collectionProps, "aria-label": name, ...(!auto && { autoFocus }), shouldFocusWrap: true } as AriaMenuOptions<object>;
+  const options = {
+    ...auto?.collectionProps,
+    "aria-label": name,
+    ...(!auto && { autoFocus }),
+    shouldFocusWrap: true,
+  } as AriaMenuOptions<object>;
   const { menuProps } = useMenu(options, state as unknown as TreeState<object>, view);
   return <Frame attributes={menuProps} view={auto?.collectionRef ?? view} {...rest} />;
 }
 
-function Frame({ attributes, view, busy, onScroll, onLeave, className, children }: { attributes: object; view: React.Ref<HTMLElement> } & Pick<FrameProps, "busy" | "onScroll" | "onLeave" | "className" | "children">) {
+function Frame({
+  attributes,
+  view,
+  busy,
+  onScroll,
+  onLeave,
+  className,
+  children,
+}: { attributes: object; view: React.Ref<HTMLElement> } & Pick<
+  FrameProps,
+  "busy" | "onScroll" | "onLeave" | "className" | "children"
+>) {
   return (
     <div
       {...attributes}
@@ -459,12 +574,24 @@ function Frame({ attributes, view, busy, onScroll, onLeave, className, children 
 
 /* ---------- Rows ---------- */
 
-type FaceProps = { row: Row; on: boolean; off: boolean; sure: boolean; several: boolean; actions: boolean; check: Check; wait: number; end?: ReactNode };
+type FaceProps = {
+  row: Row;
+  on: boolean;
+  off: boolean;
+  sure: boolean;
+  several: boolean;
+  actions: boolean;
+  check: Check;
+  wait: number;
+  end?: ReactNode;
+};
 
 function OptionRow({ state, ...face }: FaceProps & { state: State }) {
   const element = useRef<HTMLElement>(null);
   const { optionProps, labelProps, descriptionProps } = useOption({ key: face.row.key }, state, element);
-  return <Face {...face} element={element} attributes={optionProps} label={labelProps.id} about={descriptionProps.id} />;
+  return (
+    <Face {...face} element={element} attributes={optionProps} label={labelProps.id} about={descriptionProps.id} />
+  );
 }
 
 function ActionRow({ state, onChoose, ...face }: FaceProps & { state: State; onChoose: (row: Row) => void }) {
@@ -476,12 +603,36 @@ function ActionRow({ state, onChoose, ...face }: FaceProps & { state: State; onC
     state as unknown as TreeState<object>,
     element,
   );
-  const kind = setting ? { role: row.single ? "menuitemradio" : "menuitemcheckbox", "aria-checked": row.item.checked } : {};
-  return <Face {...face} element={element} attributes={{ ...menuItemProps, ...kind }} label={labelProps.id} about={descriptionProps.id} />;
+  const kind = setting
+    ? { role: row.single ? "menuitemradio" : "menuitemcheckbox", "aria-checked": row.item.checked }
+    : {};
+  return (
+    <Face
+      {...face}
+      element={element}
+      attributes={{ ...menuItemProps, ...kind }}
+      label={labelProps.id}
+      about={descriptionProps.id}
+    />
+  );
 }
 
 /** One row, as it looks. */
-function Face({ row, on, off, sure, several, actions, check, wait, end, element, attributes, label, about }: FaceProps & { element?: RefObject<HTMLElement | null>; attributes?: object; label?: string; about?: string }) {
+function Face({
+  row,
+  on,
+  off,
+  sure,
+  several,
+  actions,
+  check,
+  wait,
+  end,
+  element,
+  attributes,
+  label,
+  about,
+}: FaceProps & { element?: RefObject<HTMLElement | null>; attributes?: object; label?: string; about?: string }) {
   const { item, key } = row;
   const setting = item.checked !== undefined;
   const second = typeof item.disabled === "string" ? item.disabled : item.description;
@@ -501,23 +652,65 @@ function Face({ row, on, off, sure, several, actions, check, wait, end, element,
       )}
     >
       {several && !row.create && <Box on={on} check={check} wait={wait} />}
-      {row.create ? <Icon d="M8 3.5v9M3.5 8h9" className="size-4 shrink-0 text-(--drop-muted)" /> : item.icon && <span data-icon="" className={cn(iconBox, !item.danger && "text-(--drop-soft)", second && "self-start pt-px")}>{item.icon}</span>}
+      {row.create ? (
+        <Icon d="M8 3.5v9M3.5 8h9" className="size-4 shrink-0 text-(--drop-muted)" />
+      ) : (
+        item.icon && (
+          <span
+            data-icon=""
+            className={cn(iconBox, !item.danger && "text-(--drop-soft)", second && "self-start pt-px")}
+          >
+            {item.icon}
+          </span>
+        )
+      )}
       <span className="grid min-w-0 flex-1">
         {/* The question takes the place of the name, and the row keeps its size. */}
-        <span id={sure ? undefined : label} aria-hidden={sure || undefined} className={cn("col-start-1 row-start-1 min-w-0 truncate transition-[opacity,translate] duration-200", sure && "-translate-y-1 opacity-0")}>
+        <span
+          id={sure ? undefined : label}
+          aria-hidden={sure || undefined}
+          className={cn(
+            "col-start-1 row-start-1 min-w-0 truncate transition-[opacity,translate] duration-200",
+            sure && "-translate-y-1 opacity-0",
+          )}
+        >
           {row.lead && <span className="text-(--drop-muted)">{row.lead} / </span>}
           <Matched text={item.label} at={row.match} />
         </span>
         {item.confirm && (
-          <span id={sure ? label : undefined} aria-hidden={!sure} className={cn("col-start-1 row-start-1 min-w-0 truncate font-medium transition-[opacity,translate] duration-200", !sure && "translate-y-1 opacity-0")}>
+          <span
+            id={sure ? label : undefined}
+            aria-hidden={!sure}
+            className={cn(
+              "col-start-1 row-start-1 min-w-0 truncate font-medium transition-[opacity,translate] duration-200",
+              !sure && "translate-y-1 opacity-0",
+            )}
+          >
             {item.confirm}
           </span>
         )}
-        {second && <span id={about} className="mt-0.5 text-[0.8125rem] leading-snug text-pretty text-(--drop-muted)">{second}</span>}
+        {second && (
+          <span id={about} className="mt-0.5 text-[0.8125rem] leading-snug text-pretty text-(--drop-muted)">
+            {second}
+          </span>
+        )}
       </span>
-      {item.detail && <span dir="auto" className={cn("ps-3 text-[0.8125rem] tabular-nums", item.danger ? "opacity-70" : "text-(--drop-muted)")}>{item.detail}</span>}
+      {item.detail && (
+        <span
+          dir="auto"
+          className={cn("ps-3 text-[0.8125rem] tabular-nums", item.danger ? "opacity-70" : "text-(--drop-muted)")}
+        >
+          {item.detail}
+        </span>
+      )}
       {end ??
-        (((!actions && !several) || setting) && !row.create && <Tick on={setting ? Boolean(item.checked) : on} check={check} className="size-4 shrink-0 text-(--drop-tone)" />)}
+        (((!actions && !several) || setting) && !row.create && (
+          <Tick
+            on={setting ? Boolean(item.checked) : on}
+            check={check}
+            className="size-4 shrink-0 text-(--drop-tone)"
+          />
+        ))}
     </Element>
   );
 }

@@ -1,6 +1,6 @@
 # Button
 
-One button for every job, that says when it is working and why it is off.
+The standard button, with a busy state and a reason when it is off.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="../.github/media/button-dark.png"><img src="../.github/media/button-light.png" alt="Button" width="560"></picture>
 
@@ -20,10 +20,13 @@ One button for every job, that says when it is working and why it is off.
 "use client";
 
 import { Button } from "kazi-ui";
+import { CheckIcon } from "kazi-ui/icons";
 
 export function Example() {
   return (
-    <Button icon={<Check />} onClick={approve}>Approve</Button>
+    <Button icon={<CheckIcon />} onClick={() => console.log("Approved")}>
+      Approve
+    </Button>
   );
 }
 ```
@@ -36,8 +39,12 @@ It keeps its size and takes no second press. With an icon, the icon spins and th
 
 ```tsx
 <Button busy>Save</Button>
-<Button busy icon={<Upload />}>Upload</Button>
-<Button busy="Saving" variant="soft">Save changes</Button>
+<Button busy icon={<UploadIcon />}>
+  Upload
+</Button>
+<Button busy="Saving" variant="soft">
+  Save changes
+</Button>
 ```
 
 ### Off, and why
@@ -53,7 +60,9 @@ Give the reason in place of true. People can still reach the button, and it tell
 With an address it is a real link, so it opens in a new tab the way people expect.
 
 ```tsx
-<Button variant="outline" href="/guide" iconEnd={<ArrowRight />}>Read the guide</Button>
+<Button variant="outline" href="/guide" iconEnd={<ArrowRightIcon />}>
+  Read the guide
+</Button>
 ```
 
 ### Your own style
@@ -62,7 +71,9 @@ Your classes win over the built-in ones. Or set the options every Kazi UI compon
 
 ```tsx
 <Button className="rounded-lg px-6">Yours</Button>
-<Button theme="dark" corners="rounded" motion="bounce">Built in</Button>
+<Button theme="dark" corners="rounded" motion="bounce">
+  Built in
+</Button>
 ```
 
 ## Props

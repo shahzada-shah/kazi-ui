@@ -1,6 +1,6 @@
 # Input
 
-One line to type in, with room for a hint, a count or an icon.
+A one-line text field with a label, a hint and an error.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="../.github/media/input-dark.png"><img src="../.github/media/input-light.png" alt="Input" width="560"></picture>
 
@@ -8,7 +8,7 @@ One line to type in, with room for a hint, a count or an icon.
 - A label above, or one inside that steps up
 - Hints and errors that open without a jump
 - Icons, fixed words before and after, a cross, a count and an eye for passwords
-- Light and dark, corners, motion and an accent, like every component
+- A minus and a plus for numbers
 
 ## When to use it
 
@@ -24,7 +24,12 @@ import { Input } from "kazi-ui";
 
 export function Example() {
   return (
-    <Input label="Email" type="email" placeholder="you@studio.com" onValueChange={setEmail} />
+    <Input
+      label="Email"
+      type="email"
+      placeholder="you@studio.com"
+      onValueChange={(email) => console.log(email)}
+    />
   );
 }
 ```
@@ -45,7 +50,11 @@ It saves a line, and still says what the field is for once it is filled in.
 Say how to put it right. It takes the place of the hint, and a screen reader says it when it comes in.
 
 ```tsx
-<Input label="Email" defaultValue="noor@studio" error="An address looks like you@studio.com" />
+<Input
+  label="Email"
+  defaultValue="noor@studio"
+  error="An address looks like you@studio.com"
+/>
 ```
 
 ### Search
@@ -53,7 +62,13 @@ Say how to put it right. It takes the place of the hint, and a screen reader say
 The cross shows once there is something to clear. Without a label, give it an aria-label.
 
 ```tsx
-<Input type="search" aria-label="Search" icon={<SearchIcon />} placeholder="Search" clearable />
+<Input
+  type="search"
+  aria-label="Search"
+  icon={<SearchIcon />}
+  placeholder="Search"
+  clearable
+/>
 ```
 
 ### A password
@@ -64,13 +79,26 @@ The eye at the end comes with the type.
 <Input type="password" label="Password" hint="At least eight characters" />
 ```
 
+### A minus and a plus
+
+For a small number. They go by `step`, and stop at `min` and `max`.
+
+```tsx
+<Input type="number" stepper label="Seats" min={1} max={8} defaultValue={2} />
+```
+
 ### Your own style
 
 Your classes go on the outside, and win over the built-in ones. Everything else goes to the input itself.
 
 ```tsx
 <Input aria-label="Yours" defaultValue="Yours" className="font-mono" />
-<Input aria-label="Built in" defaultValue="Built in" theme="dark" corners="square" />
+<Input
+  aria-label="Built in"
+  defaultValue="Built in"
+  theme="dark"
+  corners="square"
+/>
 ```
 
 ## Props
@@ -85,7 +113,8 @@ Your classes go on the outside, and win over the built-in ones. Everything else 
 | `after` | `ReactNode` |  | Fixed words after it, such as `kg`. |
 | `end` | `ReactNode` |  | Anything at the end, such as a small button. |
 | `clearable` | `boolean` | `false` | Adds a cross that empties it. |
-| `labels` | `{ clear?: string; show?: string }` |  | What the small buttons are called, for screen readers. |
+| `stepper` | `boolean` | `false` | Adds a minus and a plus to a number. They go by `step`, and stop at `min` and `max`. |
+| `labels` | `{ clear?: string; show?: string; less?: string; more?: string }` |  | What the small buttons are called, for screen readers. |
 | `label` | `string` |  | What goes in it. |
 | `labelAt` | `"above" \| "inside"` | `"above"` | Above the field, or inside it, from where it steps up once there is something to read. |
 | `hint` | `ReactNode` |  | A line under it that helps. |

@@ -54,7 +54,8 @@ const white: Palette = {
   sky: 0.75,
 };
 
-export const mix = (from: Rgb, to: Rgb, amount: number) => from.map((channel, i) => channel + (to[i] - channel) * amount) as Rgb;
+export const mix = (from: Rgb, to: Rgb, amount: number) =>
+  from.map((channel, i) => channel + (to[i] - channel) * amount) as Rgb;
 
 /** Between two palettes, for a page that goes from light to dark. */
 const between = (from: Palette, to: Palette, amount: number) =>
@@ -100,7 +101,13 @@ export type Glass = {
   lamps?: string;
 };
 
-const fragment = ({ uniforms = "", touched = "float touched(vec3 d) { return 0.0; }", film = "", form = "", lamps = "" }: Glass) => `
+const fragment = ({
+  uniforms = "",
+  touched = "float touched(vec3 d) { return 0.0; }",
+  film = "",
+  form = "",
+  lamps = "",
+}: Glass) => `
 precision highp float;
 varying vec2 at;
 uniform float pixels, travel, time, depth, from, center, light, sky;
@@ -263,7 +270,11 @@ ${lamps}
   gl_FragColor = vec4(clamp(color, 0.0, 1.0) * cover, cover);
 }`;
 
-type Studio = { canvas: HTMLCanvasElement; gl: WebGLRenderingContext; at: (name: string) => WebGLUniformLocation | null };
+type Studio = {
+  canvas: HTMLCanvasElement;
+  gl: WebGLRenderingContext;
+  at: (name: string) => WebGLUniformLocation | null;
+};
 
 /** One for each kind of glass. Null where there is no WebGL. */
 const studios = new Map<Glass, Studio | null>();
@@ -275,7 +286,10 @@ function open(glass: Glass): Studio | null {
   const gl = canvas.getContext("webgl", { premultipliedAlpha: true, antialias: false, depth: false });
   const program = gl?.createProgram();
   if (!gl || !program) return null;
-  for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment(glass)]] as const) {
+  for (const [type, source] of [
+    [gl.VERTEX_SHADER, vertex],
+    [gl.FRAGMENT_SHADER, fragment(glass)],
+  ] as const) {
     const shader = gl.createShader(type);
     if (!shader) return null;
     gl.shaderSource(shader, source);

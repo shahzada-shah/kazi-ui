@@ -50,15 +50,45 @@ const variants = {
 };
 
 const colored = (tone: string, color: string) =>
-  ({ "--badge-text": color, "--badge-surface": `var(--${tone}-surface, color-mix(in srgb, var(--badge-text) 14%, transparent))`, "--badge-on": "var(--btn-panel)" }) as CSSProperties;
+  ({
+    "--badge-text": color,
+    "--badge-surface": `var(--${tone}-surface, color-mix(in srgb, var(--badge-text) 14%, transparent))`,
+    "--badge-on": "var(--btn-panel)",
+  }) as CSSProperties;
 const tones: Record<NonNullable<BadgeProps["tone"]>, CSSProperties> = {
-  neutral: { "--badge-text": "var(--btn-tone)", "--badge-surface": "var(--btn-soft-hover)", "--badge-solid": "var(--btn-solid)", "--badge-on": "var(--btn-on)" } as CSSProperties,
+  neutral: {
+    "--badge-text": "var(--btn-tone)",
+    "--badge-surface": "var(--btn-soft-hover)",
+    "--badge-solid": "var(--btn-solid)",
+    "--badge-on": "var(--btn-on)",
+  } as CSSProperties,
   success: colored("success", "var(--btn-green)"),
   warning: colored("warning", "var(--btn-amber)"),
   danger: colored("danger", "var(--btn-red)"),
 };
 
-export function Badge({ children, tone = "neutral", variant, size = "medium", icon, dot = false, live = false, count, max = 99, on, label, onRemove, removeLabel, accent, theme, motion, corners, className, style, ...props }: BadgeProps) {
+export function Badge({
+  children,
+  tone = "neutral",
+  variant,
+  size = "medium",
+  icon,
+  dot = false,
+  live = false,
+  count,
+  max = 99,
+  on,
+  label,
+  onRemove,
+  removeLabel,
+  accent,
+  theme,
+  motion,
+  corners,
+  className,
+  style,
+  ...props
+}: BadgeProps) {
   const still = useStill(motion);
   const { style: accented, ...attributes } = look({ accent, theme, motion, corners });
   const pinned = on !== undefined;
@@ -69,7 +99,9 @@ export function Badge({ children, tone = "neutral", variant, size = "medium", ic
   const point = (
     <span aria-hidden className={cn("relative size-1.5 shrink-0 rounded-full bg-current", colors)}>
       {/* A ring goes out from it, for something that is going on right now. */}
-      {live && <span className="absolute inset-0 animate-ping rounded-[inherit] bg-current [animation-duration:1.8s] motion-reduce:animate-none" />}
+      {live && (
+        <span className="absolute inset-0 animate-ping rounded-[inherit] bg-current [animation-duration:1.8s] motion-reduce:animate-none" />
+      )}
     </span>
   );
 
@@ -83,7 +115,8 @@ export function Badge({ children, tone = "neutral", variant, size = "medium", ic
         variants[looks],
         // A number alone is as wide as it is tall, or wider.
         count !== undefined && children === undefined && "min-w-(--side)",
-        pinned && "pointer-events-none absolute end-0 top-0 z-1 translate-x-[36%] -translate-y-[36%] rtl:-translate-x-[36%] [--side:1.125rem] h-4.5 px-1.25",
+        pinned &&
+          "pointer-events-none absolute end-0 top-0 z-1 translate-x-[36%] -translate-y-[36%] rtl:-translate-x-[36%] [--side:1.125rem] h-4.5 px-1.25",
         pinned && !still && "transition-[scale,opacity] duration-300 ease-[cubic-bezier(0.34,1.7,0.64,1)]",
         hidden && "scale-0 opacity-0",
         only && "size-2.5 min-w-0 p-0 translate-x-[20%] -translate-y-[20%]",
@@ -94,18 +127,35 @@ export function Badge({ children, tone = "neutral", variant, size = "medium", ic
     >
       {label && <span className="sr-only">{label}</span>}
       <span aria-hidden={label ? true : undefined} className="contents">
-        {only && live && <span className="size-full animate-pulse rounded-full bg-(--btn-panel) opacity-40 [animation-duration:1.8s] motion-reduce:animate-none" />}
+        {only && live && (
+          <span className="size-full animate-pulse rounded-full bg-(--btn-panel) opacity-40 [animation-duration:1.8s] motion-reduce:animate-none" />
+        )}
         {(dot || (live && !only)) && point}
         {icon && <span className={cn("contents", colors)}>{icon}</span>}
         {children !== undefined && <span className="truncate">{children}</span>}
-        {count !== undefined && (count > max ? <span className={cn(children !== undefined && "opacity-65")}>{max}+</span> : <span className={cn("flex", children !== undefined && "opacity-65")}><Count value={count} still={still} /></span>)}
+        {count !== undefined &&
+          (count > max ? (
+            <span className={cn(children !== undefined && "opacity-65")}>{max}+</span>
+          ) : (
+            <span className={cn("flex", children !== undefined && "opacity-65")}>
+              <Count value={count} still={still} />
+            </span>
+          ))}
       </span>
-      {onRemove && <CloseButton size="small" variant="quiet" label={removeLabel ?? "Remove"} onClose={onRemove} className="-ms-1 text-current opacity-70 [--btn:1.25rem] hover:opacity-100 hover:text-current" />}
+      {onRemove && (
+        <CloseButton
+          size="small"
+          variant="quiet"
+          label={removeLabel ?? "Remove"}
+          onClose={onRemove}
+          className="-ms-1 text-current opacity-70 [--btn:1.25rem] hover:opacity-100 hover:text-current"
+        />
+      )}
     </span>
   );
   if (!pinned) return badge;
   return (
-    <span className="relative inline-flex align-middle">
+    <span data-kazi="" className="relative inline-flex align-middle">
       {on}
       {badge}
     </span>

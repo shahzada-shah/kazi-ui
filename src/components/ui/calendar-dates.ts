@@ -44,7 +44,11 @@ export function weekNumber(day: string) {
 /** The weeks a month touches, each with seven days. With `six`, every month gets as many. */
 export function weeksOf(month: string, first: number, six = false) {
   const weeks: string[][] = [];
-  for (let day = weekStartOf(monthStart(month), first); day <= monthEnd(month) || (six && weeks.length < 6); day = addDays(day, 7)) {
+  for (
+    let day = weekStartOf(monthStart(month), first);
+    day <= monthEnd(month) || (six && weeks.length < 6);
+    day = addDays(day, 7)
+  ) {
     weeks.push(Array.from({ length: 7 }, (_, index) => addDays(day, index)));
   }
   return weeks;
@@ -52,7 +56,16 @@ export function weeksOf(month: string, first: number, six = false) {
 
 const SUNDAY = "US CA MX BR JP KR TW HK IL IN ZA PH TH SG CO PE VE AR CL SA ID".split(" ");
 const SATURDAY = "AE EG DZ IQ JO KW QA OM BH LY SY".split(" ");
-const REGIONS: Record<string, string> = { en: "US", ja: "JP", ko: "KR", he: "IL", hi: "IN", th: "TH", ar: "EG", pt: "PT" };
+const REGIONS: Record<string, string> = {
+  en: "US",
+  ja: "JP",
+  ko: "KR",
+  he: "IL",
+  hi: "IN",
+  th: "TH",
+  ar: "EG",
+  pt: "PT",
+};
 
 /** The day a week starts on, for a locale such as "en-GB". */
 export function firstWeekday(locale: string) {
@@ -150,17 +163,23 @@ export const rangeRules = (limits: CalendarLimits, locale: string, today: string
   isDone: ({ from, to }) => Boolean(from && to),
   isAllowed: ({ from, to }) => !from || (to ? rangeFits(from, to, limits) : !isBlocked(from, limits)),
   // A day the range cannot reach starts a new one, so nobody gets stuck.
-  pick: ({ from, to }, day) => (!from || to || !rangeFits(from, day, limits) ? { from: day, to: null } : spanDays(from, day)),
+  pick: ({ from, to }, day) =>
+    !from || to || !rangeFits(from, day, limits) ? { from: day, to: null } : spanDays(from, day),
   span: (_, start, end) => spanDays(start, end),
   read: (typed) => readSpan(tidy(typed), { locale, today }),
   say: (value) => saySpan(value, locale),
   send: ({ from, to }) => (from ? `${from}/${to ?? ""}` : ""),
 });
 
-const written = (year: boolean): Intl.DateTimeFormatOptions => ({ month: "short", day: "numeric", ...(year && { year: "numeric" }) });
+const written = (year: boolean): Intl.DateTimeFormatOptions => ({
+  month: "short",
+  day: "numeric",
+  ...(year && { year: "numeric" }),
+});
 
 /** "Jun 24, 2026" */
-export const sayDay = (day: string | null, locale: string, year = true) => (day ? formatDay(day, locale, written(year)) : "");
+export const sayDay = (day: string | null, locale: string, year = true) =>
+  day ? formatDay(day, locale, written(year)) : "";
 
 /** "Jun 24 – 30, 2026" */
 export function saySpan({ from, to }: CalendarRange, locale: string, year = true) {
@@ -169,22 +188,41 @@ export function saySpan({ from, to }: CalendarRange, locale: string, year = true
   if (from === to) return sayDay(from, locale, year);
   const format = formatter(locale, written(year));
   // Leaves out what both ends share. Older phones cannot, so they get both in full.
-  return typeof format.formatRange === "function" ? plain(format.formatRange(utc(from), utc(to))) : `${sayDay(from, locale, year)} – ${sayDay(to, locale, year)}`;
+  return typeof format.formatRange === "function"
+    ? plain(format.formatRange(utc(from), utc(to)))
+    : `${sayDay(from, locale, year)} – ${sayDay(to, locale, year)}`;
 }
 
 /* ---------- Reading a date someone types ---------- */
 
 export type ReadingContext = { today: string; locale: string };
 
-const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+const MONTHS = [
+  "january",
+  "february",
+  "march",
+  "april",
+  "may",
+  "june",
+  "july",
+  "august",
+  "september",
+  "october",
+  "november",
+  "december",
+];
 /** Finds a word by its first letters, three at least. */
-export const startsOne = (names: string[], word: string) => (word.length < 3 ? -1 : names.findIndex((name) => name.startsWith(word)));
+export const startsOne = (names: string[], word: string) =>
+  word.length < 3 ? -1 : names.findIndex((name) => name.startsWith(word));
 
 export function monthNamed(word: string, locale: string) {
   const english = startsOne(MONTHS, word === "sept" ? "sep" : word);
   if (english >= 0) return english;
   const plain = (name: string) => name.toLowerCase().replace(/\./g, "");
-  return startsOne(MONTHS.map((_, index) => plain(formatDay(dayOf(2024, index, 1), locale, { month: "long" }))), word);
+  return startsOne(
+    MONTHS.map((_, index) => plain(formatDay(dayOf(2024, index, 1), locale, { month: "long" }))),
+    word,
+  );
 }
 
 /** A real day, or null for one such as February 30. */
@@ -204,7 +242,9 @@ function nearest(today: string, month: number, date: number) {
 
 /** Whether a locale writes the day before the month. */
 const dayFirst = (locale: string) => {
-  const parts = formatter(locale, { year: "numeric", month: "numeric", day: "numeric" }).formatToParts(utc("2026-06-24")).map(({ type }) => type);
+  const parts = formatter(locale, { year: "numeric", month: "numeric", day: "numeric" })
+    .formatToParts(utc("2026-06-24"))
+    .map(({ type }) => type);
   return parts.indexOf("day") < parts.indexOf("month");
 };
 
@@ -214,7 +254,8 @@ export function readDay(said: string, { today, locale }: ReadingContext, near = 
 
   if ((found = said.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/))) return real(+found[1], +found[2] - 1, +found[3]);
   if ((found = said.match(/^(\d{1,2})([-/.])(\d{1,2})(?:[-/.](\d{4}|\d{2}))?\.?$/))) {
-    const [month, date] = dayFirst(locale) || found[2] === "." ? [+found[3] - 1, +found[1]] : [+found[1] - 1, +found[3]];
+    const [month, date] =
+      dayFirst(locale) || found[2] === "." ? [+found[3] - 1, +found[1]] : [+found[1] - 1, +found[3]];
     return found[4] ? real(+found[4], month, date) : nearest(near, month, date);
   }
   if ((found = said.match(/^(\d{1,2})(?:st|nd|rd|th)?$/))) {
@@ -241,12 +282,18 @@ export function readDay(said: string, { today, locale }: ReadingContext, near = 
 }
 
 /** Two days, such as "24 to 30 june". `read` reads each of them. */
-export function readSpan(said: string, context: ReadingContext, read = (said: string, near?: string) => readDay(said, context, near)): CalendarRange | null {
+export function readSpan(
+  said: string,
+  context: ReadingContext,
+  read = (said: string, near?: string) => readDay(said, context, near),
+): CalendarRange | null {
   let found: RegExpMatchArray | null;
 
   // The month, and the year, can be written once: "jun 24 - 30" and "24 - 30 jun 2026".
-  if ((found = said.match(/^([^\s\d/-]+) (\d{1,2}) ?(?:-|to) ?(\d{1,2})( \d{4})?$/))) return pair(`${found[1]} ${found[2]}${found[4] ?? ""}`, `${found[1]} ${found[3]}${found[4] ?? ""}`);
-  if ((found = said.match(/^(\d{1,2}) ?(?:-|to) ?(\d{1,2}) ([^\s\d/-]+)( \d{4})?$/))) return pair(`${found[1]} ${found[3]}${found[4] ?? ""}`, `${found[2]} ${found[3]}${found[4] ?? ""}`);
+  if ((found = said.match(/^([^\s\d/-]+) (\d{1,2}) ?(?:-|to) ?(\d{1,2})( \d{4})?$/)))
+    return pair(`${found[1]} ${found[2]}${found[4] ?? ""}`, `${found[1]} ${found[3]}${found[4] ?? ""}`);
+  if ((found = said.match(/^(\d{1,2}) ?(?:-|to) ?(\d{1,2}) ([^\s\d/-]+)( \d{4})?$/)))
+    return pair(`${found[1]} ${found[3]}${found[4] ?? ""}`, `${found[2]} ${found[3]}${found[4] ?? ""}`);
   const sides = said.split(/ - | to | until | till | through | \.\. /);
   if (sides.length === 2) return pair(sides[0], sides[1]);
 
@@ -265,23 +312,28 @@ export function readSpan(said: string, context: ReadingContext, read = (said: st
     if (!to) return null;
     if (from <= to) return { from, to };
     // "Dec 28 to Jan 3 2027" starts the year before.
-    const earlier = / \d{4}$/.test(second) && !/\d{4}/.test(first) ? real(yearOf(to) - (first && monthOf(from) > monthOf(to) ? 1 : 0), monthOf(from), dateOf(from)) : null;
+    const earlier =
+      / \d{4}$/.test(second) && !/\d{4}/.test(first)
+        ? real(yearOf(to) - (first && monthOf(from) > monthOf(to) ? 1 : 0), monthOf(from), dateOf(from))
+        : null;
     return earlier && earlier <= to ? { from: earlier, to } : { from: to, to: from };
   }
 }
 
 /** The same words without what makes no difference. */
 export function tidy(typed: string) {
-  return typed
-    .toLowerCase()
-    .replace(/[\u2009\u202f\u00a0]/g, " ")
-    .replace(/\s*[–—]\s*/g, " - ")
-    .replace(/[,\s]+/g, " ")
-    // A dot after a word or before a space is only punctuation.
-    .replace(/([^\s\d])\./g, "$1")
-    .replace(/\.(?=\s)/g, "")
-    // The name of a day in front of a date adds nothing.
-    .replace(/\b(?:sun|mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|sat(?:ur)?)(?:day)? (?!at )(?=[^\s\d/-]+ \d|\d)/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
+  return (
+    typed
+      .toLowerCase()
+      .replace(/[\u2009\u202f\u00a0]/g, " ")
+      .replace(/\s*[–—]\s*/g, " - ")
+      .replace(/[,\s]+/g, " ")
+      // A dot after a word or before a space is only punctuation.
+      .replace(/([^\s\d])\./g, "$1")
+      .replace(/\.(?=\s)/g, "")
+      // The name of a day in front of a date adds nothing.
+      .replace(/\b(?:sun|mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|sat(?:ur)?)(?:day)? (?!at )(?=[^\s\d/-]+ \d|\d)/g, "")
+      .replace(/\s+/g, " ")
+      .trim()
+  );
 }

@@ -12,7 +12,14 @@ export function Swap({ text, still, className }: { text: string; still: boolean;
   useLayoutEffect(() => {
     if (last.current === text) return;
     last.current = text;
-    if (!still) element.current?.animate([{ opacity: 0, filter: "blur(4px)", translate: "0 0.35em" }, { opacity: 1, filter: "blur(0)", translate: "0" }], { duration: 260, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+    if (!still)
+      element.current?.animate(
+        [
+          { opacity: 0, filter: "blur(4px)", translate: "0 0.35em" },
+          { opacity: 1, filter: "blur(0)", translate: "0" },
+        ],
+        { duration: 260, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+      );
   }, [text, still]);
   return (
     <span ref={element} className={className}>
@@ -35,8 +42,21 @@ export function Matched({ text, at }: { text: string; at?: [number, number] }) {
 
 export function Icon({ d, dots, className }: { d?: string; dots?: boolean; className?: string }) {
   return (
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className}>
-      {dots ? [3.25, 8, 12.75].map((x) => <circle key={x} cx={x} cy="8" r="1.15" fill="currentColor" stroke="none" />) : <path d={d} />}
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      className={className}
+    >
+      {dots ? (
+        [3.25, 8, 12.75].map((x) => <circle key={x} cx={x} cy="8" r="1.15" fill="currentColor" stroke="none" />)
+      ) : (
+        <path d={d} />
+      )}
     </svg>
   );
 }
@@ -54,13 +74,39 @@ const SPRING = "cubic-bezier(0.34, 1.9, 0.64, 1)";
 const over = (properties: string[], { kind, time }: Check, on: boolean, delay = 0, easing = SOFT): CSSProperties =>
   kind === "none"
     ? { transition: "none" }
-    : { transition: properties.map((property) => `${property} ${Math.round(on ? time : time * 0.55)}ms ${on ? easing : SOFT} ${Math.round(delay)}ms`).join(", ") };
+    : {
+        transition: properties
+          .map(
+            (property) =>
+              `${property} ${Math.round(on ? time : time * 0.55)}ms ${on ? easing : SOFT} ${Math.round(delay)}ms`,
+          )
+          .join(", "),
+      };
 
 /** A check that draws itself, or pops. */
-export function Tick({ on, check, delay = 0, className }: { on: boolean; check: Check; delay?: number; className?: string }) {
+export function Tick({
+  on,
+  check,
+  delay = 0,
+  className,
+}: {
+  on: boolean;
+  check: Check;
+  delay?: number;
+  className?: string;
+}) {
   const pop = check.kind === "pop";
   return (
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className}>
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      className={className}
+    >
       <path
         d="m3.75 8.5 2.75 2.75 5.75-6.25"
         pathLength={1}
@@ -80,26 +126,46 @@ export function Tick({ on, check, delay = 0, className }: { on: boolean; check: 
 /** Says that more than one can be picked. It gives a little under a press, and its fill comes just before its check. */
 export function Box({ on, check, wait }: { on: boolean; check: Check; wait: number }) {
   const { kind, time } = check;
-  const hidden: CSSProperties = kind === "fill" ? { clipPath: "circle(0% at 50% 50%)" } : { opacity: 0, scale: kind === "pop" ? "0.3" : "0.75" };
+  const hidden: CSSProperties =
+    kind === "fill" ? { clipPath: "circle(0% at 50% 50%)" } : { opacity: 0, scale: kind === "pop" ? "0.3" : "0.75" };
   const shown: CSSProperties = kind === "fill" ? { clipPath: "circle(75% at 50% 50%)" } : { opacity: 1, scale: "1" };
   return (
     <span
       aria-hidden
-      className={cn("relative grid size-4 shrink-0 place-items-center rounded-[min(0.3125rem,var(--drop-corner))] border border-(--drop-line-strong) text-(--drop-on)", kind !== "none" && "transition-[scale] duration-150 ease-out group-active/row:scale-88")}
+      className={cn(
+        "relative grid size-4 shrink-0 place-items-center rounded-[min(0.3125rem,var(--drop-corner))] border border-(--drop-line-strong) text-(--drop-on)",
+        kind !== "none" && "transition-[scale] duration-150 ease-out group-active/row:scale-88",
+      )}
     >
       <span
         className="absolute -inset-px rounded-[inherit] bg-(--drop-solid)"
-        style={{ ...(on ? shown : hidden), ...over(kind === "fill" ? ["clip-path"] : ["scale", "opacity"], check, on, wait, kind === "pop" ? SPRING : SOFT) }}
+        style={{
+          ...(on ? shown : hidden),
+          ...over(
+            kind === "fill" ? ["clip-path"] : ["scale", "opacity"],
+            check,
+            on,
+            wait,
+            kind === "pop" ? SPRING : SOFT,
+          ),
+        }}
       />
-      <Tick on={on} check={check} delay={wait + (on ? time * (kind === "fill" ? 0.35 : 0.2) : 0)} className="relative size-3.5" />
+      <Tick
+        on={on}
+        check={check}
+        delay={wait + (on ? time * (kind === "fill" ? 0.35 : 0.2) : 0)}
+        className="relative size-3.5"
+      />
     </span>
   );
 }
 
 /* ---------- Style ---------- */
 
-export const isRightToLeft = (element: Element | null) => Boolean(element && getComputedStyle(element).direction === "rtl");
-export const iconBox = "flex shrink-0 items-center [&_img]:size-5 [&_img]:rounded-full [&_img]:object-cover [&_svg]:size-4";
+export const isRightToLeft = (element: Element | null) =>
+  Boolean(element && getComputedStyle(element).direction === "rtl");
+export const iconBox =
+  "flex shrink-0 items-center [&_img]:size-5 [&_img]:rounded-full [&_img]:object-cover [&_svg]:size-4";
 
 // A finger needs a taller row than a mouse.
 export const sizes = {
@@ -146,8 +212,19 @@ export const openerShape = (keys: boolean) =>
     "moves inline-flex max-w-full items-center font-medium whitespace-nowrap outline-none select-none [--glint:none] disabled:cursor-default",
     keys && "focus:outline-1 focus:outline-offset-1 focus:outline-solid focus:outline-(--drop-muted)",
   );
-export const openerLine = (open: boolean) => cn("border border-(--drop-line-strong) bg-(--drop-panel) hover:border-(--drop-faint)", open && "border-(--drop-faint)");
+export const openerLine = (open: boolean) =>
+  cn(
+    "border border-(--drop-line-strong) bg-(--drop-panel) hover:border-(--drop-faint)",
+    open && "border-(--drop-faint)",
+  );
 
 export const Chevron = ({ open, className }: { open: boolean; className?: string }) => (
-  <Icon d="m4.5 6.5 3.5 3.5 3.5-3.5" className={cn("size-3.5 shrink-0 text-(--drop-muted) transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]", open && "rotate-180", className)} />
+  <Icon
+    d="m4.5 6.5 3.5 3.5 3.5-3.5"
+    className={cn(
+      "size-3.5 shrink-0 text-(--drop-muted) transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]",
+      open && "rotate-180",
+      className,
+    )}
+  />
 );

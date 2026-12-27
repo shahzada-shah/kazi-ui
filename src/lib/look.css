@@ -57,6 +57,10 @@
   [data-motion] { --hover-y: 0px; --hover-scale: 1; --press-scale: 1; }
 }
 
+/* Icons that point somewhere turn around where people read from the right. */
+:where([dir="ltr"]) { --icon-mirror: 1; }
+:where([dir="rtl"]) { --icon-mirror: -1; }
+
 /* What acts out the motion. Buttons have it; add it to anything else that should move as one. */
 @layer components {
   .moves {

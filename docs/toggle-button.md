@@ -1,6 +1,6 @@
 # Toggle Button
 
-A button that stays on until it is pressed again.
+A button that stays pressed until it is pressed again.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="../.github/media/toggle-button-dark.png"><img src="../.github/media/toggle-button-light.png" alt="Toggle Button" width="560"></picture>
 
@@ -20,14 +20,15 @@ A button that stays on until it is pressed again.
 "use client";
 
 import { ToggleButton } from "kazi-ui";
+import { HeartIcon } from "kazi-ui/icons";
 
 export function Example() {
   return (
     <ToggleButton
       label="Like"
-      icon={<Heart />}
-      iconOn={<Heart fill="currentColor" />}
-      onPressedChange={setLiked}
+      icon={<HeartIcon />}
+      iconOn={<HeartIcon variant="solid" />}
+      onPressedChange={(liked) => console.log(liked)}
     />
   );
 }
@@ -48,7 +49,12 @@ It is as wide as the longer of the two, so nothing moves.
 The number goes up and down with this person. Keep pressed yourself, and the number is yours too.
 
 ```tsx
-<ToggleButton label="Star" icon={<Star />} iconOn={<Star fill="currentColor" />} count={104} />
+<ToggleButton
+  label="Star"
+  icon={<StarIcon />}
+  iconOn={<StarIcon variant="solid" />}
+  count={104}
+/>
 ```
 
 ### Some of it

@@ -1,24 +1,26 @@
 "use client";
 
 import { cn } from "@/lib/cn";
-import { dayRules, firstWeekday, monthStart, rangeRules, type CalendarRange, type CalendarRules } from "./calendar-dates";
+import { dayRules, firstWeekday, rangeRules, type CalendarRange, type CalendarRules } from "./calendar-dates";
 import { Arrow, BackToToday, CalendarFrame, CalendarPage, TitleButton, Weekdays } from "./parts/calendar-body";
 import { Days } from "./parts/calendar-days";
 import { english, type CalendarBaseProps, type CalendarLabels } from "./parts/calendar-props";
 import { CalendarShell } from "./parts/calendar-shell";
-import { useCalendarPicker } from "./parts/use-calendar";
+import { useCalendarPicker, useStrip } from "./parts/use-calendar";
 
 export type { CalendarLabels, CalendarRange };
 
 export type CalendarMode = "single" | "range";
 /** A day or null, or a range, depending on the mode. */
-export type CalendarValue<Mode extends CalendarMode = CalendarMode> = Mode extends "range" ? CalendarRange : string | null;
+export type CalendarValue<Mode extends CalendarMode = CalendarMode> = Mode extends "range"
+  ? CalendarRange
+  : string | null;
 
 export type CalendarProps<Mode extends CalendarMode = "single"> = CalendarBaseProps & {
   /** Pick one day, or a range from one day to another. Left out, it is one day. */
   mode?: Mode;
-  /** A card, the same without its frame, or a field that opens it and can be typed in. */
-  variant?: "card" | "plain" | "field";
+  /** A card, the same without its frame, a field that opens it and can be typed in, or a strip of one week. The title of a strip opens the whole month. */
+  variant?: "card" | "plain" | "field" | "strip";
   /** What is picked, as text: `"2026-06-24"`, or `{ from, to }` in range mode. */
   value?: CalendarValue<Mode>;
   /** What is picked at the start, when you do not keep the value yourself. */
@@ -66,12 +68,17 @@ export function Calendar<Mode extends CalendarMode = "single">({
   const words = { ...english, ...labels };
   const limits = { min, max, unavailable, minDays, maxDays, unbroken };
   const first = weekStart ?? firstWeekday(locale);
+  const { week, view, title } = useStrip(variant === "strip", first);
   const picker = useCalendarPicker<CalendarValue>({
-    rules: (today) => (mode === "range" ? rangeRules(limits, locale, today) : dayRules(limits, locale, today)) as unknown as CalendarRules<CalendarValue>,
+    rules: (today) =>
+      (mode === "range"
+        ? rangeRules(limits, locale, today)
+        : dayRules(limits, locale, today)) as unknown as CalendarRules<CalendarValue>,
     limits,
     value,
     defaultValue,
     onValueChange: onValueChange as ((value: CalendarValue) => void) | undefined,
+    view,
     weekStart: first,
     defaultMonth,
     onMonthChange,
@@ -83,24 +90,44 @@ export function Calendar<Mode extends CalendarMode = "single">({
   return (
     <CalendarShell
       picker={picker}
-      shape={variant}
+      shape={variant === "strip" ? "card" : variant}
       words={words}
       given={{ size, weekNumbers, label, placeholder, name, accent, theme, motion, corners, className, style, id }}
       {...props}
     >
-      <CalendarFrame picker={picker} name={label} locale={locale} className={cn("w-[calc(var(--day)*7+var(--lead))]", !picker.ready && "invisible")}>
+      <CalendarFrame
+        picker={picker}
+        name={label}
+        locale={locale}
+        className={cn("w-[calc(var(--day)*7+var(--lead))]", !picker.ready && "invisible")}
+      >
         {({ prevButtonProps, nextButtonProps }) => (
           <>
             <div className="relative mb-1 flex h-8 items-center">
-              <TitleButton picker={picker} locale={locale} />
+              <TitleButton picker={picker} locale={locale} {...title(picker)} />
               <div className="ms-auto flex items-center">
                 <BackToToday picker={picker}>{words.today}</BackToToday>
                 <Arrow by={-1} label={words.previous} {...prevButtonProps} />
                 <Arrow by={1} label={words.next} {...nextButtonProps} />
               </div>
             </div>
-            <CalendarPage picker={picker} locale={locale} names={<Weekdays weekStart={first} locale={locale} />}>
-              {(month, live) => <Days picker={picker} from={monthStart(month)} weekNumbers={weekNumbers} locale={locale} live={live} />}
+            <CalendarPage
+              picker={picker}
+              locale={locale}
+              kind={week ? "w" : ""}
+              rows={week ? 1 : 6}
+              names={<Weekdays weekStart={first} locale={locale} />}
+            >
+              {(from, live, kind) => (
+                <Days
+                  picker={picker}
+                  from={from}
+                  weekNumbers={weekNumbers}
+                  locale={locale}
+                  live={live}
+                  oneWeek={kind === "w"}
+                />
+              )}
             </CalendarPage>
           </>
         )}

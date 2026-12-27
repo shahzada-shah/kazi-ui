@@ -20,10 +20,35 @@ export type CloseButtonProps = Omit<ComponentProps<"button">, "children"> &
     onClose?: () => void;
   };
 
-export function CloseButton({ variant = "soft", size = "medium", label = "Close", turn = true, onClose, onClick, type = "button", accent, theme, motion, corners, className, style, ...props }: CloseButtonProps) {
+export function CloseButton({
+  variant = "soft",
+  size = "medium",
+  label = "Close",
+  turn = true,
+  onClose,
+  onClick,
+  type = "button",
+  accent,
+  theme,
+  motion,
+  corners,
+  className,
+  style,
+  ...props
+}: CloseButtonProps) {
   const still = useStill(motion);
   const glass = variant === "glass";
-  const { frame } = useFrame({ variant: glass ? "quiet" : variant, size, only: true, accent, theme, motion, corners, className: cn(closeShape(size), glass && glassy, className), style });
+  const { frame } = useFrame({
+    variant: glass ? "quiet" : variant,
+    size,
+    only: true,
+    accent,
+    theme,
+    motion,
+    corners,
+    className: cn(closeShape(size), glass && glassy, className),
+    style,
+  });
   return (
     <button
       {...props}
@@ -49,7 +74,17 @@ const closeShape = (size: ButtonSize) =>
   );
 
 const Cross = ({ turns }: { turns: boolean }) => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden className={cn(turns && "transition-[rotate] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/close:rotate-90")}>
+  <svg
+    viewBox="0 0 16 16"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.6"
+    strokeLinecap="round"
+    aria-hidden
+    className={cn(
+      turns && "transition-[rotate] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/close:rotate-90",
+    )}
+  >
     <path d="m3.5 3.5 9 9M12.5 3.5l-9 9" />
   </svg>
 );

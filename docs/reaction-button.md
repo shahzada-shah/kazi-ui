@@ -1,6 +1,6 @@
 # Reaction Button
 
-An emoji with a count, gray until you press it.
+An emoji with a count.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="../.github/media/reaction-button-dark.png"><img src="../.github/media/reaction-button-light.png" alt="Reaction Button" width="560"></picture>
 
@@ -22,7 +22,7 @@ import { ReactionButton } from "kazi-ui";
 
 export function Example() {
   return (
-    <ReactionButton emoji="❤️" label="Heart" count={12} onPressedChange={react} />
+    <ReactionButton emoji="❤️" label="Heart" count={12} onPressedChange={(on) => console.log(on)} />
   );
 }
 ```
@@ -44,7 +44,7 @@ Give each a label, since a screen reader has words of its own for an emoji.
 Anything you can draw works in place of an emoji.
 
 ```tsx
-<ReactionButton emoji={<Heart />} label="Like" count={42} pop="tilt" />
+<ReactionButton emoji={<HeartIcon />} label="Like" count={42} pop="tilt" />
 ```
 
 ### One or the other
@@ -52,8 +52,18 @@ Anything you can draw works in place of an emoji.
 Keep the state yourself, and one press can let go of another.
 
 ```tsx
-<ReactionButton emoji={<ThumbsUp />} label="Helpful" pressed={answer === "yes"} onPressedChange={(on) => setAnswer(on ? "yes" : null)} />
-<ReactionButton emoji={<ThumbsDown />} label="Not helpful" pressed={answer === "no"} onPressedChange={(on) => setAnswer(on ? "no" : null)} />
+<ReactionButton
+  emoji={<ThumbsUpIcon />}
+  label="Helpful"
+  pressed={answer === "yes"}
+  onPressedChange={(on) => setAnswer(on ? "yes" : null)}
+/>
+<ReactionButton
+  emoji={<ThumbsDownIcon />}
+  label="Not helpful"
+  pressed={answer === "no"}
+  onPressedChange={(on) => setAnswer(on ? "no" : null)}
+/>
 ```
 
 ## Props

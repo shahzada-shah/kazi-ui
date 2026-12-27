@@ -1,6 +1,6 @@
 # Swell
 
-A ball of liquid glass that stands for an assistant.
+A ball of liquid glass to stand for an assistant.
 
 <picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="../.github/media/swell-dark.png"><source media="(prefers-reduced-motion: reduce)" srcset="../.github/media/swell-light.png"><source media="(prefers-color-scheme: dark)" srcset="../.github/media/swell-dark.webp"><img src="../.github/media/swell-light.webp" alt="Swell" width="560"></picture>
 
@@ -65,7 +65,10 @@ Place it and style it with Tailwind classes, like any other element.
 <span className="inline-flex items-center gap-2.5 rounded-full border border-line py-1.5 pr-4 pl-2 text-sm font-medium">
   <Swell size={32} speed={0.5} /> Ask anything
 </span>
-<Swell size={96} className="opacity-60 transition-opacity hover:opacity-100" />
+<Swell
+  size={96}
+  className="opacity-60 transition-opacity hover:opacity-100"
+/>
 ```
 
 ## Props

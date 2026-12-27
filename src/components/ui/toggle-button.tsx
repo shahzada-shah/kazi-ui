@@ -32,16 +32,53 @@ export type ToggleButtonProps = Omit<ButtonBaseProps, "disabled" | "children" | 
   disabled?: boolean;
 };
 
-export function ToggleButton({ label, labelOn, icon, iconOn, count, pressed, defaultPressed = false, onPressedChange, fill = "soft", iconMotion = "fill", iconSpeed = "normal", variant = "soft", size = "medium", disabled = false, type = "button", accent, theme, motion, corners, className, style, onClick, ...props }: ToggleButtonProps) {
+export function ToggleButton({
+  label,
+  labelOn,
+  icon,
+  iconOn,
+  count,
+  pressed,
+  defaultPressed = false,
+  onPressedChange,
+  fill = "soft",
+  iconMotion = "fill",
+  iconSpeed = "normal",
+  variant = "soft",
+  size = "medium",
+  disabled = false,
+  type = "button",
+  accent,
+  theme,
+  motion,
+  corners,
+  className,
+  style,
+  onClick,
+  ...props
+}: ToggleButtonProps) {
   const [kept, setKept] = useState(defaultPressed);
   const state = pressed ?? kept;
   const on = state === true;
   const still = useStill(motion);
   const only = label === undefined && count === undefined;
-  const { group, frame } = useFrame({ variant, size, only, accent, theme, motion, corners, className: cn(isOn(fill), className), style });
-  const total = count === undefined ? undefined : pressed === undefined ? count + Number(kept) - Number(defaultPressed) : count;
+  const { group, frame } = useFrame({
+    variant,
+    size,
+    only,
+    accent,
+    theme,
+    motion,
+    corners,
+    className: cn(isOn(fill), className),
+    style,
+  });
+  const total =
+    count === undefined ? undefined : pressed === undefined ? count + Number(kept) - Number(defaultPressed) : count;
 
-  const sign = icon && (iconOn ? <TurnIcon on={on} off={icon} over={iconOn} turn={readTurn(iconMotion, iconSpeed, still)} /> : icon);
+  const sign =
+    icon &&
+    (iconOn ? <TurnIcon on={on} off={icon} over={iconOn} turn={readTurn(iconMotion, iconSpeed, still)} /> : icon);
 
   return (
     <button
@@ -60,12 +97,23 @@ export function ToggleButton({ label, labelOn, icon, iconOn, count, pressed, def
         onPressedChange?.(!on);
       }}
     >
-      {label !== undefined && labelOn ? <Sayings lead={sign} at={on ? 1 : 0} still={still} items={[label, labelOn]} /> : <>{sign}{label}</>}
+      {label !== undefined && labelOn ? (
+        <Sayings lead={sign} at={on ? 1 : 0} still={still} items={[label, labelOn]} />
+      ) : (
+        <>
+          {sign}
+          {label}
+        </>
+      )}
       {/* Keeps the words apart when they are read out. */}
       {total !== undefined && " "}
       {total !== undefined && (
         <span className="text-[0.92em] font-normal opacity-65">
-          <Count value={total} still={still} room={pressed === undefined ? [count! - Number(defaultPressed), count! + 1 - Number(defaultPressed)] : []} />
+          <Count
+            value={total}
+            still={still}
+            room={pressed === undefined ? [count! - Number(defaultPressed), count! + 1 - Number(defaultPressed)] : []}
+          />
         </span>
       )}
     </button>

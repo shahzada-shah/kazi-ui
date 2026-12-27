@@ -1,6 +1,6 @@
 # Button Group
 
-Buttons that belong together, on one surface.
+Related buttons joined into one control.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="../.github/media/button-group-dark.png"><img src="../.github/media/button-group-light.png" alt="Button Group" width="560"></picture>
 
@@ -19,12 +19,13 @@ Buttons that belong together, on one surface.
 "use client";
 
 import { Button, ButtonGroup } from "kazi-ui";
+import { ChevronLeftIcon, ChevronRightIcon } from "kazi-ui/icons";
 
 export function Example() {
   return (
     <ButtonGroup label="Pages">
-      <Button icon={<ChevronLeft />}>Previous</Button>
-      <Button iconEnd={<ChevronRight />}>Next</Button>
+      <Button icon={<ChevronLeftIcon />}>Previous</Button>
+      <Button iconEnd={<ChevronRightIcon />}>Next</Button>
     </ButtonGroup>
   );
 }
@@ -38,9 +39,9 @@ Leave out the words and give each a name for screen readers.
 
 ```tsx
 <ButtonGroup label="Text" variant="outline">
-  <Button icon={<Bold />} aria-label="Bold" />
-  <Button icon={<Italic />} aria-label="Italic" />
-  <Button icon={<Underline />} aria-label="Underline" />
+  <Button icon={<BoldIcon />} aria-label="Bold" />
+  <Button icon={<ItalicIcon />} aria-label="Italic" />
+  <Button icon={<UnderlineIcon />} aria-label="Underline" />
 </ButtonGroup>
 ```
 
@@ -50,9 +51,19 @@ Set a width on the button that changes, so the others hold still.
 
 ```tsx
 <ButtonGroup label="Zoom">
-  <Button icon={<Minus />} aria-label="Zoom out" onClick={() => setZoom(zoom - 25)} />
-  <Button className="w-18 tabular-nums" onClick={() => setZoom(100)}>{zoom}%</Button>
-  <Button icon={<Plus />} aria-label="Zoom in" onClick={() => setZoom(zoom + 25)} />
+  <Button
+    icon={<MinusIcon />}
+    aria-label="Zoom out"
+    onClick={() => setZoom(zoom - 25)}
+  />
+  <Button className="w-18 tabular-nums" onClick={() => setZoom(100)}>
+    {zoom}%
+  </Button>
+  <Button
+    icon={<PlusIcon />}
+    aria-label="Zoom in"
+    onClick={() => setZoom(zoom + 25)}
+  />
 </ButtonGroup>
 ```
 
@@ -62,7 +73,7 @@ For the edge of a map, a canvas or a side panel.
 
 ```tsx
 <ButtonGroup vertical label="Add">
-  <Button icon={<Image />}>Photos</Button>
+  <Button icon={<ImageIcon />}>Photos</Button>
   <Button icon={<Video />}>Videos</Button>
 </ButtonGroup>
 ```

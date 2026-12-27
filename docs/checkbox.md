@@ -1,6 +1,6 @@
 # Checkbox
 
-Pick any number of things, with a check that draws itself.
+A box to check, alone or in a list.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="../.github/media/checkbox-dark.png"><img src="../.github/media/checkbox-light.png" alt="Checkbox" width="560"></picture>
 
@@ -8,7 +8,6 @@ Pick any number of things, with a check that draws itself.
 - A check that draws itself, pops or fills, at your speed
 - On its own or as a card
 - A line through the words, for things to do
-- Light and dark, corners, motion and an accent, like every component
 
 ## When to use it
 
@@ -24,7 +23,11 @@ import { Checkbox } from "kazi-ui";
 
 export function Example() {
   return (
-    <Checkbox label="Send me the report" defaultChecked onCheckedChange={setReport} />
+    <Checkbox
+      label="Send me the report"
+      defaultChecked
+      onCheckedChange={(report) => console.log(report)}
+    />
   );
 }
 ```
@@ -38,7 +41,9 @@ Give the one at the top “mixed” while only some are picked. A press then pic
 ```tsx
 <Checkbox
   label="All files"
-  checked={picked.length === files.length ? true : picked.length ? "mixed" : false}
+  checked={
+    picked.length === files.length ? true : picked.length ? "mixed" : false
+  }
   onCheckedChange={(on) => setPicked(on ? files : [])}
 />
 ```
@@ -48,7 +53,15 @@ Give the one at the top “mixed” while only some are picked. A press then pic
 It is a real check box underneath, so a name sends it and required works.
 
 ```tsx
-<Checkbox name="terms" required label={<>I have read the <a href="/rules">house rules</a></>} />
+<Checkbox
+  name="terms"
+  required
+  label={
+    <>
+      I have read the <a href="/rules">house rules</a>
+    </>
+  }
+/>
 ```
 
 ### Things to do
@@ -56,7 +69,9 @@ It is a real check box underneath, so a name sends it and required works.
 The line follows the words over as many rows as they need.
 
 ```tsx
-{jobs.map((job) => <Checkbox key={job} strike label={job} />)}
+{
+  jobs.map((job) => <Checkbox key={job} strike label={job} />);
+}
 ```
 
 ### How it checks
@@ -65,7 +80,12 @@ Pick how it comes in, and how fast by name or in milliseconds.
 
 ```tsx
 <Checkbox label="Pops" checkMotion="pop" defaultChecked />
-<Checkbox label="Fills, slowly" checkMotion="fill" checkSpeed="slow" defaultChecked />
+<Checkbox
+  label="Fills, slowly"
+  checkMotion="fill"
+  checkSpeed="slow"
+  defaultChecked
+/>
 ```
 
 ## Props

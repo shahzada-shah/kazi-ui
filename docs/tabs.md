@@ -1,14 +1,14 @@
 # Tabs
 
-A few parts in one place, one at a time.
+Switches between views in the same place.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="../.github/media/tabs-dark.png"><img src="../.github/media/tabs-light.png" alt="Tabs" width="560"></picture>
 
 - A line, a track or a quiet mark, which glides from tab to tab
 - What they show comes in from the side of its tab
 - Beside what they show, or above it
-- Scrolls when there is no room, and keeps the picked one in sight
-- Light and dark, corners, motion and an accent, like every component
+- Scrolls when there is no room, fades where there is more, and keeps the picked one in sight
+- Buttons at both sides to go through them, if you like
 
 ## When to use it
 
@@ -40,7 +40,14 @@ export function Example() {
 Leave out the content, and show it yourself from the value.
 
 ```tsx
-<Tabs variant="track" size="small" label="Period" items={["Day", "Week", "Month"]} value={period} onValueChange={setPeriod} />
+<Tabs
+  variant="track"
+  size="small"
+  label="Period"
+  items={["Day", "Week", "Month"]}
+  value={period}
+  onValueChange={(period) => console.log(period)}
+/>
 ```
 
 ### More than fit
@@ -49,6 +56,14 @@ They scroll sideways, and the picked one comes into sight.
 
 ```tsx
 <Tabs label="Places" items={places} defaultValue="Calendar" />
+```
+
+### With a button at each side
+
+They only show when the tabs do not fit.
+
+```tsx
+<Tabs arrows label="Places" items={places} />
 ```
 
 ### Keep what was typed
@@ -62,7 +77,10 @@ With keep, the others stay in the page while they are hidden.
   variant="quiet"
   label="Settings"
   items={[
-    { label: "Profile", content: <Input label="Name" defaultValue="Noor Haddad" /> },
+    {
+      label: "Profile",
+      content: <Input label="Name" defaultValue="Noor Haddad" />,
+    },
     { label: "Team", content: <p>Four people can see your boards.</p> },
   ]}
 />
@@ -81,6 +99,7 @@ With keep, the others stay in the page while they are hidden.
 | `size` | `"small" \| "medium" \| "large"` | `"medium"` | How large they are. |
 | `vertical` | `boolean` | `false` | Puts the tabs under each other, beside what they show. |
 | `stretch` | `boolean` | `false` | Makes them share the full width equally. |
+| `arrows` | `boolean` | `false` | When they do not fit, adds a button at each side to go through them. They always scroll, and fade where there is more. |
 | `manual` | `boolean` | `false` | Waits for Enter before the arrow keys change what shows, for tabs that take a while to load. |
 | `keep` | `boolean` | `false` | Keeps the others in the page while they are hidden, so what was typed there stays. |
 | `panelMotion` | `"slide" \| "fade" \| "none"` | `"slide"` | How what they show comes in: from the side of its tab, as a fade, or at once. |

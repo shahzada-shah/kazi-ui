@@ -4,7 +4,7 @@
 <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#components">Components</a> &nbsp;·&nbsp; <a href="docs/README.md">Docs</a> &nbsp;·&nbsp; <a href="docs/theme.md">Theme</a> &nbsp;·&nbsp; <a href="package/CHANGELOG.md">Changelog</a> &nbsp;·&nbsp; <a href="CONTRIBUTING.md">Contributing</a>
 </p>
 
-Kazi UI is a set of 24 React components and 285 icons, each one finished properly. They come styled, in light and dark, and you change them with a few plain props or your own Tailwind classes.
+Kazi UI is a set of 285 React components and 333 icons that share one set of colors, corners and motion. They work in light and dark, from the keyboard, and with a screen reader. Style them with a few props or with your own Tailwind classes.
 
 ```jsx
 import { Calendar, Dropdown, ThinkingOrbs } from "kazi-ui";
@@ -27,50 +27,27 @@ import { Calendar, Dropdown, ThinkingOrbs } from "kazi-ui";
 <a href="docs/progress.md"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/media/progress-dark.png"><img src=".github/media/progress-light.png" alt="Progress: two bars and a ring" width="49%"></picture></a>
 </p>
 
-### Actions
-
-- **[Button](docs/button.md)** does one thing, and shows when it is busy
-- **[Button Group](docs/button-group.md)** joins buttons that belong together
-- **[Close Button](docs/close-button.md)** is the cross that puts something away
-- **[Toggle Button](docs/toggle-button.md)** turns one thing on and off
-- **[Toggle Button Group](docs/toggle-button-group.md)** picks one or several from a short row
-- **[Reaction Button](docs/reaction-button.md)** counts an emoji
-
-### Forms
-
-- **[Input](docs/input.md)** takes one line of text
-- **[Textarea](docs/textarea.md)** takes more, and grows with it
-- **[Checkbox](docs/checkbox.md)** says yes to one thing, or to several
-- **[Radio Group](docs/radio-group.md)** picks one from a few
-- **[Switch](docs/switch.md)** turns a setting on or off at once
-- **[Dropdown](docs/dropdown.md)** picks one, picks several, or does something, with search
-- **[Calendar](docs/calendar.md)** picks a day or a range
-
-### Structure
-
-- **[Tabs](docs/tabs.md)** shows one of several views in the same place
-- **[Accordion](docs/accordion.md)** opens the parts someone wants to read
-- **[Dialog](docs/dialog.md)** asks for one thing before going on, in the middle, at the side or from the bottom
-- **[Tooltip](docs/tooltip.md)** says a word about what someone points at
-
-### Feedback
-
-- **[Avatar](docs/avatar.md)** shows who it is, alone or in a group
-- **[Badge](docs/badge.md)** shows a state or a count
-- **[Progress](docs/progress.md)** shows how far it is, as a bar or a ring
-- **[Toast](docs/toast.md)** says what happened, and goes
-
-### Agents and visuals
-
-- **[Thinking Orbs](docs/thinking-orbs.md)** show what an agent is doing, and flow into a new shape as the work moves on
-- **[Swell](docs/swell.md)** is a ball of liquid glass that stands for an assistant
-- **[Flock](docs/flock.md)** gathers thousands of points into a shape, always on dark
-
-### Icons
-
-- 285 of our own, from `kazi-ui/icons`, as outline or solid in three weights
-
-Each page has examples, every prop and the keys it listens to.
+| | | |
+| :--- | :--- | ---: |
+| [Actions](docs/README.md#actions) | Buttons, and the menus and bars around them. | 22 |
+| [Forms](docs/README.md#forms) | Fields, pickers and switches. | 40 |
+| [Date and time](docs/README.md#date-and-time) | Calendars, schedules and times of day. | 9 |
+| [Navigation](docs/README.md#navigation) | Sidebars, tabs, menus and links between pages. | 16 |
+| [Overlays](docs/README.md#overlays) | Dialogs, popovers, tooltips and tours. | 9 |
+| [Feedback](docs/README.md#feedback) | Loading, progress, messages and empty pages. | 9 |
+| [Data](docs/README.md#data) | Tables, lists, charts and numbers. | 32 |
+| [Layout](docs/README.md#layout) | Cards, panels, grids and frames for an app. | 14 |
+| [Media](docs/README.md#media) | Images, sound and video. | 17 |
+| [Motion](docs/README.md#motion) | Text and views that move when they change. | 9 |
+| [Touch](docs/README.md#touch) | Swipes, each with a button that does the same. | 2 |
+| [Chat](docs/README.md#chat) | Messages, prompts and what an assistant shows. | 17 |
+| [Pickers](docs/README.md#pickers) | Emoji, icons and seats. | 3 |
+| [Files and polls](docs/README.md#files-and-polls) | Attachments, previews, polls and brackets. | 10 |
+| [Collaboration](docs/README.md#collaboration) | Comments, sharing and who is online. | 3 |
+| [Code](docs/README.md#code) | Source, diffs, logs and JSON. | 6 |
+| [Agents](docs/README.md#agents) | Plans, runs, approvals and costs. | 24 |
+| [Commerce](docs/README.md#commerce) | Prices, carts, invoices and orders. | 13 |
+| [Settings](docs/README.md#settings) | Keys, permissions, webhooks and team pages. | 30 |
 
 ## Install
 

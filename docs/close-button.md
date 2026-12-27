@@ -1,6 +1,6 @@
 # Close Button
 
-The cross that puts something away, on any surface.
+An X button for dialogs, banners and tags.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="../.github/media/close-button-dark.png"><img src="../.github/media/close-button-light.png" alt="Close Button" width="560"></picture>
 
@@ -35,7 +35,10 @@ Place it with your own classes.
 
 ```tsx
 <div className="relative rounded-2xl border border-line p-5">
-  <CloseButton label="Close the dialog" className="absolute top-3.5 right-3.5" />
+  <CloseButton
+    label="Close the dialog"
+    className="absolute top-3.5 right-3.5"
+  />
   …
 </div>
 ```
@@ -45,7 +48,12 @@ Place it with your own classes.
 Say what it removes. Three buttons that are all called Close are no help to someone who cannot see them.
 
 ```tsx
-<CloseButton size="small" variant="quiet" label={`Remove ${name}`} onClose={() => remove(name)} />
+<CloseButton
+  size="small"
+  variant="quiet"
+  label={`Remove ${name}`}
+  onClose={() => remove(name)}
+/>
 ```
 
 ### On a photo
@@ -53,7 +61,11 @@ Say what it removes. Three buttons that are all called Close are no help to some
 Glass is dark in both themes, since the photo does not change either.
 
 ```tsx
-<CloseButton variant="glass" label="Close the photo" className="absolute top-3 right-3" />
+<CloseButton
+  variant="glass"
+  label="Close the photo"
+  className="absolute top-3 right-3"
+/>
 ```
 
 ## Props

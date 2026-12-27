@@ -6,7 +6,18 @@ import type { MenuTriggerState } from "react-stately";
 import { useFloating } from "@/hooks/use-floating";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { cn } from "@/lib/cn";
-import { isReachable, isSame, readSections, searchSections, startsWith, type DropdownItem, type DropdownItems, type DropdownMode, type Row, type Section } from "../dropdown-items";
+import {
+  isReachable,
+  isSame,
+  readSections,
+  searchSections,
+  startsWith,
+  type DropdownItem,
+  type DropdownItems,
+  type DropdownMode,
+  type Row,
+  type Section,
+} from "../dropdown-items";
 import { DropdownList, type DropdownListProps } from "./dropdown-list";
 import { speeds, type Check } from "./dropdown-parts";
 import type { DropdownBaseProps, DropdownLabels, DropdownValue } from "./dropdown-props";
@@ -40,7 +51,24 @@ type Changes = {
 };
 
 export function useDropdown<Mode extends DropdownMode>(
-  { items = NO_ITEMS, mode: givenMode, value, defaultValue, onValueChange, onAction, onOpenChange, search, onCreate, checkMotion = "draw", checkSpeed = "normal", max, header, known, disabled = false, motion }: DropdownBaseProps<Mode>,
+  {
+    items = NO_ITEMS,
+    mode: givenMode,
+    value,
+    defaultValue,
+    onValueChange,
+    onAction,
+    onOpenChange,
+    search,
+    onCreate,
+    checkMotion = "draw",
+    checkSpeed = "normal",
+    max,
+    header,
+    known,
+    disabled = false,
+    motion,
+  }: DropdownBaseProps<Mode>,
   words: DropdownLabels,
   { plain = false, outside = false, read, before, onReveal, home: homeRef, onPicked }: Changes = {},
 ) {
@@ -49,7 +77,10 @@ export function useDropdown<Mode extends DropdownMode>(
   const several = mode === "multiple";
   const reduced = useReducedMotion();
   const still = reduced || motion === "none";
-  const check: Check = { kind: still ? "none" : checkMotion, time: typeof checkSpeed === "number" ? Math.max(0, Math.min(checkSpeed, 800)) : speeds[checkSpeed] };
+  const check: Check = {
+    kind: still ? "none" : checkMotion,
+    time: typeof checkSpeed === "number" ? Math.max(0, Math.min(checkSpeed, 800)) : speeds[checkSpeed],
+  };
   const base = useId();
 
   const trigger = useRef<HTMLButtonElement>(null);
@@ -73,11 +104,17 @@ export function useDropdown<Mode extends DropdownMode>(
   const top = readSections(given);
   const typed = query.trim();
   // What a source sends back has been searched already.
-  const { every, sections } = read?.(top, source ? "" : query) ?? { every: top.flatMap(({ rows }) => rows), sections: source ? top : searchSections(top, query) };
+  const { every, sections } = read?.(top, source ? "" : query) ?? {
+    every: top.flatMap(({ rows }) => rows),
+    sections: source ? top : searchSections(top, query),
+  };
 
   const searches = outside || (search ?? (Boolean(source) || (!actions && every.length > MANY) || Boolean(onCreate)));
-  const canCreate = Boolean(onCreate) && Boolean(typed) && !waiting && !every.some(({ item }) => isSame(item.label, typed));
-  const creating: Row | undefined = canCreate ? { key: "/create", value: typed, single: false, create: true, item: { label: words.create(typed) } } : undefined;
+  const canCreate =
+    Boolean(onCreate) && Boolean(typed) && !waiting && !every.some(({ item }) => isSame(item.label, typed));
+  const creating: Row | undefined = canCreate
+    ? { key: "/create", value: typed, single: false, create: true, item: { label: words.create(typed) } }
+    : undefined;
   const count = sections.reduce((sum, { rows }) => sum + rows.length, creating ? 1 : 0);
 
   /* ---------- What is picked ---------- */
@@ -88,7 +125,8 @@ export function useDropdown<Mode extends DropdownMode>(
   // Something picked from a fetched list keeps its name once the list shows others.
   const [met, setMet] = useState<DropdownItem[]>([]);
   const named = (each: string): DropdownItem =>
-    every.find((row) => row.value === each)?.item ?? [...met, ...(known ?? [])].find((item) => (item.value ?? item.label) === each) ?? { label: each };
+    every.find((row) => row.value === each)?.item ??
+    [...met, ...(known ?? [])].find((item) => (item.value ?? item.label) === each) ?? { label: each };
   // Picking all or none at once runs down the list.
   const [together, setTogether] = useState(false);
   const full = max !== undefined && picked.length >= max;
@@ -119,7 +157,8 @@ export function useDropdown<Mode extends DropdownMode>(
   }
 
   function close(refocus = false) {
-    if (refocus && panel.current?.contains(document.activeElement)) (homeRef ?? trigger).current?.focus({ preventScroll: true });
+    if (refocus && panel.current?.contains(document.activeElement))
+      (homeRef ?? trigger).current?.focus({ preventScroll: true });
     setOpen(false);
     setAsking(null);
     onOpenChange?.(false);
@@ -224,7 +263,26 @@ export function useDropdown<Mode extends DropdownMode>(
   };
 
   return {
-    ...{ base, trigger, panel, input, view, mode, actions, several, still, disabled, source, waiting, every, count, searches, typed, query, setQuery },
+    ...{
+      base,
+      trigger,
+      panel,
+      input,
+      view,
+      mode,
+      actions,
+      several,
+      still,
+      disabled,
+      source,
+      waiting,
+      every,
+      count,
+      searches,
+      typed,
+      query,
+      setQuery,
+    },
     ...{ picked, saved, named, full, change, clear, open, opened, reveal, close, keys, setKeys, list },
   };
 }
@@ -234,7 +292,25 @@ export type DropdownState = ReturnType<typeof useDropdown>;
 /* ---------- What opens it ---------- */
 
 /** Makes a button open the list, for a mouse, a finger, the keys and a screen reader. */
-export function useOpener({ trigger, actions, several, searches, disabled, open, reveal, close, every, picked, change, clear, base, setKeys }: DropdownState, clearable = false) {
+export function useOpener(
+  {
+    trigger,
+    actions,
+    several,
+    searches,
+    disabled,
+    open,
+    reveal,
+    close,
+    every,
+    picked,
+    change,
+    clear,
+    base,
+    setKeys,
+  }: DropdownState,
+  clearable = false,
+) {
   const state = {
     isOpen: open,
     open: (from: string | null) => reveal((from as "first" | null) ?? "none"),
@@ -242,7 +318,11 @@ export function useOpener({ trigger, actions, several, searches, disabled, open,
     close: () => close(true),
     focusStrategy: null,
   } as unknown as MenuTriggerState;
-  const { menuTriggerProps } = useMenuTrigger({ type: actions ? "menu" : "listbox", isDisabled: disabled }, state, trigger);
+  const { menuTriggerProps } = useMenuTrigger(
+    { type: actions ? "menu" : "listbox", isDisabled: disabled },
+    state,
+    trigger,
+  );
   const { buttonProps } = useButton(
     {
       ...menuTriggerProps,
@@ -334,7 +414,9 @@ export function DropdownPanel({
       popover="manual"
       inert={!showing}
       // Pressing a place that is not a row, such as a heading, leaves the focus where it is.
-      onMouseDown={(event) => event.target !== input.current && !view.current?.contains(event.target as Node) && event.preventDefault()}
+      onMouseDown={(event) =>
+        event.target !== input.current && !view.current?.contains(event.target as Node) && event.preventDefault()
+      }
       onContextMenu={(event) => event.preventDefault()}
       className={cn(
         surface,
@@ -356,4 +438,5 @@ export function DropdownPanel({
   );
 }
 
-export const surface = "flex flex-col overflow-hidden rounded-(--drop-corner-out) border border-(--drop-line-strong) bg-(--drop-float) text-(--drop-text)";
+export const surface =
+  "flex flex-col overflow-hidden rounded-(--drop-corner-out) border border-(--drop-line-strong) bg-(--drop-float) text-(--drop-text)";

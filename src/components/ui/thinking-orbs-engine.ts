@@ -56,7 +56,12 @@ const working: Shape = (i, n, t) => {
   const z = flat * Math.sin(lean);
   const turn = ring * 1.05 + t * 0.2;
   const lead = wrap(t * (0.45 - ring * 0.07) - along);
-  return [x * Math.cos(turn) - y * Math.sin(turn), x * Math.sin(turn) + y * Math.cos(turn), z, 0.12 + 0.88 * Math.exp(-lead * 4)];
+  return [
+    x * Math.cos(turn) - y * Math.sin(turn),
+    x * Math.sin(turn) + y * Math.cos(turn),
+    z,
+    0.12 + 0.88 * Math.exp(-lead * 4),
+  ];
 };
 
 /** A ring around a check mark. */
@@ -73,9 +78,10 @@ const done: Shape = (i, n, t) => {
   const j = i - edge;
   const deep = (j % 3) - 1;
   const along = (Math.floor(j / 3) + 0.5) / Math.ceil((n - edge) / 3);
-  const [x, y] = along < 0.34
-    ? [-0.36 + (along / 0.34) * 0.26, 0.04 + (along / 0.34) * 0.26]
-    : [-0.1 + ((along - 0.34) / 0.66) * 0.48, 0.3 - ((along - 0.34) / 0.66) * 0.54];
+  const [x, y] =
+    along < 0.34
+      ? [-0.36 + (along / 0.34) * 0.26, 0.04 + (along / 0.34) * 0.26]
+      : [-0.1 + ((along - 0.34) / 0.66) * 0.48, 0.3 - ((along - 0.34) / 0.66) * 0.54];
   return [x * breath, (y + deep * 0.075) * breath, 0.6, 1];
 };
 
@@ -150,7 +156,8 @@ export function advance(
   }
 
   // Finishing sends one ripple out, as the check mark lands.
-  if (state === "done" && orb.from.length > 0 && before < 0.7 && orb.since >= 0.7 && orb.age > orb.since) orb.ripple = 0;
+  if (state === "done" && orb.from.length > 0 && before < 0.7 && orb.since >= 0.7 && orb.age > orb.since)
+    orb.ripple = 0;
 
   const flowing = !still && orb.from.length === count && orb.since < FLOW_SECONDS + SPREAD_SECONDS;
   const dots: Dot[] = [];
@@ -214,12 +221,19 @@ export function palette(colors: readonly string[]): string[] {
     const from = parts[Math.floor(at)];
     const to = parts[Math.ceil(at) % parts.length];
     const mix = at % 1;
-    return `#${from.map((value, i) => Math.round(value + (to[i] - value) * mix).toString(16).padStart(2, "0")).join("")}`;
+    return `#${from
+      .map((value, i) =>
+        Math.round(value + (to[i] - value) * mix)
+          .toString(16)
+          .padStart(2, "0"),
+      )
+      .join("")}`;
   });
 }
 
 /** Which step of the palette a dot takes. The colors drift slowly across the orb. */
-export const tone = ([x, y]: Dot, orb: Orb) => Math.floor(wrap(x * 0.26 + y * 0.2 + orb.clock * 0.05) * PALETTE) % PALETTE;
+export const tone = ([x, y]: Dot, orb: Orb) =>
+  Math.floor(wrap(x * 0.26 + y * 0.2 + orb.clock * 0.05) * PALETTE) % PALETTE;
 
 /** How big a dot is, for an orb `reach` from its middle to its edge. */
 export const dotSize = (reach: number, count: number) => (reach * 0.46) / Math.sqrt(count);
@@ -228,7 +242,10 @@ export const dotSize = (reach: number, count: number) => (reach * 0.46) / Math.s
 export const dotCount = (size: number) => Math.round(Math.min(420, Math.max(40, 10 + size * 2.3)));
 
 /** What to draw for a dot: across, down and radius as parts of the reach and dot size, then opacity and bloom. */
-export function appearance([x, y, z, glow]: Dot, orb: Orb): [x: number, y: number, radius: number, opacity: number, bloom: number] {
+export function appearance(
+  [x, y, z, glow]: Dot,
+  orb: Orb,
+): [x: number, y: number, radius: number, opacity: number, bloom: number] {
   const near = (z + 1) / 2;
   const perspective = 0.9 + near * 0.12;
   const arrived = clamp(orb.age / ARRIVE_SECONDS);

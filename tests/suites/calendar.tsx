@@ -4,9 +4,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Calendar as Free } from "@/components/ui/calendar";
 import { expectReadable } from "../setup";
 
-
 /** The button of a day in June 2026, or of another month. */
-export const day = (date: number, month = 6) => document.querySelector<HTMLElement>(`[data-page="now"] [data-day="2026-${String(month).padStart(2, "0")}-${String(date).padStart(2, "0")}"]`)!;
+export const day = (date: number, month = 6) =>
+  document.querySelector<HTMLElement>(
+    `[data-page="now"] [data-day="2026-${String(month).padStart(2, "0")}-${String(date).padStart(2, "0")}"]`,
+  )!;
 export const focused = () => (document.activeElement as HTMLElement).dataset.day;
 export const grid = () => within(document.querySelector<HTMLElement>('[data-page="now"]')!).getByRole("grid");
 
@@ -82,7 +84,14 @@ export const calendarSuite = (name: string, Calendar: typeof Free) =>
     it("turns the page with its buttons, up to its limits", async () => {
       const user = userEvent.setup();
       const change = vi.fn();
-      render(<Calendar min="2026-06-05" max="2026-07-20" unavailable={(each) => each === "2026-06-12"} onValueChange={change} />);
+      render(
+        <Calendar
+          min="2026-06-05"
+          max="2026-07-20"
+          unavailable={(each) => each === "2026-06-12"}
+          onValueChange={change}
+        />,
+      );
       expect(screen.getByRole("button", { name: "Previous" })).toHaveProperty("disabled", true);
       await user.click(day(4));
       await user.click(day(12));
@@ -139,20 +148,43 @@ export const calendarSuite = (name: string, Calendar: typeof Free) =>
       const user = userEvent.setup();
       const change = vi.fn();
       render(<Calendar mode="range" onValueChange={change} />);
-      await user.pointer([{ keys: "[MouseLeft>]", target: day(8) }, { target: day(10) }, { target: day(12) }, { keys: "[/MouseLeft]", target: day(12) }]);
+      await user.pointer([
+        { keys: "[MouseLeft>]", target: day(8) },
+        { target: day(10) },
+        { target: day(12) },
+        { keys: "[/MouseLeft]", target: day(12) },
+      ]);
       expect(change).toHaveBeenLastCalledWith({ from: "2026-06-08", to: "2026-06-12" });
-      await user.pointer([{ keys: "[MouseLeft>]", target: day(12) }, { target: day(15) }, { target: day(17) }, { keys: "[/MouseLeft]", target: day(17) }]);
+      await user.pointer([
+        { keys: "[MouseLeft>]", target: day(12) },
+        { target: day(15) },
+        { target: day(17) },
+        { keys: "[/MouseLeft]", target: day(17) },
+      ]);
       expect(change).toHaveBeenLastCalledWith({ from: "2026-06-08", to: "2026-06-17" });
       expect(change).toHaveBeenCalledTimes(3);
       // Let go outside, it ends on the last day it was over.
-      await user.pointer([{ keys: "[MouseLeft>]", target: day(8) }, { target: day(6) }, { keys: "[/MouseLeft]", target: document.body }]);
+      await user.pointer([
+        { keys: "[MouseLeft>]", target: day(8) },
+        { target: day(6) },
+        { keys: "[/MouseLeft]", target: document.body },
+      ]);
       expect(change).toHaveBeenLastCalledWith({ from: "2026-06-06", to: "2026-06-17" });
     });
 
     it("keeps a range to its lengths", async () => {
       const user = userEvent.setup();
       const change = vi.fn();
-      render(<Calendar mode="range" minDays={3} maxDays={5} unbroken unavailable={(each) => each === "2026-06-20"} onValueChange={change} />);
+      render(
+        <Calendar
+          mode="range"
+          minDays={3}
+          maxDays={5}
+          unbroken
+          unavailable={(each) => each === "2026-06-20"}
+          onValueChange={change}
+        />,
+      );
       await user.click(day(8));
       await user.click(day(9));
       expect(change).toHaveBeenLastCalledWith({ from: "2026-06-09", to: null });

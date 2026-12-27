@@ -34,7 +34,13 @@ export const dropdownSuite = (name: string, Dropdown: typeof Free) =>
     it("works with the keys alone", async () => {
       const user = userEvent.setup();
       const change = vi.fn();
-      render(<Dropdown label="Fruit" items={[...fruit.slice(0, 2), { label: "Fig", disabled: true }, ...fruit.slice(2)]} onValueChange={change} />);
+      render(
+        <Dropdown
+          label="Fruit"
+          items={[...fruit.slice(0, 2), { label: "Fig", disabled: true }, ...fruit.slice(2)]}
+          onValueChange={change}
+        />,
+      );
       await user.tab();
       await user.keyboard("{ArrowDown}");
       expect(focused()).toBe("Apple");
@@ -88,7 +94,9 @@ export const dropdownSuite = (name: string, Dropdown: typeof Free) =>
     it("picks several, up to a limit", async () => {
       const user = userEvent.setup();
       const change = vi.fn();
-      const { container } = render(<Dropdown label="Fruit" mode="multiple" max={2} name="fruit" items={fruit} onValueChange={change} />);
+      const { container } = render(
+        <Dropdown label="Fruit" mode="multiple" max={2} name="fruit" items={fruit} onValueChange={change} />,
+      );
       await user.click(screen.getByRole("button", { name: /^Fruit/ }));
       expect(screen.getByRole("listbox").getAttribute("aria-multiselectable")).toBe("true");
       await user.click(screen.getByRole("option", { name: "Apple" }));
@@ -96,7 +104,10 @@ export const dropdownSuite = (name: string, Dropdown: typeof Free) =>
       await user.click(screen.getByRole("option", { name: "Banana" }));
       expect(change).toHaveBeenLastCalledWith(["Apple", "Date"]);
       expect(screen.getByRole("option", { name: "Banana" }).getAttribute("aria-disabled")).toBe("true");
-      expect([...container.querySelectorAll<HTMLInputElement>("input[name=fruit]")].map(({ value }) => value)).toEqual(["Apple", "Date"]);
+      expect([...container.querySelectorAll<HTMLInputElement>("input[name=fruit]")].map(({ value }) => value)).toEqual([
+        "Apple",
+        "Date",
+      ]);
       await expectReadable();
       await user.click(screen.getByRole("option", { name: "Apple" }));
       expect(change).toHaveBeenLastCalledWith(["Date"]);
@@ -126,7 +137,12 @@ export const dropdownSuite = (name: string, Dropdown: typeof Free) =>
           variant="icon"
           mode="actions"
           onAction={action}
-          items={[{ label: "Copy", onSelect: select }, { label: "Lock", disabled: true }, { label: "Wrap", checked: true }, { label: "Delete", danger: true, confirm: "Really delete?" }]}
+          items={[
+            { label: "Copy", onSelect: select },
+            { label: "Lock", disabled: true },
+            { label: "Wrap", checked: true },
+            { label: "Delete", danger: true, confirm: "Really delete?" },
+          ]}
         />,
       );
       const button = screen.getByRole("button", { name: "More" });
@@ -156,7 +172,15 @@ export const dropdownSuite = (name: string, Dropdown: typeof Free) =>
     it("asks twice before a dangerous action", async () => {
       const user = userEvent.setup();
       const action = vi.fn();
-      render(<Dropdown label="More" variant="icon" mode="actions" onAction={action} items={[{ label: "Delete", confirm: "Sure?" }]} />);
+      render(
+        <Dropdown
+          label="More"
+          variant="icon"
+          mode="actions"
+          onAction={action}
+          items={[{ label: "Delete", confirm: "Sure?" }]}
+        />,
+      );
       await user.click(screen.getByRole("button", { name: "More" }));
       await user.click(screen.getByRole("menuitem"));
       await new Promise((done) => setTimeout(done, 400));
@@ -173,7 +197,9 @@ export const dropdownSuite = (name: string, Dropdown: typeof Free) =>
       expect(document.activeElement).toBe(box);
       await user.keyboard("an");
       expect(options()).toEqual(["Banana"]);
-      await waitFor(() => expect(document.getElementById(box.getAttribute("aria-activedescendant")!)?.textContent).toBe("Banana"));
+      await waitFor(() =>
+        expect(document.getElementById(box.getAttribute("aria-activedescendant")!)?.textContent).toBe("Banana"),
+      );
       await expectReadable();
       await user.keyboard("{Enter}");
       expect(change).toHaveBeenCalledExactlyOnceWith("Banana");
@@ -228,7 +254,14 @@ export const dropdownSuite = (name: string, Dropdown: typeof Free) =>
     it("is a list by itself", async () => {
       const user = userEvent.setup();
       const change = vi.fn();
-      render(<Dropdown variant="plain" label="Fruit" items={[{ heading: "Red", items: ["Apple", "Cherry"] }]} onValueChange={change} />);
+      render(
+        <Dropdown
+          variant="plain"
+          label="Fruit"
+          items={[{ heading: "Red", items: ["Apple", "Cherry"] }]}
+          onValueChange={change}
+        />,
+      );
       const list = screen.getByRole("listbox", { name: "Fruit" });
       expect(within(list).getByRole("group", { name: "Red" })).toBeTruthy();
       await expectReadable();

@@ -31,11 +31,42 @@ export type ReactionButtonProps = Omit<ComponentProps<"button">, "children"> &
   };
 
 const moves: Record<"hop" | "tilt", Keyframe[]> = {
-  hop: [{ translate: "0 0", scale: "1" }, { translate: "0 8%", scale: "1.12 0.86", offset: 0.2 }, { translate: "0 -34%", scale: "0.96 1.08", offset: 0.5 }, { translate: "0 4%", scale: "1.06 0.94", offset: 0.78 }, { translate: "0 0", scale: "1" }],
-  tilt: [{ rotate: "0deg", scale: "1" }, { rotate: "-16deg", scale: "1.18", offset: 0.3 }, { rotate: "10deg", scale: "1.1", offset: 0.62 }, { rotate: "0deg", scale: "1" }],
+  hop: [
+    { translate: "0 0", scale: "1" },
+    { translate: "0 8%", scale: "1.12 0.86", offset: 0.2 },
+    { translate: "0 -34%", scale: "0.96 1.08", offset: 0.5 },
+    { translate: "0 4%", scale: "1.06 0.94", offset: 0.78 },
+    { translate: "0 0", scale: "1" },
+  ],
+  tilt: [
+    { rotate: "0deg", scale: "1" },
+    { rotate: "-16deg", scale: "1.18", offset: 0.3 },
+    { rotate: "10deg", scale: "1.1", offset: 0.62 },
+    { rotate: "0deg", scale: "1" },
+  ],
 };
 
-export function ReactionButton({ emoji = "👍", label, count, pressed, defaultPressed = false, onPressedChange, color = "pressed", pop = "hop", size = "medium", locale = "en-US", type = "button", accent, theme, motion, corners, className, style, onClick, ...props }: ReactionButtonProps) {
+export function ReactionButton({
+  emoji = "👍",
+  label,
+  count,
+  pressed,
+  defaultPressed = false,
+  onPressedChange,
+  color = "pressed",
+  pop = "hop",
+  size = "medium",
+  locale = "en-US",
+  type = "button",
+  accent,
+  theme,
+  motion,
+  corners,
+  className,
+  style,
+  onClick,
+  ...props
+}: ReactionButtonProps) {
   const [kept, setKept] = useState(defaultPressed);
   const on = pressed ?? kept;
   const still = useStill(motion);
@@ -43,7 +74,16 @@ export function ReactionButton({ emoji = "👍", label, count, pressed, defaultP
   const others = (count ?? 0) - Number(defaultPressed);
   const total = pressed === undefined ? others + Number(kept) : (count ?? 0);
   const counted = count !== undefined && total > 0;
-  const { frame } = useFrame({ variant: "soft", size, accent, theme, motion, corners, className: cn(shape[size], on && "border-(--btn-muted) bg-(--btn-on-soft) hover:bg-(--btn-on-soft)", className), style });
+  const { frame } = useFrame({
+    variant: "soft",
+    size,
+    accent,
+    theme,
+    motion,
+    corners,
+    className: cn(shape[size], on && "border-(--btn-muted) bg-(--btn-on-soft) hover:bg-(--btn-on-soft)", className),
+    style,
+  });
 
   return (
     <button
@@ -63,11 +103,22 @@ export function ReactionButton({ emoji = "👍", label, count, pressed, defaultP
       <span
         ref={face}
         data-face=""
-        className={cn("inline-grid h-[1em] place-items-center text-[1.2em] leading-none", !still && "transition-[filter,opacity] duration-300", (color === "never" || (color === "pressed" && !on)) && "opacity-80 grayscale")}
+        className={cn(
+          "inline-grid h-[1em] place-items-center text-[1.2em] leading-none",
+          !still && "transition-[filter,opacity] duration-300",
+          (color === "never" || (color === "pressed" && !on)) && "opacity-80 grayscale",
+        )}
       >
         {emoji}
       </span>
-      {counted && <Count value={total} still={still} locale={locale} room={pressed === undefined && others > 0 ? [others, others + 1] : []} />}
+      {counted && (
+        <Count
+          value={total}
+          still={still}
+          locale={locale}
+          room={pressed === undefined && others > 0 ? [others, others + 1] : []}
+        />
+      )}
     </button>
   );
 }

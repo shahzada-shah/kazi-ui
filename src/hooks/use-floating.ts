@@ -6,8 +6,8 @@ type Options = {
   /** What it hangs from: an element, or a spot such as where someone right-clicked. */
   from: () => DOMRect | undefined;
   align?: "start" | "center" | "end";
-  /** The side it takes when both have room. */
-  prefer?: "top" | "bottom";
+  /** The side it takes when both have room. At the start or the end, it stands beside it. */
+  prefer?: "top" | "bottom" | "start" | "end";
   gap?: number;
   /** Makes it exactly as wide as what it hangs from. */
   matchWidth?: boolean;
@@ -22,7 +22,11 @@ const EDGE = 8;
  * It picks a side once and grows away from it, so a list that gets shorter or longer
  * never makes it jump. The room it has is in `--room`, and the side in `data-side`.
  */
-export function useFloating(panelRef: RefObject<HTMLElement | null>, open: boolean, { from, align = "start", prefer = "bottom", gap = 6, matchWidth = false, onLost }: Options) {
+export function useFloating(
+  panelRef: RefObject<HTMLElement | null>,
+  open: boolean,
+  { from, align = "start", prefer = "bottom", gap = 6, matchWidth = false, onLost }: Options,
+) {
   useLayoutEffect(() => {
     const panel = panelRef.current;
     if (!open || !panel) return;
@@ -34,15 +38,31 @@ export function useFloating(panelRef: RefObject<HTMLElement | null>, open: boole
       if (!rect || !panel) return;
       const { style } = panel;
       // A phone's keyboard takes room from the bottom.
-      const bottom = window.visualViewport ? window.visualViewport.offsetTop + window.visualViewport.height : window.innerHeight;
+      const bottom = window.visualViewport
+        ? window.visualViewport.offsetTop + window.visualViewport.height
+        : window.innerHeight;
       if (rect.bottom < 0 || rect.top > window.innerHeight) return onLost();
+
+      if (prefer === "start" || prefer === "end") {
+        const { offsetWidth, offsetHeight } = panel;
+        const room = [rect.left - gap - EDGE, document.documentElement.clientWidth - rect.right - gap - EDGE];
+        const wants = Number((prefer === "end") !== (getComputedStyle(panel).direction === "rtl"));
+        const right = room[wants] >= offsetWidth || room[wants] >= room[1 - wants] ? wants : 1 - wants;
+        panel.dataset.side = "beside";
+        style.bottom = "auto";
+        style.transformOrigin = right ? "left" : "right";
+        style.left = `${right ? rect.right + gap : rect.left - gap - offsetWidth}px`;
+        style.top = `${Math.max(EDGE, Math.min(rect.top + (rect.height - offsetHeight) / 2, bottom - offsetHeight - EDGE))}px`;
+        return;
+      }
 
       if (matchWidth) style.width = `${rect.width}px`;
       const over = rect.top - gap - EDGE;
       const under = bottom - rect.bottom - gap - EDGE;
       if (above === undefined) {
         style.setProperty("--room", "100dvh");
-        above = prefer === "top" ? panel.offsetHeight <= over || over > under : panel.offsetHeight > under && over > under;
+        above =
+          prefer === "top" ? panel.offsetHeight <= over || over > under : panel.offsetHeight > under && over > under;
       }
       style.setProperty("--room", `${Math.max(above ? over : under, 96)}px`);
       panel.dataset.side = above ? "top" : "bottom";
@@ -52,7 +72,10 @@ export function useFloating(panelRef: RefObject<HTMLElement | null>, open: boole
       const { offsetWidth: width } = panel;
       const right = (align === "end") !== (getComputedStyle(panel).direction === "rtl");
       const left = align === "center" ? rect.left + (rect.width - width) / 2 : right ? rect.right - width : rect.left;
-      style.left = `${Math.max(EDGE, Math.min(left, document.documentElement.clientWidth - width - EDGE))}px`;
+      const start = Math.max(EDGE, Math.min(left, document.documentElement.clientWidth - width - EDGE));
+      style.left = `${start}px`;
+      // It grows out of the middle of what it hangs from.
+      style.transformOrigin = `${Math.min(width, Math.max(0, rect.left + rect.width / 2 - start))}px ${above ? "100%" : "0"}`;
     }
 
     // Follows whatever moves it: scrolling, a resize, or a page that is still sliding in.
@@ -60,7 +83,16 @@ export function useFloating(panelRef: RefObject<HTMLElement | null>, open: boole
     let frame = 0;
     const follow = () => {
       const rect = from();
-      const now = [rect?.x, rect?.y, rect?.width, rect?.height, window.innerWidth, window.innerHeight, window.visualViewport?.height, window.visualViewport?.offsetTop].join();
+      const now = [
+        rect?.x,
+        rect?.y,
+        rect?.width,
+        rect?.height,
+        window.innerWidth,
+        window.innerHeight,
+        window.visualViewport?.height,
+        window.visualViewport?.offsetTop,
+      ].join();
       if (now !== last) place();
       last = now;
       frame = requestAnimationFrame(follow);

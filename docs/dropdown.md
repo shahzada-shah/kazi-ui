@@ -1,6 +1,6 @@
 # Dropdown
 
-Pick one, pick several or do something, from a list that opens.
+A menu for picking one option, several, or an action.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="../.github/media/dropdown-dark.png"><img src="../.github/media/dropdown-light.png" alt="Dropdown" width="560"></picture>
 
@@ -44,7 +44,11 @@ export function Example() {
 For a short list, words are enough. Turn one into an item when it needs a value, an icon or a second line.
 
 ```tsx
-<Dropdown label="Priority" items={["Low", "Medium", "High"]} defaultValue="Medium" />
+<Dropdown
+  label="Priority"
+  items={["Low", "Medium", "High"]}
+  defaultValue="Medium"
+/>
 ```
 
 ### More than one
@@ -60,7 +64,14 @@ The list stays open while people pick. Set a most, and the rest steps back once 
   defaultValue={["bug", "docs"]}
   name="topics"
 />
-<Dropdown mode="multiple" variant="button" label="Reviewers" placeholder="None" items={people} max={2} />
+<Dropdown
+  mode="multiple"
+  variant="button"
+  label="Reviewers"
+  placeholder="None"
+  items={people}
+  max={2}
+/>
 ```
 
 ### How a check comes in
@@ -69,7 +80,12 @@ It draws itself unless you say pop, fill or none. The speed is slow, normal or f
 
 ```tsx
 <Dropdown mode="multiple" items={topics} checkMotion="pop" />
-<Dropdown mode="multiple" items={topics} checkMotion="fill" checkSpeed={450} />
+<Dropdown
+  mode="multiple"
+  items={topics}
+  checkMotion="fill"
+  checkSpeed={450}
+/>
 ```
 
 ### From a server
@@ -80,7 +96,9 @@ Give it a function in place of a list. It is asked again as people type, and tol
 <Dropdown
   label="Assign to"
   items={async (typed, signal) => {
-    const answer = await fetch(`/api/people?q=${encodeURIComponent(typed)}`, { signal });
+    const answer = await fetch(`/api/people?q=${encodeURIComponent(typed)}`, {
+      signal,
+    });
     return answer.json();
   }}
   known={[{ value: "maya", label: "Maya Cohen" }]}
@@ -114,14 +132,19 @@ An action with a question asks it in place, before it acts. Details such as ⌘D
   variant="button"
   label="File"
   items={[
-    { label: "Rename", icon: <Pencil />, onSelect: rename },
-    { label: "Duplicate", icon: <Copy />, detail: "⌘D", onSelect: duplicate },
-    { label: "Archive", icon: <Archive />, onSelect: archive },
+    { label: "Rename", icon: <EditIcon />, onSelect: rename },
+    {
+      label: "Duplicate",
+      icon: <CopyIcon />,
+      detail: "⌘D",
+      onSelect: duplicate,
+    },
+    { label: "Archive", icon: <ArchiveIcon />, onSelect: archive },
     {
       items: [
         {
           label: "Delete",
-          icon: <Trash2 />,
+          icon: <TrashIcon />,
           danger: true,
           confirm: "Delete for good?",
           onSelect: remove,
@@ -153,7 +176,13 @@ An item with checked is a setting, and the menu stays open when it is pressed. I
     },
     {
       heading: "Show",
-      items: [{ label: "Previews", checked: previews, onSelect: () => setPreviews(!previews) }],
+      items: [
+        {
+          label: "Previews",
+          checked: previews,
+          onSelect: () => setPreviews(!previews),
+        },
+      ],
     },
   ]}
 />
@@ -165,7 +194,13 @@ Three dots, or an icon or photo of your own. Give it a label: it is the only nam
 
 ```tsx
 <Dropdown mode="actions" variant="icon" items={additions} />
-<Dropdown mode="actions" variant="icon" label="Your account" icon={<img src={photo} alt="" />} items={["Settings", "Log out"]} />
+<Dropdown
+  mode="actions"
+  variant="icon"
+  label="Your account"
+  icon={<img src={photo} alt="" />}
+  items={["Settings", "Log out"]}
+/>
 ```
 
 ### Only the list
@@ -173,7 +208,12 @@ Three dots, or an icon or photo of your own. Give it a label: it is the only nam
 Always open, for a side panel or a dialog of your own.
 
 ```tsx
-<Dropdown variant="plain" label="Effort" items={efforts} defaultValue="balanced" />
+<Dropdown
+  variant="plain"
+  label="Effort"
+  items={efforts}
+  defaultValue="balanced"
+/>
 ```
 
 ### Your own style
@@ -182,7 +222,11 @@ Your classes win over the built-in ones. Set --row to change how tall a row is.
 
 ```tsx
 <Dropdown variant="plain" items={statuses} className="w-52 rounded-lg" />
-<Dropdown variant="quiet" items={statuses} className="text-base [--row:2.5rem]" />
+<Dropdown
+  variant="quiet"
+  items={statuses}
+  className="text-base [--row:2.5rem]"
+/>
 ```
 
 ### Built-in looks
@@ -191,7 +235,13 @@ Or set the options every Kazi UI component has.
 
 ```tsx
 <Dropdown variant="plain" size="small" items={statuses} />
-<Dropdown variant="plain" size="small" theme="dark" corners="square" items={statuses} />
+<Dropdown
+  variant="plain"
+  size="small"
+  theme="dark"
+  corners="square"
+  items={statuses}
+/>
 ```
 
 ## Props

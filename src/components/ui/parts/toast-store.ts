@@ -51,7 +51,9 @@ export const store = {
   add(title: ReactNode, { id = `toast-${++made}`, ...options }: ToastOptions & Pick<Entry, "sign">) {
     const old = entries.find((entry) => entry.id === id && !entry.leaving);
     const entry: Entry = { ...options, id, title, version: (old?.version ?? 0) + 1 };
-    set(old ? entries.map((each) => (each === old ? entry : each)) : [entry, ...entries.filter((each) => each.id !== id)]);
+    set(
+      old ? entries.map((each) => (each === old ? entry : each)) : [entry, ...entries.filter((each) => each.id !== id)],
+    );
     return id;
   },
   close(id?: string) {

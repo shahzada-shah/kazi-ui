@@ -1,13 +1,12 @@
 # Thinking Orbs
 
-Orbs that show what an agent is doing.
+A dotted orb that shows whether an agent is thinking, working, waiting or done.
 
 <picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="../.github/media/thinking-orbs-dark.png"><source media="(prefers-reduced-motion: reduce)" srcset="../.github/media/thinking-orbs-light.png"><source media="(prefers-color-scheme: dark)" srcset="../.github/media/thinking-orbs-dark.webp"><img src="../.github/media/thinking-orbs-light.webp" alt="Thinking Orbs" width="560"></picture>
 
 - Four states: thinking, working, waiting and done
 - Plain, pill and glass
 - Size, speed, number of dots and your own colors
-- Light and dark
 
 ## When to use it
 
@@ -48,18 +47,8 @@ Or set the options every Kazi UI component has.
 
 ```tsx
 <ThinkingOrbs variant="glass" size={88} />
-<ThinkingOrbs
-  variant="glass"
-  size={88}
-  state="working"
-  motion="lift"
-/>
-<ThinkingOrbs
-  variant="pill"
-  state="working"
-  theme="dark"
-  corners="rounded"
-/>
+<ThinkingOrbs variant="glass" size={88} state="working" motion="lift" />
+<ThinkingOrbs variant="pill" state="working" theme="dark" corners="rounded" />
 ```
 
 ### In your colors
@@ -69,7 +58,11 @@ Two or three neighboring colors drift slowly across the dots. Pick ones close to
 ```tsx
 <ThinkingOrbs size={96} colors={["#a1a1aa", "#52525b"]} />
 <ThinkingOrbs size={96} state="waiting" colors={["#d4d4d8", "#71717a"]} />
-<ThinkingOrbs size={96} state="working" colors={["#71717a", "#a1a1aa", "#3f3f46"]} />
+<ThinkingOrbs
+  size={96}
+  state="working"
+  colors={["#71717a", "#a1a1aa", "#3f3f46"]}
+/>
 ```
 
 ### Any size

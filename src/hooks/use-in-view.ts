@@ -8,17 +8,13 @@ import { useEffect, useState, type RefObject } from "react";
  */
 export function useInView(
   ref: RefObject<Element | null>,
-  {
-    once = false,
-    margin = "0px",
-    initial = false,
-  }: { once?: boolean; margin?: string; initial?: boolean } = {},
+  { once = false, margin = "0px", initial = false }: { once?: boolean; margin?: string; initial?: boolean } = {},
 ) {
   const [inView, setInView] = useState(initial);
 
   useEffect(() => {
     const element = ref.current;
-    if (!element) return;
+    if (!element || typeof IntersectionObserver === "undefined") return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         setInView(entry.isIntersecting);

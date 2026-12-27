@@ -22,12 +22,44 @@ export type ButtonProps = ButtonBaseProps & {
   href?: string;
 };
 
-export function Button({ variant = "solid", size = "medium", icon, iconEnd, detail, danger = false, busy = false, disabled = false, href, type = "button", accent, theme, motion, corners, className, style, children, onClick, ref, ...props }: ButtonProps) {
+export function Button({
+  variant = "solid",
+  size = "medium",
+  icon,
+  iconEnd,
+  detail,
+  danger = false,
+  busy = false,
+  disabled = false,
+  href,
+  type = "button",
+  accent,
+  theme,
+  motion,
+  corners,
+  className,
+  style,
+  children,
+  onClick,
+  ref,
+  ...props
+}: ButtonProps) {
   const element = useRef<HTMLElement>(null);
   const noteId = useId();
   const still = useStill(motion);
   const hasText = children !== undefined && children !== null && children !== false;
-  const { group, frame } = useFrame({ variant, size, danger, only: !hasText && detail === undefined, accent, theme, motion, corners, className, style });
+  const { group, frame } = useFrame({
+    variant,
+    size,
+    danger,
+    only: !hasText && detail === undefined,
+    accent,
+    theme,
+    motion,
+    corners,
+    className,
+    style,
+  });
   const reason = typeof disabled === "string" ? disabled : undefined;
   const off = Boolean(disabled) || Boolean(group?.disabled);
   const note = useNote(Boolean(reason));
@@ -35,9 +67,7 @@ export function Button({ variant = "solid", size = "medium", icon, iconEnd, deta
 
   const inside = (
     <>
-      {icon && (
-        <Stack at={working ? 1 : 0} still={still} items={[icon, <Spinner key="busy" />]} />
-      )}
+      {icon && <Stack at={working ? 1 : 0} still={still} items={[icon, <Spinner key="busy" />]} />}
       {hasText && (
         <Text busy={busy} spins={!icon} still={still}>
           {children}
@@ -78,20 +108,43 @@ export function Button({ variant = "solid", size = "medium", icon, iconEnd, deta
   if (href !== undefined) {
     const stopped = off || working;
     return (
-      <a {...(shared as object)} ref={take as Ref<HTMLAnchorElement>} href={stopped ? undefined : href} role={stopped ? "link" : undefined} aria-disabled={stopped || undefined} tabIndex={stopped ? 0 : props.tabIndex}>
+      <a
+        {...(shared as object)}
+        ref={take as Ref<HTMLAnchorElement>}
+        href={stopped ? undefined : href}
+        role={stopped ? "link" : undefined}
+        aria-disabled={stopped || undefined}
+        tabIndex={stopped ? 0 : props.tabIndex}
+      >
         {inside}
       </a>
     );
   }
   return (
-    <button {...shared} ref={take} type={type} disabled={off && !reason} aria-disabled={Boolean(reason) || working || undefined}>
+    <button
+      {...shared}
+      ref={take}
+      type={type}
+      disabled={off && !reason}
+      aria-disabled={Boolean(reason) || working || undefined}
+    >
       {inside}
     </button>
   );
 }
 
 /** What it says. While it works, that gives way to a spinner or to other words, and keeps its room. */
-function Text({ busy, spins, still, children }: { busy: boolean | string; spins: boolean; still: boolean; children: ReactNode }) {
+function Text({
+  busy,
+  spins,
+  still,
+  children,
+}: {
+  busy: boolean | string;
+  spins: boolean;
+  still: boolean;
+  children: ReactNode;
+}) {
   const other = typeof busy === "string" ? <span className={cn(spins && "animate-pulse")}>{busy}</span> : <Spinner />;
   // With an icon, that is what spins, and the words stay.
   const gives = Boolean(busy) && (spins || busy !== true);

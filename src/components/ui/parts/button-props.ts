@@ -5,6 +5,8 @@ import type { Look } from "@/lib/look";
 
 export type ButtonVariant = "solid" | "soft" | "outline" | "quiet";
 export type ButtonSize = "small" | "medium" | "large";
+/** The four kinds of news. */
+export type Tone = "info" | "success" | "warning" | "danger";
 
 /** What every button takes. */
 export type ButtonBaseProps = Omit<ComponentProps<"button">, "disabled"> &

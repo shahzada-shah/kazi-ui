@@ -15,7 +15,7 @@ export type TooltipProps = Look & {
   /** What it belongs to: one element that can be reached with the keyboard, such as a button. */
   children?: ReactNode;
   /** The side it shows on, when there is room. */
-  side?: "top" | "bottom";
+  side?: "top" | "bottom" | "start" | "end";
   /** Ink stands out from the page. Paper has the color of a menu, for a longer text. */
   variant?: "ink" | "paper";
   /** How long the pointer rests before it shows, in milliseconds. The one next to it then shows at once. */
@@ -29,7 +29,20 @@ export type TooltipProps = Look & {
 /** When the last one was put away. Going along a toolbar, nobody waits twice. */
 let lastSeen = -Infinity;
 
-export function Tooltip({ text, keys, children, side = "top", variant = "ink", delay = 500, enterMotion = "rise", accent, theme, motion, corners, className }: TooltipProps) {
+export function Tooltip({
+  text,
+  keys,
+  children,
+  side = "top",
+  variant = "ink",
+  delay = 500,
+  enterMotion = "rise",
+  accent,
+  theme,
+  motion,
+  corners,
+  className,
+}: TooltipProps) {
   const id = useId();
   const panel = useRef<HTMLSpanElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -67,9 +80,16 @@ export function Tooltip({ text, keys, children, side = "top", variant = "ink", d
       show(warm ? 0 : delay, warm);
     };
     const leave = () => hide(80);
-    const focus = () => element.querySelector(":focus-visible") || element.matches(":focus-visible") ? show(0, false) : undefined;
+    const focus = () =>
+      element.querySelector(":focus-visible") || element.matches(":focus-visible") ? show(0, false) : undefined;
     const away = () => hide();
-    const events: [string, (event: Event) => void][] = [["pointerenter", enter], ["pointerleave", leave], ["focusin", focus], ["focusout", away], ["pointerdown", away]];
+    const events: [string, (event: Event) => void][] = [
+      ["pointerenter", enter],
+      ["pointerleave", leave],
+      ["focusin", focus],
+      ["focusout", away],
+      ["pointerdown", away],
+    ];
     for (const [name, run] of events) element.addEventListener(name, run);
     // A screen reader reads it after the name, unless the name says the same.
     const said = element.getAttribute("aria-describedby")?.split(" ") ?? [];
@@ -97,7 +117,13 @@ export function Tooltip({ text, keys, children, side = "top", variant = "ink", d
     return () => document.removeEventListener("keydown", escape, true);
   }, [open]);
 
-  useFloating(panel, open && !empty, { align: "center", prefer: side, gap: 8, from: () => of()?.getBoundingClientRect(), onLost: () => hide() });
+  useFloating(panel, open && !empty, {
+    align: "center",
+    prefer: side,
+    gap: 8,
+    from: () => of()?.getBoundingClientRect(),
+    onLost: () => hide(),
+  });
 
   return (
     <>
@@ -115,8 +141,10 @@ export function Tooltip({ text, keys, children, side = "top", variant = "ink", d
           "fixed inset-auto m-0! hidden open:flex",
           noteShape(variant, Boolean(keys)),
           "data-[side=bottom]:[--from:-0.25rem] data-[side=top]:[--from:0.25rem]",
-          kind !== "none" && "opacity-0 transition-[opacity,translate,scale,display,overlay] transition-discrete duration-100 open:opacity-100 open:duration-200 open:ease-[cubic-bezier(0.22,1,0.36,1)] starting:open:opacity-0",
-          kind === "rise" && "scale-[0.97] open:scale-100 starting:open:translate-y-(--from) starting:open:scale-[0.97]",
+          kind !== "none" &&
+            "opacity-0 transition-[opacity,translate,scale,display,overlay] transition-discrete duration-100 open:opacity-100 open:duration-200 open:ease-[cubic-bezier(0.22,1,0.36,1)] starting:open:opacity-0",
+          kind === "rise" &&
+            "scale-[0.97] open:scale-100 starting:open:translate-y-(--from) starting:open:scale-[0.97]",
           className,
         )}
         style={{ ...buttonColors(Boolean(theme), Boolean(accent)), ...style }}

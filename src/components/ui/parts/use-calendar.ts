@@ -6,7 +6,19 @@ import type { CalendarState, RangeCalendarState } from "react-stately";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { useToday } from "@/hooks/use-today";
 import type { Look } from "@/lib/look";
-import { addDays, addMonths, isBlocked, monthEnd, monthStart, rangeFits, weekStartOf, yearOf, type CalendarLimits, type CalendarRules } from "../calendar-dates";
+import {
+  addDays,
+  addMonths,
+  isBlocked,
+  monthEnd,
+  monthStart,
+  rangeFits,
+  weeksOf,
+  weekStartOf,
+  yearOf,
+  type CalendarLimits,
+  type CalendarRules,
+} from "../calendar-dates";
 import { isRightToLeft } from "./calendar-parts";
 
 export type Level = "days" | "months" | "years";
@@ -26,6 +38,33 @@ export const monthView: CalendarView = {
   shows: (day, start) => monthStart(day) === start,
   step: addMonths,
 };
+
+/** One week at a time. */
+const weekView = (first: number): CalendarView => ({
+  start: (day) => weekStartOf(day, first),
+  end: (start) => addDays(start, 6),
+  shows: (day, start) => weekStartOf(day, first) === start,
+  step: (start, by) => addDays(start, by * 7),
+});
+
+/** A strip of one week, which opens into its month, and closes on the week that matters most. */
+export function useStrip(strip: boolean, first: number) {
+  const [expanded, setExpanded] = useState(false);
+  const week = strip && !expanded;
+  const title = <Value>({ start, picked, today, isShown, setTurned, level }: CalendarPicker<Value>) => ({
+    day: level === "days" ? monthStart(week ? addDays(start, 3) : start) : start,
+    ...(strip && {
+      expanded,
+      onPress() {
+        setExpanded(!expanded);
+        if (!expanded) return setTurned(addDays(start, 3));
+        const inView = weeksOf(start, first, true).flat();
+        setTurned(picked.find((day) => inView.includes(day)) ?? (isShown(today) ? today : start));
+      },
+    }),
+  });
+  return { week, view: week ? weekView(first) : undefined, title };
+}
 
 /** Long enough to see the last pick land before a field closes. */
 const CLOSE_MS = 240;
@@ -109,7 +148,8 @@ export function useCalendarPicker<Value>({
     if (monthStart(day) !== monthStart(shown)) onMonthChange?.(monthStart(day));
   }
 
-  const turn = (by: number) => show(level === "days" ? view.step(start, by) : addMonths(start, by * (level === "years" ? 144 : 12)));
+  const turn = (by: number) =>
+    show(level === "days" ? view.step(start, by) : addMonths(start, by * (level === "years" ? 144 : 12)));
 
   const canTurn = (by: number) => {
     const edge = by < 0 ? min : max;
@@ -210,7 +250,13 @@ export function useCalendarPicker<Value>({
       window.removeEventListener("pointercancel", lift, true);
       const across = up.clientX - clientX;
       // Dragging the end of a range is not a swipe.
-      if (up.type === "pointercancel" || drag.current.on || Math.abs(across) < 44 || Math.abs(up.clientY - clientY) > Math.abs(across)) return;
+      if (
+        up.type === "pointercancel" ||
+        drag.current.on ||
+        Math.abs(across) < 44 ||
+        Math.abs(up.clientY - clientY) > Math.abs(across)
+      )
+        return;
       swiped.current = true;
       const by = across < 0 !== isRightToLeft(currentTarget) ? 1 : -1;
       if (canTurn(by)) turn(by);
@@ -238,7 +284,8 @@ export function useCalendarPicker<Value>({
 
   const [focused, setFocused] = useState(false);
   const candidates = [active, ...picked, today, defaultMonth?.slice(0, 10)];
-  const within = (day: string) => (min && day < min.slice(0, 10) ? min.slice(0, 10) : max && day > max.slice(0, 10) ? max.slice(0, 10) : day);
+  const within = (day: string) =>
+    min && day < min.slice(0, 10) ? min.slice(0, 10) : max && day > max.slice(0, 10) ? max.slice(0, 10) : day;
   const stop = within(candidates.find((day) => day && isShown(day)) ?? view.start(start));
 
   function walk(to: string) {
@@ -287,14 +334,24 @@ export function useCalendarPicker<Value>({
     getWeeksInMonth: () => 6,
   };
 
-  const pickDate = { ...shared, isSelected: (date: CalendarDate) => picked.includes(date.toString()), selectDate: (date: CalendarDate) => pick(date.toString()), setValue() {} };
-  const oneDay: CalendarState<"single"> = { ...pickDate, selectionMode: "single", value: picked[0] ? asDate(picked[0]) : null };
+  const pickDate = {
+    ...shared,
+    isSelected: (date: CalendarDate) => picked.includes(date.toString()),
+    selectDate: (date: CalendarDate) => pick(date.toString()),
+    setValue() {},
+  };
+  const oneDay: CalendarState<"single"> = {
+    ...pickDate,
+    selectionMode: "single",
+    value: picked[0] ? asDate(picked[0]) : null,
+  };
   const someDays: CalendarState<"multiple"> = { ...pickDate, selectionMode: "multiple", value: picked.map(asDate) };
 
   const [from, to] = anchor ? [anchor, near ?? anchor].sort() : done ? picked : [];
   const range: RangeCalendarState<CalendarDate> = {
     ...shared,
-    isSelected: (date) => Boolean(from && to && date.toString() >= from && date.toString() <= to) && !blocked(date.toString()),
+    isSelected: (date) =>
+      Boolean(from && to && date.toString() >= from && date.toString() <= to) && !blocked(date.toString()),
     value: done && picked.length === 2 ? { start: asDate(picked[0]), end: asDate(picked[1]) } : null,
     setValue() {},
     anchorDate: anchor ? asDate(anchor) : null,
@@ -312,7 +369,14 @@ export function useCalendarPicker<Value>({
       const day = date.toString();
       setNear(day);
       // Only days it can end on count, and only while it is dragged.
-      if (drag.current.on && anchor && day !== drag.current.last && (drag.current.last || day !== anchor) && rangeFits(anchor, day, limits)) drag.current.last = day;
+      if (
+        drag.current.on &&
+        anchor &&
+        day !== drag.current.last &&
+        (drag.current.last || day !== anchor) &&
+        rangeFits(anchor, day, limits)
+      )
+        drag.current.last = day;
     },
     setAnchorDate(date) {
       if (!date) {
@@ -359,8 +423,39 @@ export function useCalendarPicker<Value>({
   }
 
   return {
-    ...{ rules, limits, today, still, saved, current, picked, done, change, clear, settle, pick, blocked, preview, typed, setTyped, commit },
-    ...{ level, setLevel, start, shown, ready, isShown, show, turn, canTurn, turned: turned !== null, setTurned, weekStart },
+    ...{
+      rules,
+      limits,
+      today,
+      still,
+      saved,
+      current,
+      picked,
+      done,
+      change,
+      clear,
+      settle,
+      pick,
+      blocked,
+      preview,
+      typed,
+      setTyped,
+      commit,
+    },
+    ...{
+      level,
+      setLevel,
+      start,
+      shown,
+      ready,
+      isShown,
+      show,
+      turn,
+      canTurn,
+      turned: turned !== null,
+      setTurned,
+      weekStart,
+    },
     ...{ near, setNear, anchor, held, swipe, state, open, reveal, close, disabled },
     ...{ input: input as RefObject<HTMLInputElement | null>, panel: panel as RefObject<HTMLDivElement | null> },
   };

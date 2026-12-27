@@ -1,6 +1,16 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, type ChangeEvent, type PointerEvent, type ReactNode, type Ref, type RefObject } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type PointerEvent,
+  type ReactNode,
+  type Ref,
+  type RefObject,
+} from "react";
 import { useFormReset } from "@/hooks/use-form-reset";
 import { cn } from "@/lib/cn";
 import { look } from "@/lib/look";
@@ -15,13 +25,22 @@ type Typed = HTMLInputElement | HTMLTextAreaElement;
 /** Hands an element to more than one ref. */
 export function join<Kind>(...refs: (Ref<Kind> | undefined)[]) {
   return (element: Kind | null) => {
-    for (const ref of refs) if (typeof ref === "function") ref(element);
+    for (const ref of refs)
+      if (typeof ref === "function") ref(element);
       else if (ref) ref.current = element;
   };
 }
 
 /** Follows what is typed, whoever keeps it. */
-export function useText<Kind extends Typed>(input: RefObject<Kind | null>, given: { value?: unknown; defaultValue?: unknown; onChange?: (event: ChangeEvent<Kind>) => void; onValueChange?: (value: string) => void }) {
+export function useText<Kind extends Typed>(
+  input: RefObject<Kind | null>,
+  given: {
+    value?: unknown;
+    defaultValue?: unknown;
+    onChange?: (event: ChangeEvent<Kind>) => void;
+    onValueChange?: (value: string) => void;
+  },
+) {
   const [kept, setKept] = useState(String(given.defaultValue ?? ""));
   useFormReset(input, () => setKept(input.current?.value ?? ""));
   return {
@@ -60,7 +79,22 @@ export function Field({
   tall = false,
   off,
   children,
-  given: { label, labelAt = "above", hint, error, variant = "outline", size = "medium", count, errorMotion = "nudge", accent, theme, motion, corners, className, style },
+  given: {
+    label,
+    labelAt = "above",
+    hint,
+    error,
+    variant = "outline",
+    size = "medium",
+    count,
+    errorMotion = "nudge",
+    accent,
+    theme,
+    motion,
+    corners,
+    className,
+    style,
+  },
 }: {
   id: string;
   text: string;
@@ -83,13 +117,25 @@ export function Field({
   const before = useRef(wrong);
   useLayoutEffect(() => {
     if (wrong && !before.current && errorMotion === "nudge" && !still)
-      box.current?.animate([0, -5, 4, -2, 1, 0].map((x) => ({ translate: `${x}px` })), { duration: 340, easing: "ease-out" });
+      box.current?.animate(
+        [0, -5, 4, -2, 1, 0].map((x) => ({ translate: `${x}px` })),
+        { duration: 340, easing: "ease-out" },
+      );
     before.current = wrong;
   }, [wrong, errorMotion, still]);
 
   const left = max === undefined ? undefined : max - text.length;
   return (
-    <div {...attributes} className={cn("group/field w-full min-w-0 text-start text-(--btn-text)", sizes[size], off && "opacity-50", className)} style={{ ...buttonColors(Boolean(theme), Boolean(accent)), ...accented, ...style }}>
+    <div
+      {...attributes}
+      className={cn(
+        "group/field w-full min-w-0 text-start text-(--btn-text)",
+        sizes[size],
+        off && "opacity-50",
+        className,
+      )}
+      style={{ ...buttonColors(Boolean(theme), Boolean(accent)), ...accented, ...style }}
+    >
       {label && !inside && (
         <label htmlFor={id} className="mb-2 block w-fit text-[0.93em] leading-none font-medium tracking-[-0.005em]">
           {label}
@@ -97,6 +143,7 @@ export function Field({
       )}
       <div
         ref={box}
+        data-box=""
         data-inside={inside || undefined}
         // Anywhere in the box puts the cursor in it.
         onPointerDown={(event: PointerEvent<HTMLElement>) => {
@@ -115,16 +162,33 @@ export function Field({
         {/* A line that runs along the field as someone steps into it. */}
         <span
           aria-hidden
-          className={cn(outlined, !still && "transition-[clip-path,opacity] duration-450 ease-[cubic-bezier(0.22,1,0.36,1)]", wrong ? "border-(--btn-red)" : "opacity-0 [clip-path:inset(0_100%_0_0)] group-focus-within/box:opacity-100 group-focus-within/box:[clip-path:inset(0)] rtl:[clip-path:inset(0_0_0_100%)] rtl:group-focus-within/box:[clip-path:inset(0)]")}
+          className={cn(
+            outlined,
+            !still && "transition-[clip-path,opacity] duration-450 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            wrong
+              ? "border-(--btn-red)"
+              : "opacity-0 [clip-path:inset(0_100%_0_0)] group-focus-within/box:opacity-100 group-focus-within/box:[clip-path:inset(0)] rtl:[clip-path:inset(0_0_0_100%)] rtl:group-focus-within/box:[clip-path:inset(0)]",
+          )}
         />
       </div>
       <Reveal open={Boolean(said) || Boolean(count)} still={still}>
         <div className="flex gap-3 pt-1.5 text-[0.8125rem] leading-snug text-(--btn-muted)">
-          <p id={`${id}-note`} aria-live="polite" className={cn("min-w-0 flex-1 text-pretty", (wrong || (!said && last === error)) && "text-(--btn-red)")}>
+          <p
+            id={`${id}-note`}
+            aria-live="polite"
+            className={cn("min-w-0 flex-1 text-pretty", (wrong || (!said && last === error)) && "text-(--btn-red)")}
+          >
             {said ?? last}
           </p>
           {count && (
-            <span className={cn("shrink-0 transition-colors", fact, "text-[0.92em] leading-[1.6]", left !== undefined && left <= 0 && "text-(--btn-red)")}>
+            <span
+              className={cn(
+                "shrink-0 transition-colors",
+                fact,
+                "text-[0.92em] leading-[1.6]",
+                left !== undefined && left <= 0 && "text-(--btn-red)",
+              )}
+            >
               <Count value={text.length} still={still} locale="en-US" />
               {max !== undefined && ` / ${max}`}
             </span>
@@ -136,7 +200,17 @@ export function Field({
 }
 
 /** A label that rests where the words will be, and steps up when they come. It follows the input before it. */
-export const InsideLabel = ({ id, still, tall, children }: { id: string; still: boolean; tall?: boolean; children: ReactNode }) => (
+export const InsideLabel = ({
+  id,
+  still,
+  tall,
+  children,
+}: {
+  id: string;
+  still: boolean;
+  tall?: boolean;
+  children: ReactNode;
+}) => (
   <label
     htmlFor={id}
     className={cn(
@@ -154,3 +228,30 @@ export const InsideLabel = ({ id, still, tall, children }: { id: string; still: 
 /** A small button inside a field. Tab passes it, since the keyboard has its own ways. */
 export const fieldButton =
   "relative -me-1.5 grid size-7 shrink-0 cursor-pointer place-items-center rounded-(--btn-corner) text-(--btn-muted) outline-none before:absolute before:-inset-1 hover:bg-(--btn-soft) hover:text-(--btn-tone) focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-(--btn-muted)";
+
+/** Words that were just cleared. They fade where they stood. */
+export function Gone({ onGone, className, children }: { onGone: () => void; className?: string; children: ReactNode }) {
+  const ghost = useRef<HTMLSpanElement>(null);
+  const done = useRef(onGone);
+  useEffect(() => {
+    const running = ghost.current?.animate([{ opacity: 1 }, { opacity: 0 }], {
+      duration: 150,
+      easing: "ease-out",
+      fill: "forwards",
+    });
+    running?.finished.then(
+      () => done.current(),
+      () => {},
+    );
+    return () => running?.cancel();
+  }, []);
+  return (
+    <span
+      ref={ghost}
+      aria-hidden
+      className={cn("pointer-events-none absolute inset-x-0 flex items-center overflow-clip whitespace-pre", className)}
+    >
+      {children}
+    </span>
+  );
+}

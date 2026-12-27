@@ -2,17 +2,29 @@
 
 ![A calendar, a glass ball, an orb of dots and a list, from Kazi UI](https://raw.githubusercontent.com/shahzada-shah/kazi-ui/main/.github/media/banner-light.png)
 
-React components with some life in them:
+285 React components and 333 icons that share one set of colors, corners and motion. They work in light and dark, from the keyboard, and with a screen reader. Style them with a few props or with your own Tailwind classes.
 
-- **[Thinking Orbs](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/thinking-orbs.md)**: a field of dots that shows what an agent is doing, and flows from one shape to the next as it thinks, works, waits and finishes.
-- **[Swell](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/swell.md)**: a ball of liquid glass that stands for an assistant, black in dark mode and clear in light mode, with ripples from any side.
-- **[Calendar](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/calendar.md)**: a calendar and date picker for a day or a range, as a card or a field you can type in.
-- **[Dropdown](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/dropdown.md)**: a list to pick one or several from, or a menu of actions, behind a field, a button or an icon, with search.
-- **[Flock](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/flock.md)**: thousands of points that gather into a shape, always on dark.
-- **To press**: [Button](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/button.md), [Button Group](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/button-group.md), [Close Button](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/close-button.md), [Toggle Button](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/toggle-button.md), [Toggle Button Group](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/toggle-button-group.md) and [Reaction Button](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/reaction-button.md).
-- **For forms**: [Input](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/input.md), [Textarea](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/textarea.md), [Checkbox](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/checkbox.md), [Radio Group](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/radio-group.md) and [Switch](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/switch.md).
-- **For structure**: [Tabs](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/tabs.md), [Accordion](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/accordion.md), [Dialog](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/dialog.md) and [Tooltip](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/tooltip.md).
-- **For feedback**: [Avatar](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/avatar.md), [Badge](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/badge.md), [Progress](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/progress.md) and [Toast](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/toast.md).
+| | | |
+| :--- | :--- | ---: |
+| [Actions](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#actions) | Buttons, and the menus and bars around them. | 22 |
+| [Forms](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#forms) | Fields, pickers and switches. | 40 |
+| [Date and time](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#date-and-time) | Calendars, schedules and times of day. | 9 |
+| [Navigation](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#navigation) | Sidebars, tabs, menus and links between pages. | 16 |
+| [Overlays](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#overlays) | Dialogs, popovers, tooltips and tours. | 9 |
+| [Feedback](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#feedback) | Loading, progress, messages and empty pages. | 9 |
+| [Data](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#data) | Tables, lists, charts and numbers. | 32 |
+| [Layout](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#layout) | Cards, panels, grids and frames for an app. | 14 |
+| [Media](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#media) | Images, sound and video. | 17 |
+| [Motion](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#motion) | Text and views that move when they change. | 9 |
+| [Touch](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#touch) | Swipes, each with a button that does the same. | 2 |
+| [Chat](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#chat) | Messages, prompts and what an assistant shows. | 17 |
+| [Pickers](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#pickers) | Emoji, icons and seats. | 3 |
+| [Files and polls](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#files-and-polls) | Attachments, previews, polls and brackets. | 10 |
+| [Collaboration](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#collaboration) | Comments, sharing and who is online. | 3 |
+| [Code](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#code) | Source, diffs, logs and JSON. | 6 |
+| [Agents](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#agents) | Plans, runs, approvals and costs. | 24 |
+| [Commerce](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#commerce) | Prices, carts, invoices and orders. | 13 |
+| [Settings](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#settings) | Keys, permissions, webhooks and team pages. | 30 |
 
 ## Install
 
@@ -79,7 +91,7 @@ import { BellIcon } from "kazi-ui/icons";
 <BellIcon variant="solid" size={20} label="Alerts" />
 ```
 
-There are 285 icons, drawn for this library. They have an entry of their own, so an app only loads the ones it uses, and they need no styles.
+There are 333 icons, drawn for this library. They have an entry of their own, so an app only loads the ones it uses, and they need no styles. Four of them move, from `kazi-ui/icons/animated`, and `kazi-ui/icons/dynamic` picks one by its name.
 
 Days are plain text, `"2026-06-24"`, so a time zone never moves them. The [docs](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md) have examples and every prop, and your editor lists them too.
 

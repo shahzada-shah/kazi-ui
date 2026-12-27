@@ -1,6 +1,6 @@
 # Toggle Button Group
 
-Pick one or several from a few choices, side by side.
+A row of short options. Pick one or several.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="../.github/media/toggle-button-group-dark.png"><img src="../.github/media/toggle-button-group-light.png" alt="Toggle Button Group" width="560"></picture>
 
@@ -26,7 +26,12 @@ export function Example() {
   const [view, setView] = useState<string | null>("Week");
 
   return (
-    <ToggleButtonGroup label="View" items={["Day", "Week", "Month"]} value={view} onValueChange={setView} />
+    <ToggleButtonGroup
+      label="View"
+      items={["Day", "Week", "Month"]}
+      value={view}
+      onValueChange={setView}
+    />
   );
 }
 ```
@@ -38,7 +43,11 @@ export function Example() {
 One is always picked. Add clearable to let people pick none.
 
 ```tsx
-<ToggleButtonGroup label="Range" items={["Day", "Week", "Month"]} defaultValue="Week" />
+<ToggleButtonGroup
+  label="Range"
+  items={["Day", "Week", "Month"]}
+  defaultValue="Week"
+/>
 ```
 
 ### Several at once
@@ -51,9 +60,9 @@ With iconOnly, the labels are still there for screen readers.
   label="Text style"
   iconOnly
   items={[
-    { value: "bold", label: "Bold", icon: <Bold /> },
-    { value: "italic", label: "Italic", icon: <Italic /> },
-    { value: "underline", label: "Underline", icon: <Underline /> },
+    { value: "bold", label: "Bold", icon: <BoldIcon /> },
+    { value: "italic", label: "Italic", icon: <ItalicIcon /> },
+    { value: "underline", label: "Underline", icon: <UnderlineIcon /> },
   ]}
   defaultValue={["bold"]}
 />
@@ -64,7 +73,13 @@ With iconOnly, the labels are still there for screen readers.
 Stretch shares the width equally. With a name, the value is sent along.
 
 ```tsx
-<ToggleButtonGroup stretch label="Pay" name="pay" items={["Monthly", "Yearly"]} defaultValue="Yearly" />
+<ToggleButtonGroup
+  stretch
+  label="Pay"
+  name="pay"
+  items={["Monthly", "Yearly"]}
+  defaultValue="Yearly"
+/>
 ```
 
 ### Built-in looks
@@ -73,7 +88,12 @@ A solid mark for when the choice is the main thing.
 
 ```tsx
 <ToggleButtonGroup fill="solid" items={["S", "M", "L"]} defaultValue="M" />
-<ToggleButtonGroup corners="square" variant="outline" items={["S", "M", "L"]} defaultValue="M" />
+<ToggleButtonGroup
+  corners="square"
+  variant="outline"
+  items={["S", "M", "L"]}
+  defaultValue="M"
+/>
 ```
 
 ## Props

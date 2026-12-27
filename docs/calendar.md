@@ -1,11 +1,11 @@
 # Calendar
 
-Pick a day or a range, on a calendar or by typing.
+A date picker for one day or a range. Dates can be typed too.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="../.github/media/calendar-dark.png"><img src="../.github/media/calendar-light.png" alt="Calendar" width="560"></picture>
 
 - Pick one day or a range, by clicking, dragging or with the keyboard
-- A card, a plain calendar, or a field you can type a date into
+- A card, a plain calendar, a field you can type a date into, or a strip of one week that opens into its month
 - First and last day, days that are taken, and the length of a range
 - Any language, week numbers, sizes, and jumping by month and year
 
@@ -23,7 +23,10 @@ import { useState } from "react";
 import { Calendar, type CalendarRange } from "kazi-ui";
 
 export function Example() {
-  const [range, setRange] = useState<CalendarRange>({ from: "2026-06-24", to: "2026-06-30" });
+  const [range, setRange] = useState<CalendarRange>({
+    from: "2026-06-24",
+    to: "2026-06-30",
+  });
 
   return (
     <Calendar mode="range" value={range} onValueChange={setRange} />
@@ -38,8 +41,26 @@ export function Example() {
 Click for the calendar, or write “6/24”, “june 24” or “24 to 30 june”. The calendar shows what it understood before you press Enter. With a name, it is sent along with its form.
 
 ```tsx
-<Calendar variant="field" label="Due" placeholder="Try “june 24”" name="due" />
-<Calendar variant="field" mode="range" label="Dates" placeholder="Try “24 to 30 june”" />
+<Calendar
+  variant="field"
+  label="Due"
+  placeholder="Try “june 24”"
+  name="due"
+/>
+<Calendar
+  variant="field"
+  mode="range"
+  label="Dates"
+  placeholder="Try “24 to 30 june”"
+/>
+```
+
+### One week
+
+For a narrow place. Press the name of the month to see all of it.
+
+```tsx
+<Calendar variant="strip" size="small" />
 ```
 
 ### Rules for a stay
@@ -89,7 +110,7 @@ Or set the options every Kazi UI component has.
 | Name | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `mode` | `"single" \| "range"` |  | Pick one day, or a range from one day to another. Left out, it is one day. |
-| `variant` | `"card" \| "plain" \| "field"` | `"card"` | A card, the same without its frame, or a field that opens it and can be typed in. |
+| `variant` | `"card" \| "plain" \| "field" \| "strip"` | `"card"` | A card, the same without its frame, a field that opens it and can be typed in, or a strip of one week. The title of a strip opens the whole month. |
 | `value` | `CalendarValue<Mode>` |  | What is picked, as text: `"2026-06-24"`, or `{ from, to }` in range mode. |
 | `defaultValue` | `CalendarValue<Mode>` |  | What is picked at the start, when you do not keep the value yourself. |
 | `onValueChange` | `(value: CalendarValue<Mode>) => void` |  | Runs on every change. A range has no `to` until its second day is picked. |

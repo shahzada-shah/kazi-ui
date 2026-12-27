@@ -17,21 +17,13 @@ export function rove(event: KeyboardEvent<HTMLElement>) {
   let step = steps[event.key];
   if (step === undefined) return null;
   // Right to left, the next one is on the left.
-  if (/Left|Right/.test(event.key) && getComputedStyle(event.currentTarget).direction === "rtl") step = -(step as number);
-  const items = [
-    ...event.currentTarget.querySelectorAll<HTMLElement>(
-      "[data-item]:not(:disabled)",
-    ),
-  ];
+  if (/Left|Right/.test(event.key) && getComputedStyle(event.currentTarget).direction === "rtl")
+    step = -(step as number);
+  const items = [...event.currentTarget.querySelectorAll<HTMLElement>("[data-item]:not(:disabled)")];
   if (items.length === 0) return null;
   event.preventDefault();
   const index = items.indexOf(document.activeElement as HTMLElement);
-  const next =
-    step === "first"
-      ? 0
-      : step === "last"
-        ? items.length - 1
-        : (index + step + items.length) % items.length;
+  const next = step === "first" ? 0 : step === "last" ? items.length - 1 : (index + step + items.length) % items.length;
   items[next].focus();
   return items[next].dataset.item ?? null;
 }

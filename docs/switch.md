@@ -1,6 +1,6 @@
 # Switch
 
-Turn something on or off, right away.
+Turns a setting on or off right away.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="../.github/media/switch-dark.png"><img src="../.github/media/switch-light.png" alt="Switch" width="560"></picture>
 
@@ -8,7 +8,6 @@ Turn something on or off, right away.
 - Before or after the words, on its own or as a card
 - Shows that it is saving
 - An icon for each side
-- Light and dark, corners, motion and an accent, like every component
 
 ## When to use it
 
@@ -24,7 +23,7 @@ import { Switch } from "kazi-ui";
 
 export function Example() {
   return (
-    <Switch label="Notifications" defaultChecked onCheckedChange={setNotify} />
+    <Switch label="Notifications" defaultChecked onCheckedChange={(notify) => console.log(notify)} />
   );
 }
 ```
@@ -37,7 +36,12 @@ With side set to end, the words lead and the switches line up.
 
 ```tsx
 <div className="grid divide-y divide-line *:py-3">
-  <Switch side="end" label="Notifications" hint="On this device" defaultChecked />
+  <Switch
+    side="end"
+    label="Notifications"
+    hint="On this device"
+    defaultChecked
+  />
   <Switch side="end" label="Sounds" />
 </div>
 ```
@@ -62,7 +66,11 @@ It goes over at once and takes no second press until busy is off again.
 One while it is off, and one while it is on.
 
 ```tsx
-<Switch label="Dark mode" icon={<SunIcon weight="bold" />} iconOn={<MoonIcon weight="bold" />} />
+<Switch
+  label="Dark mode"
+  icon={<SunIcon weight="bold" />}
+  iconOn={<MoonIcon weight="bold" />}
+/>
 ```
 
 ## Props

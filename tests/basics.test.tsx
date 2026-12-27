@@ -56,7 +56,12 @@ describe("Checkbox and Switch", () => {
   it("shows some, and holds still while busy", async () => {
     const user = userEvent.setup();
     const change = vi.fn();
-    render(<><Checkbox label="All" checked="mixed" /><Switch label="Share" busy onCheckedChange={change} /></>);
+    render(
+      <>
+        <Checkbox label="All" checked="mixed" />
+        <Switch label="Share" busy onCheckedChange={change} />
+      </>,
+    );
     expect((screen.getByRole("checkbox", { name: "All" }) as HTMLInputElement).indeterminate).toBe(true);
     await user.click(screen.getByRole("switch", { name: "Share" }));
     expect(change).not.toHaveBeenCalled();
@@ -67,7 +72,16 @@ describe("Radio Group", () => {
   it("picks one, and sends it", async () => {
     const user = userEvent.setup();
     const change = vi.fn();
-    const { container } = render(<form><RadioGroup label="Seat" name="seat" items={["Window", { label: "Roof", disabled: true }, "Aisle"]} onValueChange={change} /></form>);
+    const { container } = render(
+      <form>
+        <RadioGroup
+          label="Seat"
+          name="seat"
+          items={["Window", { label: "Roof", disabled: true }, "Aisle"]}
+          onValueChange={change}
+        />
+      </form>,
+    );
     await user.click(screen.getByRole("radio", { name: "Aisle" }));
     expect(change).toHaveBeenCalledExactlyOnceWith("Aisle");
     await user.click(screen.getByText("Roof"));
@@ -78,7 +92,10 @@ describe("Radio Group", () => {
 });
 
 describe("Accordion", () => {
-  const items = [{ title: "When", content: "At three" }, { title: "Where", content: "By the green door" }];
+  const items = [
+    { title: "When", content: "At three" },
+    { title: "Where", content: "By the green door" },
+  ];
 
   it("opens one at a time, or several", async () => {
     const user = userEvent.setup();
@@ -107,11 +124,17 @@ describe("Accordion", () => {
 describe("Tooltip", () => {
   it("comes for the keyboard, describes, and goes with Escape", async () => {
     const user = userEvent.setup();
-    render(<Tooltip text="Counts each run once"><button>Runs</button></Tooltip>);
+    render(
+      <Tooltip text="Counts each run once">
+        <button>Runs</button>
+      </Tooltip>,
+    );
     const button = screen.getByRole("button", { name: "Runs" });
     await user.tab();
     await waitFor(() => expect(screen.getByRole("tooltip").style.display).toBe("flex"));
-    expect(document.getElementById(button.getAttribute("aria-describedby")!)?.textContent).toContain("Counts each run once");
+    expect(document.getElementById(button.getAttribute("aria-describedby")!)?.textContent).toContain(
+      "Counts each run once",
+    );
     await expectReadable();
     await user.keyboard("{Escape}");
     await waitFor(() => expect(screen.queryByRole("tooltip")?.style.display ?? "none").toBe("none"));
@@ -127,7 +150,13 @@ describe("Avatar and Badge", () => {
   });
 
   it("says who it is, and how many more", async () => {
-    render(<AvatarGroup label="Crew" max={3}>{["A B", "C D", "E F", "G H"].map((name) => <Avatar key={name} name={name} status="online" />)}</AvatarGroup>);
+    render(
+      <AvatarGroup label="Crew" max={3}>
+        {["A B", "C D", "E F", "G H"].map((name) => (
+          <Avatar key={name} name={name} status="online" />
+        ))}
+      </AvatarGroup>,
+    );
     expect(screen.getByRole("img", { name: "A B, online" })).toBeTruthy();
     expect(screen.getByRole("img", { name: "2 more" })).toBeTruthy();
     await expectReadable();
@@ -136,7 +165,11 @@ describe("Avatar and Badge", () => {
   it("can be taken off", async () => {
     const user = userEvent.setup();
     const remove = vi.fn();
-    render(<Badge onRemove={remove} removeLabel="Remove Harbor">Harbor</Badge>);
+    render(
+      <Badge onRemove={remove} removeLabel="Remove Harbor">
+        Harbor
+      </Badge>,
+    );
     await user.click(screen.getByRole("button", { name: "Remove Harbor" }));
     expect(remove).toHaveBeenCalledOnce();
     await expectReadable();
@@ -145,7 +178,9 @@ describe("Avatar and Badge", () => {
 
 describe("The sharper look", () => {
   it("puts a note across from the buttons of a dialog", () => {
-    render(<Dialog defaultOpen title="Share" note="4 people can see it" actions={<button type="button">Send</button>} />);
+    render(
+      <Dialog defaultOpen title="Share" note="4 people can see it" actions={<button type="button">Send</button>} />,
+    );
     expect(screen.getByRole("dialog", { name: "Share" }).textContent).toContain("4 people can see it");
   });
 });

@@ -29,7 +29,10 @@ export function look({ accent, theme, motion, corners }: Look) {
     "data-motion": motion,
     "data-corners": corners,
     style: custom
-      ? ({ "--accent": custom, "--accent-foreground": luminance(custom) > MID ? "#0a0a0a" : "#ffffff" } as CSSProperties)
+      ? ({
+          "--accent": custom,
+          "--accent-foreground": luminance(custom) > MID ? "#0a0a0a" : "#ffffff",
+        } as CSSProperties)
       : undefined,
   };
 }
@@ -45,7 +48,9 @@ export function deepen(hex: HexColor): HexColor {
     const linear = toLinear(channel) * (MID / light);
     const value = linear <= 0.0031308 ? linear * 12.92 : 1.055 * linear ** (1 / 2.4) - 0.055;
     // Rounded down, so it never ends up a touch too light.
-    return Math.floor(value * 255).toString(16).padStart(2, "0");
+    return Math.floor(value * 255)
+      .toString(16)
+      .padStart(2, "0");
   });
   return `#${channels.join("")}`;
 }

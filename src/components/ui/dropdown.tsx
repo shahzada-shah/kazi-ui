@@ -3,7 +3,13 @@
 import type { DropdownGroup, DropdownItem, DropdownItems, DropdownMode } from "./dropdown-items";
 import { DropdownList } from "./parts/dropdown-list";
 import { DropdownOpener, DropdownShell } from "./parts/dropdown-shell";
-import { english, type DropdownBaseProps, type DropdownLabels, type DropdownSource, type DropdownValue } from "./parts/dropdown-props";
+import {
+  english,
+  type DropdownBaseProps,
+  type DropdownLabels,
+  type DropdownSource,
+  type DropdownValue,
+} from "./parts/dropdown-props";
 import { DropdownPanel, useDropdown } from "./parts/use-dropdown";
 
 export type { DropdownGroup, DropdownItem, DropdownItems, DropdownLabels, DropdownMode, DropdownSource, DropdownValue };
@@ -54,7 +60,28 @@ export function Dropdown<Mode extends DropdownMode = "single">({
   const words = { ...english, ...labels };
   const plain = variant === "plain";
   const field = variant === "field";
-  const state = useDropdown({ items, mode, value, defaultValue, onValueChange, onAction, onOpenChange, search, onCreate, checkMotion, checkSpeed, max, header, known, disabled, motion }, words, { plain });
+  const state = useDropdown(
+    {
+      items,
+      mode,
+      value,
+      defaultValue,
+      onValueChange,
+      onAction,
+      onOpenChange,
+      search,
+      onCreate,
+      checkMotion,
+      checkSpeed,
+      max,
+      header,
+      known,
+      disabled,
+      motion,
+    },
+    words,
+    { plain },
+  );
   const list = { ...state.list, name: label ?? placeholder ?? words.more };
 
   return (
@@ -69,8 +96,19 @@ export function Dropdown<Mode extends DropdownMode = "single">({
         <DropdownList {...list} />
       ) : (
         <>
-          <DropdownOpener state={state} words={words} variant={variant} {...{ id, label, placeholder, icon, hint, error, clearable }} />
-          <DropdownPanel state={state} from={() => state.trigger.current?.getBoundingClientRect()} align={align} matchWidth={field} within={[state.trigger]}>
+          <DropdownOpener
+            state={state}
+            words={words}
+            variant={variant}
+            {...{ id, label, placeholder, icon, hint, error, clearable }}
+          />
+          <DropdownPanel
+            state={state}
+            from={() => state.trigger.current?.getBoundingClientRect()}
+            align={align}
+            matchWidth={field}
+            within={[state.trigger]}
+          >
             <DropdownList {...list} />
           </DropdownPanel>
         </>

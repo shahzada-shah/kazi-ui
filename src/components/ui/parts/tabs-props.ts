@@ -35,6 +35,8 @@ export type TabsBaseProps = Omit<ComponentProps<"div">, "defaultValue" | "onChan
     vertical?: boolean;
     /** Makes them share the full width equally. */
     stretch?: boolean;
+    /** When they do not fit, adds a button at each side to go through them. They always scroll, and fade where there is more. */
+    arrows?: boolean;
     /** Waits for Enter before the arrow keys change what shows, for tabs that take a while to load. */
     manual?: boolean;
     /** Keeps the others in the page while they are hidden, so what was typed there stays. */

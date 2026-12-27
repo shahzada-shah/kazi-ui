@@ -1,6 +1,6 @@
 # Avatar
 
-Who it is, alone or in a group.
+A person's photo or initials, alone or stacked in a group.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="../.github/media/avatar-dark.png"><img src="../.github/media/avatar-light.png" alt="Avatar" width="560"></picture>
 
@@ -8,7 +8,6 @@ Who it is, alone or in a group.
 - A picture that clears up as it comes in, and letters if it never does
 - Groups that move apart under the pointer and count the rest
 - Four states with a shape of their own
-- Light and dark, corners, motion and an accent, like every component
 
 ## When to use it
 
@@ -35,7 +34,7 @@ The first letters of the first and the last word, or a sign of your own.
 
 ```tsx
 <Avatar name="Ines Moreau" />
-<Avatar name="Research agent" icon={<SparkleIcon />} />
+<Avatar name="Research agent" icon={<SearchIcon />} />
 ```
 
 ### A group
@@ -44,7 +43,9 @@ The last place shows how many more there are. Give total when you only load a fe
 
 ```tsx
 <AvatarGroup label="On this board" total={24}>
-  {people.map((person) => <Avatar key={person.id} name={person.name} src={person.photo} />)}
+  {people.map((person) => (
+    <Avatar key={person.id} name={person.name} src={person.photo} />
+  ))}
 </AvatarGroup>
 ```
 
@@ -54,7 +55,12 @@ It is read out after the name. Say it in your own words with statusLabel.
 
 ```tsx
 <Avatar name="Noor Haddad" src="/noor.jpg" status="online" />
-<Avatar name="Theo Lind" src="/theo.jpg" status="busy" statusLabel="in a meeting" />
+<Avatar
+  name="Theo Lind"
+  src="/theo.jpg"
+  status="busy"
+  statusLabel="in a meeting"
+/>
 ```
 
 ## Props
@@ -73,6 +79,21 @@ It is read out after the name. Say it in your own words with statusLabel.
 | `theme` | `"light" \| "dark"` |  | Light or dark, whatever the page around it is. |
 | `motion` | `"none" \| "press" \| "lift" \| "bounce" \| "shine"` |  | How it moves. All of it stops for people who ask their device for less movement. |
 | `corners` | `"pill" \| "rounded" \| "square"` |  | The shape of the corners. |
+
+Also takes everything a `<span>` does.
+
+### AvatarGroup
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` |  | The avatars. |
+| `max` | `number` | `4` | How many show. The rest become a number. |
+| `total` | `number` |  | How many there are in all, when you only have some of them at hand. |
+| `size` | `number` | `40` | How wide they are, in pixels. Give the avatars the same. |
+| `label` | `string` |  | What they have in common, for screen readers. |
+| `spread` | `boolean` | `true` | They move apart under the pointer, so each can be seen. |
+
+It also takes these, as above: `accent`, `theme`, `motion`, `corners`.
 
 Also takes everything a `<span>` does.
 

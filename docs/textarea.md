@@ -1,6 +1,6 @@
 # Textarea
 
-Room for more than a line, that grows with the text.
+A text field that grows with what is typed.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="../.github/media/textarea-dark.png"><img src="../.github/media/textarea-light.png" alt="Textarea" width="560"></picture>
 
@@ -8,7 +8,6 @@ Room for more than a line, that grows with the text.
 - A row for buttons inside the box
 - Enter to send, for a chat
 - A count, hints, errors and a label inside
-- Light and dark, corners, motion and an accent, like every component
 
 ## When to use it
 
@@ -24,7 +23,11 @@ import { Textarea } from "kazi-ui";
 
 export function Example() {
   return (
-    <Textarea label="Note" placeholder="What should they know?" onValueChange={setNote} />
+    <Textarea
+      label="Note"
+      placeholder="What should they know?"
+      onValueChange={(note) => console.log(note)}
+    />
   );
 }
 ```
@@ -42,9 +45,17 @@ With onSend, Enter sends it. It leaves alone the Enter that ends a word in Japan
   rows={2}
   maxRows={7}
   value={text}
-  onValueChange={setText}
+  onValueChange={(text) => console.log(text)}
   onSend={send}
-  bar={<Button size="small" icon={<ArrowUpIcon />} aria-label="Send" onClick={send} className="ms-auto" />}
+  bar={
+    <Button
+      size="small"
+      icon={<ArrowUpIcon />}
+      aria-label="Send"
+      onClick={send}
+      className="ms-auto"
+    />
+  }
 />
 ```
 
@@ -69,8 +80,19 @@ The same number for both, and it never grows.
 Your classes go on the outside. Everything else goes to the text field itself.
 
 ```tsx
-<Textarea aria-label="Yours" rows={2} defaultValue="Yours" className="font-mono" />
-<Textarea aria-label="Built in" rows={2} defaultValue="Built in" theme="dark" corners="rounded" />
+<Textarea
+  aria-label="Yours"
+  rows={2}
+  defaultValue="Yours"
+  className="font-mono"
+/>
+<Textarea
+  aria-label="Built in"
+  rows={2}
+  defaultValue="Built in"
+  theme="dark"
+  corners="rounded"
+/>
 ```
 
 ## Props

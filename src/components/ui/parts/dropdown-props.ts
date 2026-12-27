@@ -7,7 +7,9 @@ import type { DropdownItem, DropdownItems, DropdownMode } from "../dropdown-item
 /** Fetches items for what was typed. The signal says when the answer is no longer needed. */
 export type DropdownSource = (typed: string, signal: AbortSignal) => Promise<DropdownItems>;
 
-export type DropdownValue<Mode extends DropdownMode = DropdownMode> = Mode extends "multiple" ? string[] : string | null;
+export type DropdownValue<Mode extends DropdownMode = DropdownMode> = Mode extends "multiple"
+  ? string[]
+  : string | null;
 
 export type DropdownLabels = {
   choose: string;

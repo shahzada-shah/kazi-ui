@@ -43,7 +43,12 @@ type Drawing = {
   /** Listens to the canvas, and gives back how to stop. */
   listen?: (canvas: HTMLCanvasElement, still: boolean) => () => void;
   /** Asked on every frame for what the glass needs, and how much livelier it is, from 0 to 1. */
-  step?: (seconds: number, still: boolean, dark: number, canvas: HTMLCanvasElement) => { palette?: Palette; extra: Record<string, number | number[]>; loud: number };
+  step?: (
+    seconds: number,
+    still: boolean,
+    dark: number,
+    canvas: HTMLCanvasElement,
+  ) => { palette?: Palette; extra: Record<string, number | number[]>; loud: number };
   /** The still picture shown until the first drawing. */
   fallback?: string;
 };
@@ -119,12 +124,19 @@ export function SwellBase({
 
       state.speed += ((still ? 0 : speed) - state.speed) * Math.min(1, seconds * 5);
       if (still || (!speed && Math.abs(state.speed) < 0.01)) state.speed = 0;
-      
+
       // The first picture is right away in the colors of the page. After that a change fades.
       const dark = onDark(element!, computed) ? 1 : 0;
-      state.dark = still || state.dark < 0 || Math.abs(dark - state.dark) < 0.01 ? dark : state.dark + (dark - state.dark) * Math.min(1, seconds * 10);
+      state.dark =
+        still || state.dark < 0 || Math.abs(dark - state.dark) < 0.01
+          ? dark
+          : state.dark + (dark - state.dark) * Math.min(1, seconds * 10);
 
-      const { palette, extra, loud } = ask?.(seconds, still, state.dark, element!) ?? { palette: undefined, extra: {}, loud: 0 };
+      const { palette, extra, loud } = ask?.(seconds, still, state.dark, element!) ?? {
+        palette: undefined,
+        extra: {},
+        loud: 0,
+      };
       const moved = seconds * state.speed * (1 + loud);
       state.travel += moved / SECONDS_EACH;
       state.time += moved;
@@ -145,7 +157,14 @@ export function SwellBase({
         shown = picture;
         const works = drawSwell(
           pen!,
-          { palette: palette ?? glassFor(state.dark), travel: state.travel, time: state.time, depth: tall, from: state.angle, center: state.center },
+          {
+            palette: palette ?? glassFor(state.dark),
+            travel: state.travel,
+            time: state.time,
+            depth: tall,
+            from: state.angle,
+            center: state.center,
+          },
           glass,
           extra,
         );
@@ -179,7 +198,8 @@ export function SwellBase({
   );
 }
 
-const clear = "bg-[radial-gradient(circle_at_35%_22%,#ffffff,#e4e4e6_55%,#cfcfd2)] dark:bg-[radial-gradient(circle_at_35%_22%,#4a4a4c,#141415_50%,#242426)]";
+const clear =
+  "bg-[radial-gradient(circle_at_35%_22%,#ffffff,#e4e4e6_55%,#cfcfd2)] dark:bg-[radial-gradient(circle_at_35%_22%,#4a4a4c,#141415_50%,#242426)]";
 
 /** The angle a side stands for. The center has none. */
 const angleOf = (from: SwellOrigin) => (from === "center" ? undefined : typeof from === "number" ? from : sides[from]);

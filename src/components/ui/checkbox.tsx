@@ -24,7 +24,30 @@ export type CheckboxProps = Omit<ComponentProps<"input">, "size" | "type" | "che
     strike?: boolean;
   };
 
-export function Checkbox({ label, hint, error, variant = "plain", size = "medium", checked, defaultChecked = false, onCheckedChange, checkMotion = "draw", checkSpeed = "normal", strike = false, accent, theme, motion, corners, className, style, id, disabled, onChange, ref, ...props }: CheckboxProps) {
+export function Checkbox({
+  label,
+  hint,
+  error,
+  variant = "plain",
+  size = "medium",
+  checked,
+  defaultChecked = false,
+  onCheckedChange,
+  checkMotion = "draw",
+  checkSpeed = "normal",
+  strike = false,
+  accent,
+  theme,
+  motion,
+  corners,
+  className,
+  style,
+  id,
+  disabled,
+  onChange,
+  ref,
+  ...props
+}: CheckboxProps) {
   const own = useId();
   const name = id ?? own;
   const input = useRef<HTMLInputElement>(null);
@@ -42,13 +65,32 @@ export function Checkbox({ label, hint, error, variant = "plain", size = "medium
   }, [mixed, state]);
 
   return (
-    <span {...frame.attributes} className={cn("inline-flex max-w-full align-middle", variant === "card" && "flex w-full", frame.className, className)} style={{ ...frame.style, ...style }}>
+    <span
+      {...frame.attributes}
+      className={cn(
+        "inline-flex max-w-full align-middle",
+        variant === "card" && "flex w-full",
+        frame.className,
+        className,
+      )}
+      style={{ ...frame.style, ...style }}
+    >
       <Choice
         id={name}
         on={state !== false}
         off={disabled}
         boxed={variant === "card"}
-        label={label !== undefined && label !== null && (strike ? <Struck on={state === true} time={kind === "none" ? 0 : time}>{label}</Struck> : label)}
+        label={
+          label !== undefined &&
+          label !== null &&
+          (strike ? (
+            <Struck on={state === true} time={kind === "none" ? 0 : time}>
+              {label}
+            </Struck>
+          ) : (
+            label
+          ))
+        }
         hint={hint}
         error={error}
         mark={
@@ -82,24 +124,75 @@ const SOFT = "cubic-bezier(0.22, 1, 0.36, 1)";
 const SPRING = "cubic-bezier(0.34, 1.9, 0.64, 1)";
 
 /** The box gives a little under a press. Its fill comes first and the check right after. Off again takes about half as long. */
-function Box({ on, mixed, kind, time, wrong, children }: { on: boolean; mixed: boolean; kind: NonNullable<CheckboxProps["checkMotion"]>; time: number; wrong: boolean; children: React.ReactNode }) {
+function Box({
+  on,
+  mixed,
+  kind,
+  time,
+  wrong,
+  children,
+}: {
+  on: boolean;
+  mixed: boolean;
+  kind: NonNullable<CheckboxProps["checkMotion"]>;
+  time: number;
+  wrong: boolean;
+  children: React.ReactNode;
+}) {
   const run = (names: string[], active: boolean, delay = 0, easing = SOFT): CSSProperties => ({
-    transition: kind === "none" ? "none" : names.map((name) => `${name} ${Math.round(active ? time : time * 0.55)}ms ${active ? easing : SOFT} ${Math.round(active ? delay : 0)}ms`).join(", "),
+    transition:
+      kind === "none"
+        ? "none"
+        : names
+            .map(
+              (name) =>
+                `${name} ${Math.round(active ? time : time * 0.55)}ms ${active ? easing : SOFT} ${Math.round(active ? delay : 0)}ms`,
+            )
+            .join(", "),
   });
-  const fill: CSSProperties = kind === "fill" ? { clipPath: `circle(${on ? 75 : 0}% at 50% 50%)`, ...run(["clip-path"], on) } : { opacity: on ? 1 : 0, scale: on ? "1" : kind === "pop" ? "0.3" : "0.75", ...run(["opacity", "scale"], on, 0, kind === "pop" ? SPRING : SOFT) };
+  const fill: CSSProperties =
+    kind === "fill"
+      ? { clipPath: `circle(${on ? 75 : 0}% at 50% 50%)`, ...run(["clip-path"], on) }
+      : {
+          opacity: on ? 1 : 0,
+          scale: on ? "1" : kind === "pop" ? "0.3" : "0.75",
+          ...run(["opacity", "scale"], on, 0, kind === "pop" ? SPRING : SOFT),
+        };
   const pop = kind === "pop";
   const stroke = (active: boolean): CSSProperties => ({
     transformOrigin: "8px 8px",
     strokeDashoffset: active || pop ? 0 : 1,
     scale: active || !pop ? "1" : "0.3",
     opacity: active ? 1 : 0,
-    ...run(pop ? ["scale", "opacity"] : ["stroke-dashoffset", "opacity"], active, time * (kind === "fill" ? 0.35 : 0.2), pop ? SPRING : SOFT),
+    ...run(
+      pop ? ["scale", "opacity"] : ["stroke-dashoffset", "opacity"],
+      active,
+      time * (kind === "fill" ? 0.35 : 0.2),
+      pop ? SPRING : SOFT,
+    ),
   });
   return (
-    <span className={cn("relative grid size-(--mark) place-items-center rounded-[min(calc(var(--mark)*0.31),var(--btn-corner))] border border-(--btn-faint) bg-(--btn-well) text-(--btn-on)", lineAround, wrong && "border-(--btn-red)", kind !== "none" && "transition-[scale,border-color] duration-150 ease-out group-active/choice:has-enabled:scale-88")}>
+    <span
+      className={cn(
+        "relative grid size-(--mark) place-items-center rounded-[min(calc(var(--mark)*0.31),var(--btn-corner))] border border-(--btn-faint) bg-(--btn-well) text-(--btn-on)",
+        lineAround,
+        wrong && "border-(--btn-red)",
+        kind !== "none" &&
+          "transition-[scale,border-color] duration-150 ease-out group-active/choice:has-enabled:scale-88",
+      )}
+    >
       {children}
       <span aria-hidden className="absolute -inset-px rounded-[inherit] bg-(--btn-solid)" style={fill} />
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="relative size-[88%]">
+      <svg
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden
+        className="relative size-[88%]"
+      >
         <path d="m3.75 8.5 2.75 2.75 5.75-6.25" pathLength={1} strokeDasharray="1 2" style={stroke(on && !mixed)} />
         <path d="M4.25 8h7.5" pathLength={1} strokeDasharray="1 2" style={stroke(mixed)} />
       </svg>
@@ -110,8 +203,16 @@ function Box({ on, mixed, kind, time, wrong, children }: { on: boolean; mixed: b
 /** A line that runs through every row of the words, from the first letter on. */
 const Struck = ({ on, time, children }: { on: boolean; time: number; children: React.ReactNode }) => (
   <span
-    className={cn("bg-no-repeat bg-[linear-gradient(currentColor,currentColor)] bg-[position:0_56%]", on && "text-(--btn-muted)")}
-    style={{ backgroundSize: on ? "100% 1px" : "0% 1px", transition: time ? `background-size ${Math.round(time * 1.3)}ms ${SOFT} ${on ? Math.round(time * 0.3) : 0}ms, color ${time}ms` : "none" }}
+    className={cn(
+      "bg-no-repeat bg-[linear-gradient(currentColor,currentColor)] bg-[position:0_56%]",
+      on && "text-(--btn-muted)",
+    )}
+    style={{
+      backgroundSize: on ? "100% 1px" : "0% 1px",
+      transition: time
+        ? `background-size ${Math.round(time * 1.3)}ms ${SOFT} ${on ? Math.round(time * 0.3) : 0}ms, color ${time}ms`
+        : "none",
+    }}
   >
     {children}
   </span>

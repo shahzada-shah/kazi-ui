@@ -2,6 +2,65 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a new middle number can change how something is used.
 
+## 0.4.0
+
+New components:
+
+- Actions: Speed Dial, Clipboard, Command Palette, Toolbar, Menubar, Slide to Confirm, Back to Top, Inline Edit, Theme Switch, Shortcut Recorder, Radial Menu, Selection Toolbar, Confirm Popover, Expandable Action Bar, Follow Button and Share Button
+- Forms: Editor, File Input, Range Slider, Rating, One-Time Code, Tag Input, Form, Color Picker, Signature Pad, Wheel Picker, Password Strength, Secret Field, Filter Chips, Choice Tiles, Transfer List, Input Group, Fieldset, Currency Input, Scrub Input, Mention Input, Power Search, List Input, Ruler Slider, Avatar Upload, Promo Code Input, Checkbox Group, Swatch Picker, Size Picker, Rotary Dial, Slash Menu, OAuth Buttons, Aspect Ratio Picker, Survey and Field
+- Date and time: Timepicker, Scheduler, Availability Editor, Countdown, Date Time Picker, Duration Picker, Subscription Calendar and Booking Picker
+- Navigation: Navbar, Sidebar, Bottom Navigation, Mega Menu, Breadcrumb, Pagination, Footer, Stepper, Tree View, Dock, Anchor Navigation, Skip Link, Subnav, Account Menu and Workspace Switcher
+- Overlays: Popover, Live Status Pill, Notification Center, Tour, Cookie Consent, Info Tip and Dialog Stack
+- Feedback: Alert, Banner, Spinner, Skeleton, Empty State, Loader and Pull to Refresh
+- Data: List Group, Table, Timeline, Typography, QR Code, Kbd, Chart, Stat, Code Block, Kanban Board, Roadmap, Sortable List, Tree Table, Heatmap Calendar, Gauge, Sparkline, Uptime Bars, Meter Group, Timestamp, Timer, Bar List, Activity Rings, Plan Matrix, Onboarding Checklist, Autosave Status, Expandable Text, Link Preview, Data Toolbar, Gantt Chart and Pinned List
+- Layout: Card, Jumbotron, Scroll Area, Resizable Panels, Aspect Ratio, Direction, App Shell, Surface, Scroll Shadow, Overflow List, Visually Hidden, Frame and Bento Grid
+- Media: Carousel, Gallery, Video, Device Mockup, Before and After, Audio Player, Audio Trimmer, Image Cropper, Stories, Voice Recorder, Image Zoom, Image Hotspots, Step Player, Inpaint Brush, Style Presets, Image References and Media Details
+- Motion: Animated Number, Text Reveal, Page Transition, Marquee, Scroll Reveal, Reading Highlight, Presence and Text Swap
+- Touch: Swipeable Row and Swipe Deck
+- Chat: Chat Bubble, Prompt Composer, Streaming Text, Reasoning Trace, Tool Call, Citations, Approval Card, Agent Task List, Context Meter, Message Scroller, Conversation, Search Trail, Generation Placeholder, Message Actions and Suggestion Chips
+- Pickers: Emoji Picker, Seat Picker and Icon Picker
+- Files and polls: Attachment, Chat History, Trace Waterfall, Bracket, Poll, Feedback, Scroll Progress, Preview Rail, Folder Preview and File Preview
+- Collaboration: Comment Thread, Share Access and Presence Stack
+- Code: Markdown, Code Diff, JSON Viewer, Terminal, Logs Explorer and Property Inspector
+- Agents: Model Picker, Prompt Library, Run Controls, Decision Matrix, Workflow Graph, Memory Panel, PII Redaction, Token Budget, Branch Switcher, Agent Picker, Agent Plan, Artifact Viewer, Multi-Agent Timeline, Browser Agent View, Variations Grid, Job Queue, Usage Quota, Error Retry, Motion Grid, Suggestion Banner, Approvals Inbox, Agent Fleet, Research Report and Meeting Notes
+- Settings: Active Sessions, Page Header, Activity Feed, API Key Manager, Environment Variables, Webhooks, Notification Preferences, Permissions Matrix, Import Wizard, Two-Factor Setup, Help Panel, Feedback Board, Pivot Table, Code Review, Goal Tracker, People Directory, Knowledge Sources, Evaluation Results, Answer Comparison, Scheduled Runs, Tool Connections, Document Fields, Draft Review, Handoff Card, Checkpoints, Autonomy Control, Connection Picker, Feature Flags, Audit Log and Agent Settings
+- Commerce: Price Display, Cart Summary, Payment Methods, Invoice Card, Changelog Feed, Leaderboard, Logo Wall, Clock, Infinite Scroll, Map View, Order History, Wishlist and Shipping Calculator
+
+Changed:
+
+- Input: `stepper` adds a minus and a plus to a number
+- Icons: 48 new ones, for code, writing, charts, AI, work steps and layout, so there are 333
+- Icons: `duotone` puts a quiet fill behind the lines, `strokeWidth` takes a number, and `rotate` and `flip` turn and mirror
+- Icons: four that move, from `kazi-ui/icons/animated`: a check, a refresh, a menu and a bell
+- Icons: `DynamicIcon` and `iconRegistry`, from `kazi-ui/icons/dynamic`, for names that come from data
+- Card, Popover, Dialog and Accordion: `smooth` follows the height of what is inside, in one calm move
+- Menus, popovers and lists grow from the button that opened them
+- Skeleton: fades into the real thing, and its height glides along
+- Tag Input and Filter Chips: the others close the gap when one goes
+- Input: what is cleared fades away
+- Animated Number: `change="fade"` for numbers that change often
+- Buttons with two icons, such as play and pause, turn one into the other
+- Description List: `variant="grid"` lines up keys and values, and a row can be copied or lead somewhere
+- Chart: `dots` puts a dot at every number, read with the pointer or the arrow keys, and `backdrop` puts a fine grid or a field of dots behind it
+- Icons: a `thin` weight, `corners="sharp"`, `absoluteStrokeWidth`, and `mirrored`
+- Icons: `IconProvider` sets the size, the weight and the corners for all icons inside it
+- Icons: `createIcon` makes one of your own that takes the same props
+- Icons: `kazi-ui/icons/meta` holds the name, the group and other words of every icon, to search in
+- Icons: arrows and others that point along a line now turn around by themselves where text runs from right to left. If you turned them yourself, take that out, or set `mirrored={false}`
+- List Group and Sidebar: one quiet surface glides from row to row under the pointer
+- Dialog: `enterMotion="expand"` grows it out of the button that opened it
+- Tabs: fade where there is more of them, and `arrows` adds a button at each side
+- Navbar: `variant="floating"`, `sticky` with a line that only comes once something is under it, an `announcement` over it, and a place or a button for your search
+- Calendar: `variant="strip"` shows one week, and opens into its month
+- Notification Center: `NotificationBell` opens it, and says how many are new
+- Avatar: a person without a picture gets one flat shade, by the name
+- Agent Fleet and Agent Picker: an agent without an icon shows its initials
+
+Fixed:
+
+- Without Tailwind, a Badge on a button, a Popover, a Tour, a Selection Toolbar, a Sortable List and a few others lost a part of their look. The number now sits on its button again, and words for screen readers are out of sight
+- Navbar: with little room the search gives way, and never lies over a link
+
 ## 0.3.0
 
 - A sharper look for the everyday components: thin borders that catch the light, panels set in a frame, and exact numbers in a mono face
