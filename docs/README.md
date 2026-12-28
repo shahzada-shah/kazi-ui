@@ -351,7 +351,7 @@
 
 ### Icons
 
-- [333 of them](icons.md), from `kazi-ui/icons`, as outline, solid or duotone, in any size and weight
+- [333 of them](icons.md), from `kazi-ui/icons`, as outline or solid, in any size and weight
 - Four that move, from `kazi-ui/icons/animated`, and icons by name, from `kazi-ui/icons/dynamic`
 
 ## The project

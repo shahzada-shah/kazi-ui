@@ -2,6 +2,12 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a new middle number can change how something is used.
 
+## 0.4.2
+
+Going away:
+
+- Icons: `variant="duotone"`, and `tone` in `createIcon`, leave this package in 0.5.0. Both still work in 0.4. Use `outline` or `solid`, and the icons keep their size, color and place
+
 ## 0.4.1
 
 Fixed:

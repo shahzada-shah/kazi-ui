@@ -8,7 +8,7 @@ export type IconCorners = "rounded" | "sharp";
 export type IconFlip = "horizontal" | "vertical" | "both";
 
 export type IconProps = Omit<ComponentProps<"svg">, "children" | "width" | "height" | "rotate" | "strokeWidth"> & {
-  /** Drawn with lines, filled in, or lines with a quiet fill behind them. */
+  /** Drawn with lines, or filled in. `duotone` still works, and leaves this package in 0.5.0. */
   variant?: IconVariant;
   /** How wide and tall it is, in pixels, or with a unit such as `"1em"`. */
   size?: IconSize;
@@ -45,7 +45,10 @@ export type IconArt = {
   line: string;
   /** Small filled parts that go with the lines. */
   dots?: string;
-  /** The quiet fill behind the lines in duotone. */
+  /**
+   * The quiet fill behind the lines in duotone.
+   * @deprecated Duotone leaves this package in 0.5.0. Use `solid` or `line`.
+   */
   tone?: string;
   /** Whether it points somewhere, so it turns around where people read from the right. */
   directional?: boolean;
