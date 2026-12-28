@@ -23,7 +23,7 @@ Premium React components with real motion, fine lines and every detail finished.
 <td align="center" width="25%"><h3>285</h3><sub>components<br>in 19 groups</sub></td>
 <td align="center" width="25%"><h3>333</h3><sub>icons, drawn<br>for this library</sub></td>
 <td align="center" width="25%"><h3>4</h3><sub>looks, each in<br>light and dark</sub></td>
-<td align="center" width="25%"><h3>0</h3><sub>scripts on install,<br>and nothing sent anywhere</sub></td>
+<td align="center" width="25%"><h3>0</h3><sub>scripts run<br>on install</sub></td>
 </tr>
 </table>
 

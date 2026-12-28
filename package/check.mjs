@@ -43,6 +43,9 @@ const PANELS = [
   "PeopleDirectory",
   "ScheduledRuns",
   "ShareAccess",
+  "AppShell",
+  "HelpPanel",
+  "PivotTable",
 ];
 const ONE_PANEL = 22;
 /** All components together, so that nothing large slips in unseen. Raise it when new components need it, after a look at the list this prints. */
