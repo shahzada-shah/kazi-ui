@@ -243,7 +243,7 @@ export function ArtifactBase({
       </header>
       {text ? (
         <div
-          className={cn("grid min-h-0 flex-1 auto-rows-fr", shown === "both" && "@2xl:grid-cols-2")}
+          className={cn("grid min-h-0 flex-auto auto-rows-fr", shown === "both" && "@2xl:grid-cols-2")}
           style={{ height }}
         >
           {picture && (

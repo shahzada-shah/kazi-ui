@@ -13,6 +13,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
+import { useFadeAway } from "@/hooks/use-fade-away";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
 import { rove } from "@/lib/rove";
@@ -106,6 +107,8 @@ export function RadialBase<Item extends RadialItem>({
     set(null);
     focusFirst(anchor.current);
   };
+  useFadeAway(list, open === "list");
+  useFadeAway(ring, open === "circle");
   usePopup(anchor, list, { open: open === "list", onClose: () => set(null), gap: 6 });
 
   const flip = useRef(() => {});

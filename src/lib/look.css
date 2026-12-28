@@ -103,6 +103,14 @@
   --hover-animation: initial;
 }
 
+/* Where a browser takes a closed panel away at once, it fades before it closes. leave() in leave.ts makes it inert. */
+[popover][inert],
+dialog[inert]::backdrop {
+  opacity: 0 !important;
+  transition-delay: 0s !important;
+}
+[popover][inert]:not([aria-hidden]) { scale: 0.97 !important; }
+
 [data-corners="pill"] { --corner: 9999px; }
 [data-corners="rounded"] { --corner: 0.625rem; }
 [data-corners="square"] {

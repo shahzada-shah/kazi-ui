@@ -33,31 +33,31 @@ export function usePopup(
 
   useEffect(() => {
     if (!open) return;
-    const inside = (target: EventTarget | null) =>
-      target instanceof Node && (panel.current?.contains(target) || anchor.current?.contains(target));
+    const inside = (target: Element | null) => panel.current?.contains(target) || anchor.current?.contains(target);
     const key = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       // Only this goes, not the dialog it may be in.
       event.preventDefault();
       event.stopPropagation();
       close.current();
-      if (!anchor.current?.contains(document.activeElement) || panel.current?.contains(document.activeElement))
-        focusFirst(spot.current);
+      if (!inside(document.activeElement) || panel.current?.contains(document.activeElement)) focusFirst(spot.current);
     };
-    const away = (event: Event) => !inside(event.target) && close.current();
+    const away = (event: Event) => !inside(event.target as Element) && close.current();
+    // Safari gives the focus to what is around a button that is pressed. That is not a move away from it.
+    const moved = (event: Event) => !(event.target as Element).contains(anchor.current) && away(event);
     document.addEventListener("keydown", key, true);
     document.addEventListener("pointerdown", away, true);
-    document.addEventListener("focusin", away);
+    document.addEventListener("focusin", moved);
     return () => {
       document.removeEventListener("keydown", key, true);
       document.removeEventListener("pointerdown", away, true);
-      document.removeEventListener("focusin", away);
+      document.removeEventListener("focusin", moved);
     };
   }, [open, anchor, spot, panel]);
 }
 
 export const reachable =
-  'a[href], button:not(:disabled), input:not(:disabled), textarea:not(:disabled), select:not(:disabled), [tabindex]:not([tabindex="-1"])';
+  'a[href], :is(button, input, textarea, select):not(:disabled), [tabindex]:not([tabindex="-1"])';
 
 /** Puts the focus on an element, or on the first thing in it that takes it. */
 export function focusFirst(element: HTMLElement | null) {

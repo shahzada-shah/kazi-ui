@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from "react";
+import { useFadeAway } from "@/hooks/use-fade-away";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
 import { rove } from "@/lib/rove";
@@ -81,6 +82,7 @@ export function AccountBase({
   const float = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const still = useStill(motion);
+  useFadeAway(float, open);
   usePopup(anchor, float, { open, onClose: () => setOpen(false), align, gap: 6 });
   useEffect(() => {
     if (open) float.current?.focus({ preventScroll: true });

@@ -9,6 +9,7 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
+import { useFadeAway } from "@/hooks/use-fade-away";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
 import { lineInside, useStill } from "./button-parts";
@@ -187,6 +188,7 @@ type PanelProps = {
 
 function Panel({ id, label, anchor, panel, still, looks, onClose, onSide, children }: PanelProps) {
   const keys = useMenuKeys();
+  useFadeAway(panel, true);
   usePopup(anchor, panel, { open: true, onClose, gap: 6 });
   return (
     <div

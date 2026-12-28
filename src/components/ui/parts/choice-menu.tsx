@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useFadeAway } from "@/hooks/use-fade-away";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
 import { Button } from "../button";
@@ -43,6 +44,7 @@ export function ChoiceMenu({
   const [open, setOpen] = useState(false);
   const still = useStill(looks.motion);
   const keys = useMenuKeys();
+  useFadeAway(panel, open);
   usePopup(anchor, panel, { open, onClose: () => setOpen(false), align, gap: 4 });
   useEffect(() => {
     if (open)

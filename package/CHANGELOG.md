@@ -2,6 +2,16 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a new middle number can change how something is used.
 
+## 0.4.1
+
+Fixed:
+
+- Popovers, dropdowns, tooltips and dialogs fade out in Safari and Firefox too, where they were gone at once
+- Menubar, Account Menu, Share Button, Model Picker and Radial Menu fade out when they close, in every browser
+- Popover, Account Menu, Share Button and Model Picker close in Safari when you press their button again
+- Calendar: an iPhone no longer zooms in when you tap the field to type a date
+- Artifact Viewer: `height` holds in every browser
+
 ## 0.4.0
 
 New components:

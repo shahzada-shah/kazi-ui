@@ -221,7 +221,7 @@ function Field<Value>({
               );
             }
           }}
-          className="h-full min-w-0 flex-1 truncate bg-transparent outline-none placeholder:text-(--cal-muted)"
+          className="h-full min-w-0 flex-1 truncate bg-transparent outline-none placeholder:text-(--cal-muted) pointer-coarse:text-base"
         />
         {(rules.isDone(saved) || typed) && (
           <button

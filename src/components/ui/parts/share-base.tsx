@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useFadeAway } from "@/hooks/use-fade-away";
 import { Button, type ButtonProps } from "../button";
 import { Sayings, Stack, useStill } from "./button-parts";
 import { dress } from "./dress";
@@ -71,6 +72,7 @@ export function ShareBase({
   const [said, setSaid] = useState<"" | "copied" | "failed">("");
   const still = useStill(motion);
   const keys = useMenuKeys();
+  useFadeAway(panel, open);
   usePopup(anchor, panel, { open, onClose: () => setOpen(false), align: "start", gap: 4 });
   useEffect(() => {
     if (open) panel.current?.querySelector<HTMLElement>("[data-item]")?.focus({ preventScroll: true });

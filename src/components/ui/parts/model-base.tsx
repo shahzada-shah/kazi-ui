@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from "react";
+import { useFadeAway } from "@/hooks/use-fade-away";
 import { useKept } from "@/hooks/use-kept";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
@@ -109,6 +110,7 @@ export function ModelBase<Model extends ModelChoice = ModelChoice>({
   const [near, setNear] = useState<string>();
   const still = useStill(motion);
   const type = useTypeahead();
+  useFadeAway(panel, open);
   usePopup(anchor, panel, { open, onClose: () => setOpen(false), align: "start", gap: 4 });
   useEffect(() => {
     if (open)

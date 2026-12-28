@@ -10,6 +10,7 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
+import { leave, stay } from "@/hooks/leave";
 import { cn } from "@/lib/cn";
 import { look } from "@/lib/look";
 import { CloseButton } from "../close-button";
@@ -45,12 +46,12 @@ const places = {
 };
 const widths = { small: "max-w-[23rem]", medium: "max-w-[29rem]", large: "max-w-[44rem]" };
 const hidden = {
-  rise: "translate-y-4 scale-[0.98] starting:open:translate-y-4 starting:open:scale-[0.98]",
-  grow: "scale-[0.94] starting:open:scale-[0.94]",
+  rise: "translate-y-4 scale-[0.98] starting:open:translate-y-4 starting:open:scale-[0.98] inert:translate-y-4! inert:scale-[0.98]!",
+  grow: "scale-[0.94] starting:open:scale-[0.94] inert:scale-[0.94]!",
   fade: "",
   expand: "",
-  side: "translate-x-[calc(100%+1rem)] starting:open:translate-x-[calc(100%+1rem)] rtl:-translate-x-[calc(100%+1rem)] rtl:starting:open:-translate-x-[calc(100%+1rem)]",
-  bottom: "translate-y-full starting:open:translate-y-full",
+  side: "[--out:calc(100%+1rem)] rtl:[--out:calc(-100%-1rem)] translate-x-(--out) starting:open:translate-x-(--out) inert:translate-x-(--out)!",
+  bottom: "translate-y-full starting:open:translate-y-full inert:translate-y-full!",
 };
 
 /** From what was pressed to the place of the dialog. It only shows a part of itself on the way, so nothing in it is stretched. */
@@ -236,6 +237,12 @@ export function DialogBase({
     way.current = { expands: kind === "expand" && !edge, time };
   });
   const { style: accented, ...attributes } = look({ accent, theme, motion, corners });
+  // Above the one that opens it: when all of it goes, this hears of it first.
+  const gone = useRef(false);
+  useLayoutEffect(() => {
+    gone.current = false;
+    return () => void (gone.current = true);
+  }, []);
 
   const change = (next: boolean) => {
     if (next === open) return;
@@ -252,7 +259,11 @@ export function DialogBase({
       document.activeElement instanceof HTMLElement && document.activeElement !== document.body
         ? document.activeElement
         : null;
-    if (!element.open) element.showModal();
+    if (stay(element)) {
+      // It never closed, so the browser does not bring the keyboard in again.
+      element.tabIndex = -1;
+      element.focus({ preventScroll: true });
+    } else if (!element.open) element.showModal();
     const release = holdPage();
     const eases = "cubic-bezier(0.22, 1, 0.36, 1)";
     const [small, full] = (way.current.expands && from && unfold(element, from)) || [];
@@ -272,7 +283,9 @@ export function DialogBase({
     return () => {
       release();
       const [last, first] = (small && from && unfold(element, from)) || [];
-      if (element.open) element.close();
+      const shut = () => element.close();
+      if (gone.current) return shut();
+      leave(element, shut);
       if (!first || !last) return;
       element.animate(
         [
@@ -339,8 +352,8 @@ export function DialogBase({
           backdrop === "blur" && "backdrop:backdrop-blur-[6px]",
           kind !== "none" &&
             cn(
-              "transition-[opacity,translate,scale,display,overlay] transition-discrete ease-[cubic-bezier(0.22,1,0.36,1)] [transition-duration:var(--time)] not-open:[transition-duration:calc(var(--time)*0.7)] open:translate-none open:scale-100",
-              !edge && "opacity-0 open:opacity-100 starting:open:opacity-0",
+              "transition-[opacity,translate,scale,display,overlay] transition-discrete ease-[cubic-bezier(0.22,1,0.36,1)] [transition-duration:var(--time)] not-open:[transition-duration:calc(var(--time)*0.7)] inert:[transition-duration:calc(var(--time)*0.7)]! open:translate-none open:scale-100",
+              !edge && "opacity-0 open:opacity-100 starting:open:opacity-0 inert:opacity-0!",
               hidden[edge ? placement : kind],
               "backdrop:opacity-0 backdrop:transition-[opacity,display,overlay] backdrop:transition-discrete backdrop:duration-250 open:backdrop:opacity-100 starting:open:backdrop:opacity-0",
             ),

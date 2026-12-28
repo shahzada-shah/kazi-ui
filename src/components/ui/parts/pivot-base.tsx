@@ -126,26 +126,15 @@ export function PivotBase({
     [data, now, fields],
   );
   const fieldOf = (id: string) => fields.find((field) => field.id === id) ?? { id, label: id };
-  const zoneOf = (id: string): PivotZone =>
-    now.rows.includes(id)
-      ? "rows"
-      : now.columns.includes(id)
-        ? "columns"
-        : now.values.some((value) => value.field === id)
-          ? "values"
-          : id in now.filters
-            ? "filters"
-            : "none";
-  const inZone = (zone: PivotZone) =>
-    zone === "rows"
-      ? now.rows
-      : zone === "columns"
-        ? now.columns
-        : zone === "values"
-          ? now.values.map((value) => value.field)
-          : zone === "filters"
-            ? Object.keys(now.filters)
-            : fields.map(({ id }) => id).filter((id) => zoneOf(id) === "none");
+  const inZone = (zone: PivotZone): readonly string[] =>
+    zone === "none"
+      ? fields.map(({ id }) => id).filter((id) => zoneOf(id) === "none")
+      : zone === "values"
+        ? now.values.map((value) => value.field)
+        : zone === "filters"
+          ? Object.keys(now.filters)
+          : now[zone];
+  const zoneOf = (id: string): PivotZone => zones.find(([zone]) => zone === "none" || inZone(zone).includes(id))![0];
   const move = (id: string, zone: PivotZone, before?: string) => {
     if (before === id) return;
     setNow(place(now, fieldOf(id), zone, before));
@@ -189,26 +178,19 @@ export function PivotBase({
   };
   const write = (value: number | null, index: number) => {
     const { field, by } = now.values[index % now.values.length];
-    return value === null ? (
-      <span className="text-(--btn-muted)">–</span>
-    ) : by === "count" ? (
-      plain.format(value)
-    ) : (
-      (fieldOf(field).format?.(value) ?? plain.format(value))
-    );
+    if (value === null) return <span className="text-(--btn-muted)">–</span>;
+    return (by !== "count" && fieldOf(field).format?.(value)) || plain.format(value);
   };
   const nameOf = (index: number) => {
     const { field, by } = now.values[index % now.values.length];
-    return by === "count"
-      ? fieldOf(field).kind === "number"
-        ? `Count of ${fieldOf(field).label.toLowerCase()}`
-        : "Count"
-      : by === "sum"
-        ? fieldOf(field).label
-        : `${wayName(by)} ${fieldOf(field).label.toLowerCase()}`;
+    const { label, kind } = fieldOf(field);
+    if (by === "sum") return label;
+    return by === "count" && kind !== "number"
+      ? "Count"
+      : `${by === "count" ? "Count of" : wayName(by)} ${label.toLowerCase()}`;
   };
   const many = now.values.length;
-  const filled = many > 0 && (now.rows.length > 0 || now.columns.length > 0);
+  const filled = many && (now.rows.length || now.columns.length);
   // One line of names more, when each column holds several values.
   const deep = now.columns.length + (many > 1 || now.columns.length === 0 ? 1 : 0);
   const lines = shown ? result.lines.filter(shown) : result.lines;

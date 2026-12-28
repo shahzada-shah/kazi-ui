@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useFadeAway } from "@/hooks/use-fade-away";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
 import { useStill } from "./button-parts";
@@ -78,6 +79,7 @@ export function Chooser<Item extends Choosable>({
   const [text, setText] = useState("");
   const [at, setAt] = useState(0);
   const still = useStill(looks.motion);
+  useFadeAway(float, open);
   usePopup(anchor, float, { open, onClose: () => setOpen(false), align: "start", gap: 4 });
   const asked = plain(text.trim());
   const shown = asked ? items.filter((item) => plain(`${item.label} ${item.words ?? ""}`).includes(asked)) : items;

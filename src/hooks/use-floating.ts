@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, type RefObject } from "react";
+import { leave, stay } from "./leave";
 
 type Options = {
   /** What it hangs from: an element, or a spot such as where someone right-clicked. */
@@ -30,7 +31,7 @@ export function useFloating(
   useLayoutEffect(() => {
     const panel = panelRef.current;
     if (!open || !panel) return;
-    panel.showPopover?.();
+    if (!stay(panel)) panel.showPopover?.();
     let above: boolean | undefined;
 
     function place() {
@@ -97,11 +98,10 @@ export function useFloating(
       last = now;
       frame = requestAnimationFrame(follow);
     };
-    place();
     follow();
     return () => {
       cancelAnimationFrame(frame);
-      panel.hidePopover?.();
+      leave(panel, () => panel.hidePopover?.());
     };
     // It places itself again on every move. New functions on each drawing change nothing.
     // eslint-disable-next-line react-hooks/exhaustive-deps
