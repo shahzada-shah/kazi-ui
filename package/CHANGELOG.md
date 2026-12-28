@@ -2,6 +2,12 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a new middle number can change how something is used.
 
+## 0.4.3
+
+Fixed:
+
+- The Homepage link on npm opens kaziui.com, where every component runs. Nothing in the code changed
+
 ## 0.4.2
 
 Going away:

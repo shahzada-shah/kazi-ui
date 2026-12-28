@@ -1,11 +1,11 @@
 {
   "name": "kazi-ui",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "React components with some life in them.",
-  "keywords": ["react", "react-components", "component-library", "ui", "tailwindcss", "dark-mode", "accessibility", "calendar", "date-picker", "dropdown", "icons", "svg-icons", "agents"],
+  "keywords": ["react", "react-components", "component-library", "ui", "tailwindcss", "dark-mode", "accessibility", "calendar", "date-picker", "dropdown", "icons", "svg-icons"],
   "license": "MIT",
   "author": "Shahzada Shah",
-  "homepage": "https://github.com/shahzada-shah/kazi-ui#readme",
+  "homepage": "https://kaziui.com",
   "bugs": "https://github.com/shahzada-shah/kazi-ui/issues",
   "repository": {
     "type": "git",
