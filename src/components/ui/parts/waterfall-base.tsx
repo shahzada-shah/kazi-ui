@@ -147,7 +147,7 @@ export function WaterfallBase<Span extends TraceSpan>({
                       {marks.map((mark) => (
                         <span
                           key={mark}
-                          className="absolute inset-y-0 w-px bg-(--btn-line) opacity-60"
+                          className="absolute inset-y-0 w-px bg-(--look-grid,var(--btn-line)) opacity-60"
                           style={{ insetInlineStart: at(mark) }}
                         />
                       ))}

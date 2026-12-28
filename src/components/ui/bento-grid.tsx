@@ -139,7 +139,7 @@ export function BentoTile({
       {...props}
       {...dress(
         { accent, theme, motion, corners, className, style },
-        "relative flex min-w-0 flex-col overflow-clip rounded-[min(1rem,var(--btn-corner))]",
+        "relative flex min-w-0 flex-col overflow-clip rounded-(--btn-round)",
         wide[columns],
         high[rows],
         variant === "tile" ? "border border-transparent bg-(--btn-soft)" : cn(edged, "[--fill:var(--btn-panel)]"),

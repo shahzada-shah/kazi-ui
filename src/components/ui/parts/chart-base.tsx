@@ -51,6 +51,10 @@ type Extras = {
   active?: number | null;
   /** How the columns and bars of each series are filled. */
   fill?: (index: number) => CSSProperties;
+  /** What stands in place of the names of the series. */
+  legend?: ReactNode;
+  /** How many words fit along the foot. */
+  words?: number;
 };
 
 const NO_LABELS: readonly string[] = [];
@@ -71,6 +75,8 @@ export function ChartBase({
   backdrop = "lines",
   active,
   fill,
+  legend,
+  words = 8,
   accent,
   theme,
   motion,
@@ -95,7 +101,7 @@ export function ChartBase({
   const zero = Math.max(0, Math.min(100, at(0)));
   const along = (index: number) => (labels.length < 2 ? 50 : (index / (labels.length - 1)) * 100);
   // As many words as there is room for.
-  const every = Math.max(1, Math.ceil(labels.length / 8));
+  const every = Math.max(1, Math.ceil(labels.length / words));
 
   // Where it is narrow, every other word goes.
   const thin = (index: number) => (labels.length / every > 5 && (index / every) % 2 === 1 ? "@max-xs:hidden" : "");
@@ -143,7 +149,7 @@ export function ChartBase({
         "relative w-full min-w-0 text-start text-[0.75rem]",
       )}
     >
-      {(title || description || (series.length > 1 && !hideLegend)) && (
+      {(title || description || legend || (series.length > 1 && !hideLegend)) && (
         <figcaption className="mb-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
           <span className="min-w-0">
             {title && <span className="block text-sm font-medium tracking-[-0.005em]">{title}</span>}
@@ -151,7 +157,8 @@ export function ChartBase({
               <span className="block text-[0.8125rem] leading-snug text-(--btn-muted)">{description}</span>
             )}
           </span>
-          {series.length > 1 && !hideLegend && (
+          {legend}
+          {!legend && series.length > 1 && !hideLegend && (
             <span className="flex flex-wrap gap-x-4 gap-y-1 text-[0.8125rem] text-(--btn-muted)">
               {series.map(({ name }, index) => (
                 <span key={name} className="inline-flex items-center gap-1.5">
@@ -261,7 +268,7 @@ export function ChartBase({
                   className={cn(
                     "absolute inset-x-0 h-px",
                     backdrop !== "lines" && mark !== 0 && "hidden",
-                    mark === 0 ? "bg-(--btn-faint)" : "bg-(--btn-line) opacity-60",
+                    mark === 0 ? "bg-(--btn-faint)" : "bg-(--look-grid,var(--btn-line)) opacity-60",
                   )}
                   style={{ bottom: `${at(mark)}%` }}
                 />

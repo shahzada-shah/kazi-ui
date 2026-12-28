@@ -211,7 +211,7 @@ export function LanesBase<Span extends AgentSpan>({
                 <span
                   key={time}
                   aria-hidden
-                  className="absolute inset-y-0 w-px bg-(--btn-line) opacity-60"
+                  className="absolute inset-y-0 w-px bg-(--look-grid,var(--btn-line)) opacity-60"
                   style={{ left: place(time) }}
                 />
               ))}

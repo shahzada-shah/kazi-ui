@@ -134,7 +134,7 @@ export function LogoWall({
         className={cn(
           "m-0 grid list-none grid-cols-2 p-0",
           widths[columns],
-          lines ? "overflow-clip rounded-[min(1rem,var(--btn-corner))] border border-(--btn-line)" : "gap-x-10 gap-y-8",
+          lines ? "overflow-clip rounded-(--btn-round) border border-(--btn-line)" : "gap-x-10 gap-y-8",
         )}
       >
         {logos.map((logo) => (

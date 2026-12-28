@@ -148,7 +148,7 @@ export function ShellBase({
       {...props}
       {...dress(
         { ...looks, className, style },
-        "@container w-full min-w-0 bg-(--background,var(--btn-panel)) text-start [--bar:3.5625rem]",
+        "kazi-ground @container w-full min-w-0 bg-(--ground) text-start [--bar:3.5625rem]",
         inPlace ? "h-full overflow-clip" : "min-h-dvh",
       )}
     >
@@ -172,7 +172,7 @@ export function ShellBase({
             </>
           }
           className={cn(
-            "shrink-0 bg-(--background,var(--btn-panel))",
+            "kazi-see shrink-0 bg-(--ground)",
             !inPlace && "sticky top-0 z-20",
             navbar?.className,
           )}

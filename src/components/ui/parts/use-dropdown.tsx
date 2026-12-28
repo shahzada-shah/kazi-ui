@@ -439,4 +439,4 @@ export function DropdownPanel({
 }
 
 export const surface =
-  "flex flex-col overflow-hidden rounded-(--drop-corner-out) border border-(--drop-line-strong) bg-(--drop-float) text-(--drop-text)";
+  "kazi-see flex flex-col overflow-hidden rounded-(--drop-corner-out) border border-(--drop-line-strong) bg-(--see) text-(--drop-text) [--fill:var(--drop-float)]";

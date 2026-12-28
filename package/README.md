@@ -1,6 +1,6 @@
 # Kazi UI
 
-![A calendar, a glass ball, an orb of dots and a list, from Kazi UI](https://raw.githubusercontent.com/shahzada-shah/kazi-ui/main/.github/media/banner-light.png)
+[![Kazi UI. Legacy UI ends here.](https://raw.githubusercontent.com/shahzada-shah/kazi-ui/main/.github/media/readme/hero.png)](https://kaziui.com)
 
 285 React components and 333 icons that share one set of colors, corners and motion. They work in light and dark, from the keyboard, and with a screen reader. Style them with a few props or with your own Tailwind classes.
 
@@ -41,6 +41,8 @@ Then bring in the styles once, where your app starts.
 ```
 
 `theme.css` is the foundation: colors, type and motion, as classes such as `bg-surface` and `text-muted` that you can use too. Leave it out and the components take the colors of your own theme.
+
+Three named looks restyle everything at once. Add `@import "kazi-ui/looks.css";` and put `data-look="sheer"`, `"girder"` or `"hearth"` on the page. [See them](https://kaziui.com/docs/theming).
 
 **Without Tailwind**, in your main file. The styles apply inside Kazi UI components only.
 

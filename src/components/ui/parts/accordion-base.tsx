@@ -118,7 +118,7 @@ export function AccordionBase({
   }
 
   const lined = variant === "line";
-  const surface = cn(edged, "rounded-[min(1rem,var(--btn-corner))] [--fill:var(--btn-panel)]");
+  const surface = cn(edged, "rounded-(--btn-round) [--fill:var(--btn-panel)]");
   return (
     <div
       {...props}

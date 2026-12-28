@@ -106,7 +106,7 @@ export function PlayerBase({
       {...props}
       {...dress(
         { ...looks, className, style },
-        "w-full min-w-0 rounded-[min(1rem,var(--btn-corner))] px-2 py-1.5 text-start text-sm [--fill:var(--btn-panel)]",
+        "w-full min-w-0 rounded-(--btn-round) px-2 py-1.5 text-start text-sm [--fill:var(--btn-panel)]",
         edged,
       )}
     >

@@ -86,7 +86,7 @@ export function CarouselBase({
       {...dress({ accent, theme, motion, corners, className, style }, "w-full min-w-0 text-sm")}
     >
       {frame?.(slides, at, still, nameOf) ?? (
-        <div data-track="" className="overflow-clip rounded-[min(1rem,var(--btn-corner))]">
+        <div data-track="" className="overflow-clip rounded-(--btn-round)">
           <div
             className={cn(
               "flex [--way:-1] rtl:[--way:1]",

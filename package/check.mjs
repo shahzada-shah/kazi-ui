@@ -272,6 +272,7 @@ bin(
   "./tailwind.css",
   "./theme.css",
   "./variables.css",
+  "./looks.css",
 );
 
 /* ---------- Only before a release ---------- */

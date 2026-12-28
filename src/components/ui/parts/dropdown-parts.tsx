@@ -196,8 +196,8 @@ export function colors(themed: boolean, accented: boolean) {
     "--drop-muted": mix(text, 60),
     "--drop-faint": mix(text, 36),
     "--drop-hover": mix(text, 7),
-    "--drop-line": mix(text, 9),
-    "--drop-line-strong": mix(text, 18),
+    "--drop-line": `var(--look-line, ${mix(text, 9)})`,
+    "--drop-line-strong": `var(--look-line, ${mix(text, 18)})`,
     "--drop-corner": "var(--corner, 9999px)",
     "--drop-corner-field": "min(0.75rem, var(--corner, 9999px))",
     // The rows sit 5px inside the panel, so their corners run along with its own.

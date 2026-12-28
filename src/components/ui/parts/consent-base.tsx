@@ -201,7 +201,7 @@ export function ConsentBase({
             {...dress(
               { ...looks, className, style },
               edged,
-              "rounded-[min(1rem,var(--btn-corner))] p-4 text-start text-sm [--fill:var(--btn-float)]",
+              "rounded-(--btn-round) p-4 text-start text-sm [--fill:var(--btn-float)]",
               inline
                 ? "w-full"
                 : "fixed inset-x-3 bottom-3 z-40 mx-auto max-h-[calc(100dvh-1.5rem)] max-w-3xl overflow-y-auto",

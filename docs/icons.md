@@ -16,7 +16,7 @@ An icon takes the color of the text around it. Give it any class, style or event
 
 | Option | What it does |
 | --- | --- |
-| `variant` | `outline` or `solid`. `duotone` still works, and leaves this package in 0.5.0 |
+| `variant` | `outline` or `solid`. `duotone` still works, and leaves this package in a later version |
 | `size` | In pixels, or with a unit such as `1em`. It starts at 24 |
 | `weight` | `thin`, `light`, `regular` or `bold` lines. Thin suits large icons. Solid icons stay as they are |
 | `strokeWidth` | How thick the lines are, as a number. It wins over `weight` |
@@ -81,7 +81,7 @@ export const FerryIcon = createIcon("Ferry", {
 | `line` | The lines, as the `d` of a path |
 | `solid` | The filled shape, for `solid`. Give the lines, this, or both |
 | `dots` | Small filled parts that go with the lines |
-| `tone` | The quiet fill behind the lines, for `duotone`. It leaves this package in 0.5.0 too |
+| `tone` | The quiet fill behind the lines, for `duotone`. It leaves this package later too |
 | `grid` | How wide and tall the square is it was drawn on. It starts at 24 |
 | `directional` | Whether it points somewhere, and so turns around where people read from the right |
 

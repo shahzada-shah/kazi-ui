@@ -61,7 +61,7 @@ export function Jumbotron({
         "relative w-full min-w-0 px-6 py-(--y)",
         sizes[size],
         middle ? "text-center" : "text-start",
-        variant === "tile" && "rounded-[min(1rem,var(--btn-corner))] bg-(--btn-soft)",
+        variant === "tile" && "rounded-(--btn-round) bg-(--btn-soft)",
       )}
     >
       <div className={cn("flex flex-col gap-4", middle ? "items-center" : "items-start")}>

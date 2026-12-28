@@ -114,7 +114,7 @@ export function StoriesBase({
       onKeyDown={keys}
       {...dress(
         { accent, theme, motion, corners, className, style },
-        "relative isolate w-full max-w-80 min-w-0 overflow-clip rounded-[min(1rem,var(--btn-corner))] bg-black text-start text-sm text-white",
+        "relative isolate w-full max-w-80 min-w-0 overflow-clip rounded-(--btn-round) bg-black text-start text-sm text-white",
       )}
     >
       <div

@@ -63,7 +63,7 @@ export function BottomNavigation({
       <ul role="list" className="mx-auto flex max-w-lg list-none">
         {items.map(({ label: name, href, icon, currentIcon, current, note, onPress }, index) => {
           const shape = cn(
-            "flex h-12 w-full min-w-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-[min(1rem,var(--btn-corner))] text-(--btn-muted) no-underline transition-colors duration-150 hover:text-(--btn-tone) [&_svg]:size-5",
+            "flex h-12 w-full min-w-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-(--btn-round) text-(--btn-muted) no-underline transition-colors duration-150 hover:text-(--btn-tone) [&_svg]:size-5",
             current && "font-medium text-(--btn-tone)",
             current && hideLabels && "bg-(--btn-soft)",
             lineInside,

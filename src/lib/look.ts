@@ -15,15 +15,20 @@ export type Look = {
   corners?: "pill" | "rounded" | "square";
 };
 
+/** Three named looks for a page or a part of it. They need `looks.css`. Without one, it is the look every component starts with. */
+export type LookName = "sheer" | "girder" | "hearth";
+
 /**
  * Turns a look into attributes for any element: `<div {...look({ accent: "violet" })}>`.
  * Everything inside follows, and the closest one wins. The rules are in look.css.
+ * `name` picks a named look, for a page or a part of it: `<main {...look({ name: "hearth" })}>`.
  */
-export function look({ accent, theme, motion, corners }: Look) {
+export function look({ name, accent, theme, motion, corners }: Look & { name?: LookName }) {
   const custom = accent?.startsWith("#") ? deepen(accent as HexColor) : undefined;
   return {
     /** Marks a Kazi UI component, for the styles in the npm package. */
     "data-kazi": "",
+    "data-look": name,
     "data-accent": custom ? "custom" : accent,
     "data-theme": theme,
     "data-motion": motion,

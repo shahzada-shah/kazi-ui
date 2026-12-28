@@ -63,7 +63,7 @@ export function Alert({
         "flex w-full min-w-0 gap-3 p-3 text-start text-sm",
         variant === "outline"
           ? panel
-          : "rounded-[min(1rem,var(--btn-corner))] border border-transparent bg-(--btn-soft)",
+          : "rounded-(--btn-round) border border-transparent bg-(--btn-soft)",
         alone && "items-center",
       )}
     >

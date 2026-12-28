@@ -54,7 +54,7 @@ export function EmptyState({
         { accent, theme, motion, corners, className, style },
         "grid w-full min-w-0 place-content-center justify-items-center text-center",
         sizes[size],
-        variant === "outline" && "rounded-[min(1rem,var(--btn-corner))] border border-dashed border-(--btn-faint)",
+        variant === "outline" && "rounded-(--btn-round) border border-dashed border-(--btn-faint)",
       )}
     >
       {icon && (

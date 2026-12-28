@@ -8,7 +8,7 @@ export type IconCorners = "rounded" | "sharp";
 export type IconFlip = "horizontal" | "vertical" | "both";
 
 export type IconProps = Omit<ComponentProps<"svg">, "children" | "width" | "height" | "rotate" | "strokeWidth"> & {
-  /** Drawn with lines, or filled in. `duotone` still works, and leaves this package in 0.5.0. */
+  /** Drawn with lines, or filled in. `duotone` still works, and leaves this package in a later version. */
   variant?: IconVariant;
   /** How wide and tall it is, in pixels, or with a unit such as `"1em"`. */
   size?: IconSize;

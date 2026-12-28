@@ -85,7 +85,7 @@ export const segment = (variant: ButtonVariant) =>
 
 /** A surface with a border that catches the light. Give it `--fill`, which has to be a color you cannot see through. */
 export const edged =
-  "border border-transparent [background:linear-gradient(var(--fill),var(--fill))_padding-box,var(--btn-edge)_border-box]";
+  "kazi-see border border-transparent [background:var(--edged)]";
 
 /** A line around a surface that is not there until it is asked for. */
 export const outlined = "pointer-events-none absolute -inset-px rounded-[inherit] border border-(--btn-tone)";
@@ -141,14 +141,14 @@ export function buttonColors(themed: boolean, accented: boolean, danger = false)
     "--btn-soft": mix(tone, 8),
     "--btn-soft-hover": mix(tone, 13),
     "--btn-on-soft": mix(tone, 16),
-    "--btn-line": mix(tone, 18),
+    "--btn-line": `var(--look-line, ${mix(tone, 18)})`,
     // A step lighter than the page in the dark, which is how it stands out without a shadow.
     "--btn-float": `color-mix(in srgb, ${panel} 94%, white)`,
     // What holds something: a step down for a field, and a step away for the frame around a panel.
     "--btn-well": `light-dark(color-mix(in srgb, ${panel} 98%, black), color-mix(in srgb, ${panel} 78%, black))`,
     "--btn-shell": `light-dark(color-mix(in srgb, ${panel} 96%, black), color-mix(in srgb, ${panel} 91%, white))`,
     // A border that catches the light: brighter at the top in the dark, and firmer at the foot in the light.
-    "--btn-edge": `linear-gradient(to bottom, light-dark(${mix(tone, 11)}, ${mix(tone, 24)}), light-dark(${mix(tone, 21)}, ${mix(tone, 8)}))`,
+    "--btn-edge": `var(--look-edge, linear-gradient(light-dark(${mix(tone, 11)}, ${mix(tone, 24)}), light-dark(${mix(tone, 21)}, ${mix(tone, 8)})))`,
     "--btn-corner": "var(--corner, 9999px)",
   } as CSSProperties;
 }

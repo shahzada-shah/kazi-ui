@@ -232,7 +232,7 @@ export function VideoBase({
         onPointerLeave={() => now.on && setSeen(false)}
         onKeyDown={keys}
         className={cn(
-          "@container relative overflow-clip has-[video:focus-visible]:outline-1 rounded-[min(1rem,var(--btn-corner))] bg-black",
+          "@container relative overflow-clip has-[video:focus-visible]:outline-1 rounded-(--btn-round) bg-black",
           full && "grid content-center rounded-none",
           !shown && "cursor-none",
         )}

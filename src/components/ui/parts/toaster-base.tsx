@@ -173,7 +173,7 @@ const Words = ({ entry: { title, detail } }: { entry: Entry }) => (
 );
 
 /** The surface of a message. */
-export const toastShape = cn(edged, "rounded-[min(1rem,var(--btn-corner))] [--fill:var(--btn-shell)]");
+export const toastShape = cn(edged, "rounded-(--btn-round) [--fill:var(--btn-shell)]");
 
 /** What a message says: its sign on a small tile, the words, and at most one button. */
 export function ToastFace({

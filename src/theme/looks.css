@@ -1,0 +1,147 @@
+/*
+ * Three named looks. Each restyles every component and changes nothing about how one works.
+ * Import this after the foundation, and name a look on the page or on a part of it:
+ *
+ *   <html data-look="hearth" data-theme="dark">
+ *
+ * Each has light and dark. Without a name, everything looks as it does without this file.
+ * Plain CSS, for any project. The npm package has it as kazi-ui/looks.css.
+ */
+
+/* Sheer: panels like clear glass over a page with a little light in it. */
+[data-look="sheer"],
+[data-look="sheer"] :where([data-theme]) {
+  --background: light-dark(#e9eaec, #0b0b0c);
+  --surface: light-dark(#ffffff, #1d1d20);
+  --raised: light-dark(#dcdde1, #303035);
+  --raised-hover: light-dark(#d0d1d6, #3b3b41);
+  --tile: light-dark(#f1f1f3, #161618);
+  --line: light-dark(rgb(0 0 0 / 0.09), rgb(255 255 255 / 0.1));
+  --line-strong: light-dark(rgb(0 0 0 / 0.18), rgb(255 255 255 / 0.2));
+  --foreground: light-dark(#0c0c0e, #f4f4f5);
+  --muted: light-dark(#4d4d54, #b3b3b8);
+  --subtle: light-dark(#5a5a62, #a2a2a8);
+  --info-surface: light-dark(#dfe0e4, #303035);
+}
+[data-look="sheer"] {
+  --look-see: 58%;
+  --look-blur: blur(22px) saturate(1.3);
+  --look-line: light-dark(rgb(0 0 0 / 0.12), rgb(255 255 255 / 0.15));
+  /* The rim of the glass: bright where the light comes in, gone at the foot. */
+  --look-edge: linear-gradient(
+    to bottom,
+    light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.34)),
+    light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.07)) 45%
+  );
+  --look-round: 1.25rem;
+  --look-ground: color-mix(in srgb, var(--background) 25%, transparent);
+  --look-page:
+    radial-gradient(60rem 38rem at 18% -8%, light-dark(#ffffff, #3a3a40), transparent 70%),
+    radial-gradient(52rem 40rem at 92% 108%, light-dark(#c9cbd1, #2b2b30), transparent 70%);
+}
+
+/* Girder: square corners, full lines and exact type. Nothing is softened. */
+[data-look="girder"],
+[data-look="girder"] :where([data-theme]) {
+  --background: light-dark(#ffffff, #000000);
+  --surface: light-dark(#ffffff, #000000);
+  --raised: light-dark(#e6e6e6, #262626);
+  --raised-hover: light-dark(#d6d6d6, #363636);
+  --tile: light-dark(#f2f2f2, #0f0f0f);
+  --line: light-dark(#000000, #8a8a8a);
+  --line-strong: light-dark(#000000, #ffffff);
+  --foreground: light-dark(#000000, #ffffff);
+  --muted: light-dark(#404040, #bdbdbd);
+  --subtle: light-dark(#4a4a4a, #ababab);
+  --primary-from: light-dark(#000000, #ffffff);
+  --primary-to: light-dark(#000000, #ffffff);
+  --primary-foreground: light-dark(#ffffff, #000000);
+  --info: light-dark(#000000, #ffffff);
+  --info-solid: light-dark(#000000, #ffffff);
+  --info-surface: light-dark(#e6e6e6, #262626);
+}
+[data-look="girder"] {
+  --corner: 0px;
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --look-round: 0px;
+  --look-line: light-dark(#000000, #8a8a8a);
+  /* Behind numbers a line is only a help, so there it stays quiet. */
+  --look-grid: light-dark(rgb(0 0 0 / 0.3), rgb(255 255 255 / 0.34));
+  --look-edge: linear-gradient(light-dark(#000000, #8a8a8a), light-dark(#000000, #8a8a8a));
+  --motion-time: 0.06s;
+  --motion-ease: linear;
+  --press-scale: 1;
+}
+
+[data-look="girder"] button.moves {
+  font-family: var(--font-geist-mono, "Geist Mono"), ui-monospace, monospace;
+  letter-spacing: -0.02em;
+}
+
+/* Hearth: warm paper by day, embers by night, rounder and slower. */
+[data-look="hearth"],
+[data-look="hearth"] :where([data-theme]) {
+  --background: light-dark(#f6f0e7, #191411);
+  --surface: light-dark(#fffaf3, #221b17);
+  --raised: light-dark(#e9dfd1, #382d26);
+  --raised-hover: light-dark(#dfd3c2, #44372f);
+  --tile: light-dark(#efe7db, #1f1815);
+  --line: light-dark(rgb(74 48 28 / 0.12), rgb(255 226 200 / 0.09));
+  --line-strong: light-dark(rgb(74 48 28 / 0.22), rgb(255 226 200 / 0.18));
+  --foreground: light-dark(#1c110b, #f5eadd);
+  --muted: light-dark(#6a5547, #bda998);
+  --subtle: light-dark(#735d4e, #ae9a89);
+  --primary-from: light-dark(#8a4526, #f0b98f);
+  --primary-to: light-dark(#74381d, #e6a878);
+  --primary-foreground: light-dark(#fff8f0, #2a170c);
+  --info: light-dark(#7d3f22, #f0b98f);
+  --info-solid: light-dark(#8a4526, #f0b98f);
+  --info-surface: light-dark(#f1dfcd, #40291c);
+  --success: light-dark(#41682c, #a9cc8a);
+  --success-surface: light-dark(#e4ecd4, #27331c);
+  --warning: light-dark(#865300, #efbd66);
+  --warning-surface: light-dark(#f9e8c4, #3a2a10);
+  --danger: light-dark(#b0301f, #ff9681);
+  --danger-surface: light-dark(#f9dfd6, #45201a);
+}
+[data-look="hearth"] {
+  --look-round: 1.5rem;
+  --look-edge: linear-gradient(
+    light-dark(rgb(74 48 28 / 0.13), rgb(255 226 200 / 0.13)),
+    light-dark(rgb(74 48 28 / 0.13), rgb(255 226 200 / 0.13))
+  );
+  --motion-time: 0.32s;
+  --motion-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --press-scale: 0.96;
+}
+
+/* What has a look paints its own page. A class of yours wins. */
+:where([data-look]) {
+  background: var(--look-page, none) var(--background);
+  color: var(--foreground);
+}
+:where(html[data-look]) {
+  background-attachment: fixed;
+}
+html[data-look] > body {
+  background: none;
+}
+
+/* Someone who asks for less see-through gets solid panels. */
+@media (prefers-reduced-transparency: reduce) {
+  [data-look="sheer"] {
+    --look-see: 100%;
+    --look-blur: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-look] {
+    --press-scale: 1;
+  }
+}

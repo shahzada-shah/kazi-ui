@@ -79,7 +79,7 @@ export function ChatBubble({
         )}
         <div
           className={cn(
-            "min-w-0 max-w-full rounded-[min(1rem,var(--btn-corner))] px-(--x) py-(--y) leading-normal text-pretty wrap-anywhere",
+            "min-w-0 max-w-full rounded-(--btn-round) px-(--x) py-(--y) leading-normal text-pretty wrap-anywhere",
             sent
               ? "bg-(--btn-solid) text-(--btn-on)"
               : variant === "outline"

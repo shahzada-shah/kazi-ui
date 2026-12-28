@@ -71,7 +71,7 @@ export function Card({
       {...props}
       {...dress(
         { accent, theme, motion, corners, className, style },
-        "group/card relative flex w-full min-w-0 flex-col rounded-[min(1rem,var(--btn-corner))] text-start",
+        "group/card relative flex w-full min-w-0 flex-col rounded-(--btn-round) text-start",
         rooms[size],
         variant === "tile" ? "border border-transparent bg-(--fill)" : edged,
         framed && variant === "surface" ? "[--fill:var(--btn-shell)]" : fill,
@@ -84,7 +84,7 @@ export function Card({
           "flex min-w-0 flex-1 flex-col",
           framed &&
             variant === "surface" &&
-            "m-1 mb-0 rounded-[max(0px,calc(min(1rem,var(--btn-corner))-0.3125rem))] border border-(--btn-line) bg-(--btn-panel)",
+            "m-1 mb-0 rounded-[max(0px,calc(var(--btn-round)-0.3125rem))] border border-(--btn-line) bg-(--btn-panel)",
         )}
       >
         {image && (
@@ -109,7 +109,7 @@ export function Card({
                     <a
                       href={href}
                       className={cn(
-                        "text-inherit no-underline after:absolute after:inset-0 after:rounded-[min(1rem,var(--btn-corner))] focus-visible:after:outline-1 focus-visible:after:outline-offset-2 focus-visible:after:outline-solid focus-visible:after:outline-(--btn-muted)",
+                        "text-inherit no-underline after:absolute after:inset-0 after:rounded-(--btn-round) focus-visible:after:outline-1 focus-visible:after:outline-offset-2 focus-visible:after:outline-solid focus-visible:after:outline-(--btn-muted)",
                         line,
                         "focus-visible:outline-none",
                       )}

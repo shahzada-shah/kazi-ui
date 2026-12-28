@@ -131,7 +131,7 @@ export function DeckBase({
     >
       <div className="relative mb-4" style={{ aspectRatio: ratio }}>
         {!card && (
-          <div className="absolute inset-0 grid place-items-center rounded-[min(1rem,var(--btn-corner))] border border-dashed border-(--btn-line) px-6 text-center text-(--btn-muted)">
+          <div className="absolute inset-0 grid place-items-center rounded-(--btn-round) border border-dashed border-(--btn-line) px-6 text-center text-(--btn-muted)">
             {empty}
           </div>
         )}

@@ -83,7 +83,7 @@ export function ChoiceTiles<Mode extends "single" | "multiple" = "single">({
               key={key}
               className={cn(
                 edged,
-                "relative flex min-w-0 flex-col gap-3 rounded-[min(1rem,var(--btn-corner))] p-4 select-none [--fill:var(--btn-panel)]",
+                "relative flex min-w-0 flex-col gap-3 rounded-(--btn-round) p-4 select-none [--fill:var(--btn-panel)]",
                 lineAround,
                 off ? "cursor-default" : "cursor-pointer",
                 item.disabled && !disabled && "opacity-45",

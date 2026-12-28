@@ -220,7 +220,7 @@ export function TabsBase({
                     "gap-0.5 p-[2px]",
                     edged,
                     "[--fill:var(--btn-well)]",
-                    vertical ? "rounded-[min(1rem,var(--btn-corner))]" : "rounded-(--btn-corner)",
+                    vertical ? "rounded-(--btn-round)" : "rounded-(--btn-corner)",
                   )
                 : "gap-1",
           )}

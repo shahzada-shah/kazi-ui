@@ -30,7 +30,7 @@ const corner = {
   6: "rounded-[min(0.375rem,var(--btn-corner))]",
   8: "rounded-[min(0.5rem,var(--btn-corner))]",
   12: "rounded-[min(0.75rem,var(--btn-corner))]",
-  16: "rounded-[min(1rem,var(--btn-corner))]",
+  16: "rounded-(--btn-round)",
 };
 const rooms = { 0: "", 4: "p-1", 8: "p-2", 12: "p-3", 16: "p-4", 24: "p-6" };
 

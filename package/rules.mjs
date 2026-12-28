@@ -22,7 +22,7 @@ const [light] = themes;
 
 // Every variable a component reads is its own, from the foundation, from the look options, or from a shadcn/ui theme.
 const known = new Set([...light.keys(), "popover", "primary", "destructive"]);
-for (const css of [source("theme/theme.css"), source("lib/look.css")])
+for (const css of [source("theme/theme.css"), source("theme/looks.css"), source("lib/look.css")])
   for (const [, name] of css.matchAll(/--([\w-]+)\s*:/g)) known.add(name);
 
 /** Checks files. A variable may be set by any of `others`. */

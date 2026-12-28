@@ -79,7 +79,7 @@ export function Sidebar({
         { accent, theme, motion, corners, className, style },
         "flex w-60 max-w-full min-w-0 flex-col gap-3 text-start",
         sizes[size],
-        variant === "card" && "rounded-[min(1rem,var(--btn-corner))] border border-(--btn-line) bg-(--btn-panel) p-2",
+        variant === "card" && "rounded-(--btn-round) border border-(--btn-line) bg-(--btn-sheet) p-2",
       )}
     >
       {header && <div className="shrink-0">{header}</div>}

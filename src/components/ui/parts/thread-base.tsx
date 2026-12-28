@@ -186,7 +186,7 @@ export function ThreadBase({
       {...dress(
         { ...looks, className, style },
         "w-full min-w-0 text-start text-sm",
-        variant === "card" && "rounded-[min(1rem,var(--btn-corner))] border border-(--btn-line) bg-(--btn-panel) p-4",
+        variant === "card" && "rounded-(--btn-round) border border-(--btn-line) bg-(--btn-sheet) p-4",
       )}
     >
       <div className="flex min-h-8 items-center gap-2">

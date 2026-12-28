@@ -160,7 +160,7 @@ export function KanbanBase({
               data-column={column.id}
               {...more}
               className={cn(
-                "min-w-0 snap-start rounded-[min(1rem,var(--btn-corner))] border border-(--btn-line) bg-(--btn-well) p-1.5",
+                "min-w-0 snap-start rounded-(--btn-round) border border-(--btn-line) bg-(--btn-well) p-1.5",
                 folded ? "w-11 shrink-0" : "min-w-56 flex-1 basis-0",
                 more?.className,
               )}

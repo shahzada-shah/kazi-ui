@@ -135,7 +135,7 @@ export function PanelsBase<Each extends Panel>({
         "flex size-full min-h-0 min-w-0 text-start text-sm",
         vertical && "flex-col",
         variant === "card" &&
-          "overflow-clip rounded-[min(1rem,var(--btn-corner))] border border-(--btn-line) bg-(--btn-panel)",
+          "overflow-clip rounded-(--btn-round) border border-(--btn-line) bg-(--btn-sheet)",
         held !== null && "select-none",
       )}
     >

@@ -121,6 +121,22 @@ dialog[inert]::backdrop {
   --radius-2xl: 0.25rem;
 }
 
+/* The corners of a card or a panel, too large to be a pill, and its color. */
+:where([data-kazi], [style*="--btn-panel"]) {
+  --btn-round: min(var(--look-round, 1rem), var(--corner, 9999px));
+  --btn-sheet: color-mix(in srgb, var(--btn-panel) var(--look-see, 100%), transparent);
+}
+
+/* What an app stands on. */
+.kazi-ground { --ground: var(--look-ground, var(--background, var(--btn-panel))); }
+
+/* A surface filled with `--fill`. A named look may let some of what is behind it through. */
+.kazi-see {
+  --see: color-mix(in srgb, var(--fill) var(--look-see, 100%), transparent);
+  --edged: linear-gradient(var(--see), var(--see)) padding-box, var(--btn-edge) border-box;
+  backdrop-filter: var(--look-blur, none);
+}
+
 @keyframes look-sheen {
   from { background-position: 150% 0; }
   to { background-position: -50% 0; }

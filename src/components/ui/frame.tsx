@@ -68,14 +68,14 @@ export function Frame({
       {...props}
       {...dress(
         { accent, theme, motion, corners, className, style },
-        "w-full min-w-0 rounded-[min(1rem,var(--btn-corner))] p-(--rim) text-start",
+        "w-full min-w-0 rounded-(--btn-round) p-(--rim) text-start",
         edged,
         "[--fill:var(--btn-shell)]",
         rooms[size],
       )}
     >
       {over && <div className={cn(bar, "pb-(--rim)")}>{over}</div>}
-      <div className="grid min-w-0 gap-(--rim) [&>[data-kazi]]:rounded-[max(0px,calc(min(1rem,var(--btn-corner))-var(--rim)))]">
+      <div className="grid min-w-0 gap-(--rim) [&>[data-kazi]]:rounded-[max(0px,calc(var(--btn-round)-var(--rim)))]">
         {children}
       </div>
       {footer && <div className={cn(bar, "pt-(--rim) text-(--btn-muted)")}>{footer}</div>}

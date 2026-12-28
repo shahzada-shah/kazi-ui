@@ -2,6 +2,16 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a new middle number can change how something is used.
 
+## 0.5.0
+
+New:
+
+- Three named looks: Sheer, like clear glass. Girder, with hard edges. Hearth, soft and warm. Import `kazi-ui/looks.css` and put `data-look` on the page, or `look({ name: "hearth" })` on a part of it. Each has light and dark, and without a name nothing changes
+
+Changed:
+
+- `variant="duotone"` and `tone` stay in this version after all. They leave in a later one, and that changelog will say so first
+
 ## 0.4.4
 
 Fixed:

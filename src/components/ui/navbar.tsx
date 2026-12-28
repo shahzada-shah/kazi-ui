@@ -51,9 +51,9 @@ export type NavbarProps = Omit<ComponentProps<"header">, "children"> &
 
 const variants = {
   line: "border-b border-(--btn-line)",
-  card: "rounded-[min(1rem,var(--btn-corner))] border border-(--btn-line) bg-(--btn-panel)",
+  card: "rounded-(--btn-round) border border-(--btn-line) bg-(--btn-sheet)",
   floating:
-    "rounded-[min(1.75rem,var(--btn-corner))] border border-(--btn-line) bg-(--btn-panel) md:mx-auto md:w-fit md:max-w-full",
+    "rounded-[min(1.75rem,var(--btn-corner))] border border-(--btn-line) bg-(--btn-sheet) md:mx-auto md:w-fit md:max-w-full",
   plain: "",
 };
 

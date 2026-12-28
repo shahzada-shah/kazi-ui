@@ -153,7 +153,7 @@ export function PlanBase({
           <thead
             className={cn(
               sticky !== undefined &&
-                "sticky z-1 [&_th]:bg-(--btn-panel) [&_th:last-child]:rounded-se-[min(1rem,var(--btn-corner))]",
+                "sticky z-1 [&_th]:bg-(--btn-panel) [&_th:last-child]:rounded-se-(--btn-round)",
             )}
             style={{ top: sticky }}
           >
@@ -161,7 +161,7 @@ export function PlanBase({
               <th
                 scope="col"
                 className={cn(
-                  "w-[45%] rounded-ss-[min(1rem,var(--btn-corner))] p-5",
+                  "w-[45%] rounded-ss-(--btn-round) p-5",
                   few ? "@md:w-[34%]" : "@2xl:w-[28%]",
                 )}
               >

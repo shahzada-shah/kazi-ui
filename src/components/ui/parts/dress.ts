@@ -20,7 +20,7 @@ export function dress(
 }
 
 /** A panel with a border that catches the light. */
-export const panel = cn(edged, "rounded-[min(1rem,var(--btn-corner))] [--fill:var(--btn-panel)]");
+export const panel = cn(edged, "rounded-(--btn-round) [--fill:var(--btn-panel)]");
 
 /** The colors of the four kinds of news. */
 export const toneText: Record<Tone, string> = {

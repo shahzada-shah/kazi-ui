@@ -40,6 +40,32 @@ It starts light. `data-theme="dark"` turns the page dark, or only the part you p
 
 With Tailwind they are classes too, such as `bg-surface`, `text-muted` and `border-line`. Leave `kazi-ui/theme.css` out, and the components take the colors of your own theme.
 
+## Named looks
+
+A look changes the colors, corners and surfaces of every component at once. Import it after the other styles, and name one.
+
+```css
+@import "kazi-ui/looks.css";
+```
+
+```html
+<html data-look="hearth">
+```
+
+| Look | What it is like |
+| --- | --- |
+| `sheer` | Clear glass over a soft ground |
+| `girder` | Hard edges and strong lines |
+| `hearth` | Soft corners and warm colors |
+
+Each has light and dark. Leave the name out and nothing changes. To dress only a part of the page, use `look`:
+
+```jsx
+import { look } from "kazi-ui";
+
+<section {...look({ name: "sheer" })}>…</section>
+```
+
 ## One component at a time
 
 Every component has the same few options for its look.

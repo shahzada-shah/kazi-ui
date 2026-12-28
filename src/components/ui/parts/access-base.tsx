@@ -161,7 +161,7 @@ export function AccessBase({
       {...dress(
         { ...looks, className, style },
         "@container w-full min-w-0 text-start text-sm",
-        variant === "card" && "rounded-[min(1rem,var(--btn-corner))] border border-(--btn-line) bg-(--btn-panel) p-4",
+        variant === "card" && "rounded-(--btn-round) border border-(--btn-line) bg-(--btn-sheet) p-4",
       )}
     >
       <h3 id={`${id}-title`} className="font-semibold tracking-[-0.005em]">

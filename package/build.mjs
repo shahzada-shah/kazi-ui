@@ -90,7 +90,7 @@ writeFileSync(
   join(STAGE, "index.ts"),
   index(
     components.map((file) => ({ path: join(UI, file), from: `./${file.replace(".tsx", ".js")}` })),
-    'export { look, type Look } from "./look.js";\n',
+    'export { look, type Look, type LookName } from "./look.js";\n',
   ),
 );
 
@@ -129,7 +129,7 @@ emit([join(STAGE, "index.ts"), ...ICONS.map((file) => join(STAGE, basename(file)
 const look = readFileSync(join(SRC, "lib/look.css"), "utf8");
 
 // The foundation, the same files the site is drawn with.
-for (const file of ["variables.css", "theme.css"]) copyFileSync(join(SRC, "theme", file), join(DIST, file));
+for (const file of ["variables.css", "theme.css", "looks.css"]) copyFileSync(join(SRC, "theme", file), join(DIST, file));
 
 // For projects with Tailwind: it finds the classes in the package and makes only those.
 writeFileSync(
