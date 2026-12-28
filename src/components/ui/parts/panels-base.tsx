@@ -134,8 +134,7 @@ export function PanelsBase<Each extends Panel>({
         { accent, theme, motion, corners, className, style },
         "flex size-full min-h-0 min-w-0 text-start text-sm",
         vertical && "flex-col",
-        variant === "card" &&
-          "overflow-clip rounded-(--btn-round) border border-(--btn-line) bg-(--btn-sheet)",
+        variant === "card" && "overflow-clip rounded-(--btn-round) border border-(--btn-line) bg-(--btn-sheet)",
         held !== null && "select-none",
       )}
     >
@@ -182,9 +181,9 @@ export function PanelsBase<Each extends Panel>({
                   <span
                     aria-hidden
                     className={cn(
-                      "pointer-events-none absolute top-1/2 left-1/2 -translate-1/2 rounded-full border border-(--btn-line) bg-(--btn-panel) transition-colors duration-150 group-hover/line:bg-(--btn-solid) group-focus-visible/line:outline-1 group-focus-visible/line:outline-offset-2 group-focus-visible/line:outline-(--btn-muted) group-focus-visible/line:outline-solid",
+                      "pointer-events-none absolute top-1/2 left-1/2 -translate-1/2 rounded-full border border-(--btn-line) bg-(--btn-panel) transition-colors duration-150 group-hover/line:bg-(--btn-live) group-focus-visible/line:outline-1 group-focus-visible/line:outline-offset-2 group-focus-visible/line:outline-(--btn-muted) group-focus-visible/line:outline-solid",
                       vertical ? "h-1.5 w-8" : "h-8 w-1.5",
-                      held === index && "bg-(--btn-solid)",
+                      held === index && "bg-(--btn-live)",
                     )}
                   />
                 </div>

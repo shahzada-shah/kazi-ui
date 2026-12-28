@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type ComponentProps, type ReactNode } from "react";
+import { autofill } from "@/lib/autofill";
 import { useFormReset } from "@/hooks/use-form-reset";
 import { useKept } from "@/hooks/use-kept";
 import { useToday } from "@/hooks/use-today";
@@ -192,12 +193,12 @@ export function WhenField({
           <CalendarIcon />
         </button>
         <input
+          {...autofill(props.autoComplete)}
           aria-label={label ? undefined : "Day and time"}
           {...props}
           ref={input}
           id={base}
           type="text"
-          autoComplete="off"
           spellCheck={false}
           role="combobox"
           aria-haspopup="dialog"

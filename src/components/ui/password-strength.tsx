@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useEffect, useState, type ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
@@ -83,7 +84,7 @@ export function PasswordStrength({
           <span key={index} className="h-1 flex-1 overflow-hidden rounded-full bg-(--btn-on-soft)">
             <span
               className={cn(
-                "block h-full origin-left rounded-full bg-(--btn-solid) rtl:origin-right",
+                "block h-full origin-left rounded-full bg-(--btn-live) rtl:origin-right",
                 !still && "transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
                 index >= steps && "scale-x-0",
               )}
@@ -100,14 +101,16 @@ export function PasswordStrength({
         </span>
       </p>
       {!compact && (
-        <ul className="m-0 mt-1.5 grid list-none gap-1 p-0">
+        <ul ref={onScreen} className="kazi-list m-0 mt-1.5 grid list-none gap-1 p-0">
           {rules.map((rule, index) => (
             <li key={rule.label} className={cn("flex items-center gap-2", !met[index] && "text-(--btn-muted)")}>
               <span
                 aria-hidden
                 className={cn(
                   "grid size-4 place-items-center rounded-full border",
-                  met[index] ? "border-(--btn-solid) bg-(--btn-solid) text-(--btn-on)" : "border-(--btn-faint)",
+                  met[index]
+                    ? "border-(--btn-live-solid) bg-(--btn-live-solid) text-(--btn-live-on)"
+                    : "border-(--btn-faint)",
                 )}
               >
                 {met[index] && <CheckIcon weight="bold" size="0.625rem" />}

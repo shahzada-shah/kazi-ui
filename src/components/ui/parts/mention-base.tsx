@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useLayoutEffect, useRef, useState, type ComponentProps, type KeyboardEvent } from "react";
+import { autofill } from "@/lib/autofill";
 import { cn } from "@/lib/cn";
 import { Field, join, typed, useText } from "./field-parts";
 import type { FieldBaseProps } from "./field-props";
@@ -229,6 +230,7 @@ export function MentionBase({
           })}
         </div>
         <textarea
+          {...autofill(props.autoComplete)}
           {...props}
           ref={join(area, ref)}
           id={field}

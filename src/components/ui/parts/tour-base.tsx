@@ -15,6 +15,7 @@ import { useFloating } from "@/hooks/use-floating";
 import { useKept } from "@/hooks/use-kept";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
+import { shrink, zoomOf } from "@/lib/scale";
 import { Button } from "../button";
 import { useStill } from "./button-parts";
 import { popupShape } from "./popup";
@@ -113,8 +114,10 @@ export function TourBase({
     if (!showing || !dim) return;
     let frame = 0;
     const cut = () => {
-      const box = target()?.getBoundingClientRect();
-      const [wide, high] = [window.innerWidth, window.innerHeight];
+      const scale = shade.current ? zoomOf(shade.current) : 1;
+      const on = target()?.getBoundingClientRect();
+      const box = on && shrink(on, scale);
+      const [wide, high] = [window.innerWidth / scale, window.innerHeight / scale];
       const hole = box ? round(box.left - EDGE, box.top - EDGE, box.right + EDGE, box.bottom + EDGE) : "";
       if (shade.current) shade.current.style.clipPath = `path("M0 0H${wide}V${high}H0Z${hole}")`;
       frame = requestAnimationFrame(cut);

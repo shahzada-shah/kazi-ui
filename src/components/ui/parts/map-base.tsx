@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import {
   useEffect,
   useId,
@@ -321,7 +322,7 @@ export function MapBase({
               <div className="absolute inset-0 bg-[light-dark(black,white)] mix-blend-difference" />
             </div>
           )}
-          <ul role="list" aria-label="Pins" className="m-0 list-none p-0">
+          <ul ref={onScreen} role="list" aria-label="Pins" className="kazi-list m-0 list-none p-0">
             {marks.map((mark) => {
               const [first] = mark.places;
               const group = mark.places.length > 1;
@@ -342,7 +343,7 @@ export function MapBase({
                     onFocus={() => setStop(mark.key)}
                     onClick={() => press(mark)}
                     className={cn(
-                      "relative grid size-7 cursor-pointer place-items-center rounded-full border border-(--btn-panel) bg-(--btn-solid) font-mono text-[0.75rem] font-medium text-(--btn-on) tabular-nums transition-[scale] duration-150 after:absolute after:-inset-2 hover:scale-110 motion-reduce:hover:scale-100 [&_svg]:size-3.5",
+                      "relative grid size-7 cursor-pointer place-items-center rounded-full border border-(--btn-panel) bg-(--btn-live-solid) font-mono text-[0.75rem] font-medium text-(--btn-live-on) tabular-nums transition-[scale] duration-150 after:absolute after:-inset-2 hover:scale-110 motion-reduce:hover:scale-100 [&_svg]:size-3.5",
                       on && "scale-125 motion-reduce:scale-100",
                       line,
                     )}

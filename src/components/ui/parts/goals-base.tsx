@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useId, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { Avatar } from "../avatar";
@@ -79,7 +80,7 @@ export function GoalsBase<Result extends KeyResult = KeyResult>({
   const [open, setOpen] = useState<readonly string[]>(() => defaultOpen ?? objectives.map((each) => each.id));
   return (
     <SettingCard {...props} title={title} name="Goals">
-      <ul className="m-0 list-none p-0">
+      <ul ref={onScreen} className="kazi-list m-0 list-none p-0">
         {objectives.map((objective) => {
           const { results = NOTHING, owner, avatar, due } = objective;
           const opened = open.includes(objective.id);
@@ -124,8 +125,9 @@ export function GoalsBase<Result extends KeyResult = KeyResult>({
               </button>
               <Reveal id={`${id}-${objective.id}`} open={opened} still={still}>
                 <ul
+                  ref={onScreen}
                   aria-label={`Results of ${objective.title}`}
-                  className="m-0 grid list-none gap-4 px-(--in) pt-1 pb-5 ps-[calc(var(--in)+1.625rem)]"
+                  className="kazi-list m-0 grid list-none gap-4 px-(--in) pt-1 pb-5 ps-[calc(var(--in)+1.625rem)]"
                 >
                   {results.map((result) => (
                     <li key={result.id} className="grid gap-2">

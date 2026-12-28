@@ -281,7 +281,7 @@ export function VoiceBase({
                 {levels.map((height, index) => (
                   <span
                     key={index}
-                    className="w-[2px] shrink-0 rounded-full bg-(--btn-tone) transition-[height] duration-100"
+                    className="w-[2px] shrink-0 rounded-full bg-(--btn-live) transition-[height] duration-100"
                     style={{ height: `${Math.max(8, height * 100)}%` }}
                   />
                 ))}

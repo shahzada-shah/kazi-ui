@@ -16,12 +16,13 @@ export function StateMark({ state, labels, className }: { state: RunState; label
       className={cn(
         "grid size-4 shrink-0 place-items-center text-[0.875rem]",
         state === "failed" && "text-(--btn-red)",
+        state === "current" && "text-(--btn-live)",
         state === "waiting" && "text-(--btn-faint)",
         className,
       )}
     >
       {state === "done" ? (
-        <CheckIcon size={14} weight="bold" className="text-(--btn-tone)" />
+        <CheckIcon size={14} weight="bold" className="text-(--btn-green)" />
       ) : state === "current" ? (
         <Spinner />
       ) : (

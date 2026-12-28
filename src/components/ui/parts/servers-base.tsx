@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useId, useState, type ReactNode } from "react";
 import { useKept } from "@/hooks/use-kept";
 import { cn } from "@/lib/cn";
@@ -97,7 +98,7 @@ export function ServersBase<Tool extends ServerTool = ServerTool>({
   const turn = (key: string, on: boolean) => setStopped(on ? stopped.filter((one) => one !== key) : [...stopped, key]);
   return (
     <SettingCard {...props} title={title} name="Tools" end={action} foot={foot?.(stopped)}>
-      <ul className="m-0 list-none p-0">
+      <ul ref={onScreen} className="kazi-list m-0 list-none p-0">
         {servers.map((server) => {
           const { status = "connected", tools = NOTHING } = server;
           const opened = open.includes(server.id);
@@ -173,7 +174,7 @@ export function ServersBase<Tool extends ServerTool = ServerTool>({
                       )}
                     </div>
                   )}
-                  <ul aria-label={`Tools of ${server.name}`} className="m-0 list-none p-0">
+                  <ul ref={onScreen} aria-label={`Tools of ${server.name}`} className="kazi-list m-0 list-none p-0">
                     {tools.map((tool) => (
                       <li
                         key={tool.name}

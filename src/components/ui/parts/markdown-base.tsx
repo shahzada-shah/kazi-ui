@@ -168,7 +168,9 @@ export function MarkdownBase({
                     aria-label={done ? "Done" : "Not done"}
                     className={cn(
                       "absolute start-0 top-[0.28em] grid size-4 place-items-center rounded-[min(0.25rem,var(--btn-corner))] border",
-                      done ? "border-(--btn-solid) bg-(--btn-solid) text-(--btn-on)" : "border-(--btn-faint)",
+                      done
+                        ? "border-(--btn-live-solid) bg-(--btn-live-solid) text-(--btn-live-on)"
+                        : "border-(--btn-faint)",
                     )}
                   >
                     {done && <CheckIcon size="0.75rem" />}

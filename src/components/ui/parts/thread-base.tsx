@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { useKept } from "@/hooks/use-kept";
 import { cn } from "@/lib/cn";
@@ -124,8 +125,13 @@ export function ThreadBase({
   };
   const draw = (items: readonly ThreadComment[], depth: number) => (
     <ul
+      ref={onScreen}
       role="list"
-      className={cn("grid list-none gap-4", depth > 0 && "mt-4", depth === 1 && "border-s border-(--btn-line) ps-4")}
+      className={cn(
+        "kazi-list grid list-none gap-4",
+        depth > 0 && "mt-4",
+        depth === 1 && "border-s border-(--btn-line) ps-4",
+      )}
     >
       {items.map((comment) => (
         <li key={comment.id}>

@@ -22,6 +22,7 @@ import {
   type AutocompleteAria,
 } from "react-aria";
 import { Item, useListState, type ListState, type TreeState } from "react-stately";
+import { autofill } from "@/lib/autofill";
 import { cn } from "@/lib/cn";
 import { isReachable, type DropdownMode, type Row, type Section } from "../dropdown-items";
 import { Box, Icon, iconBox, Matched, Tick, type Check } from "./dropdown-parts";
@@ -488,6 +489,7 @@ function SearchBox({
   const box = boxProps(auto, menu);
   return (
     <input
+      {...autofill()}
       {...box}
       role="combobox"
       aria-controls={box["aria-controls"]}

@@ -18,8 +18,8 @@ export const StepDot = ({ index, state, still = false }: { index: number; state:
     className={cn(
       "grid size-(--dot) shrink-0 place-items-center rounded-(--btn-corner) border font-mono text-[0.875em] tabular-nums transition-colors duration-300",
       {
-        done: "border-(--btn-solid) bg-(--btn-solid) text-(--btn-on)",
-        current: "border-(--btn-tone) bg-(--btn-panel) text-(--btn-tone)",
+        done: "border-(--btn-live-solid) bg-(--btn-live-solid) text-(--btn-live-on)",
+        current: "border-(--btn-live) bg-(--btn-panel) text-(--btn-tone)",
         upcoming: "border-(--btn-line) text-(--btn-muted)",
       }[state],
     )}
@@ -60,7 +60,7 @@ export const StepLine = ({ done, still, vertical }: { done: boolean; still: bool
   >
     <span
       className={cn(
-        "absolute inset-0 bg-(--btn-solid)",
+        "absolute inset-0 bg-(--btn-live)",
         vertical ? "origin-top" : "origin-left rtl:origin-right",
         !still && "transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
       )}

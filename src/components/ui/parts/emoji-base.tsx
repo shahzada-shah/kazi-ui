@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode } from "react";
+import { autofill } from "@/lib/autofill";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
 import { lineInside } from "./button-parts";
@@ -156,6 +157,7 @@ export function EmojiBase({
       <div className="flex items-center gap-2 px-3 pt-3 pb-2">
         <SearchIcon size={16} className="shrink-0 text-(--btn-muted)" />
         <input
+          {...autofill()}
           type="search"
           aria-label={text.search}
           placeholder={text.search}

@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { Badge } from "../badge";
@@ -53,7 +54,7 @@ export function SavesBase<Point extends Checkpoint = Checkpoint>({
   const now = points.find(({ id }) => id === here);
   return (
     <SettingCard {...props} title={title} name="Checkpoints" said={said} end={action}>
-      <ol className="m-0 list-none border-t border-(--btn-line) px-(--in) py-4">
+      <ol ref={onScreen} className="kazi-list m-0 list-none border-t border-(--btn-line) px-(--in) py-4">
         {points.map((point, index) => {
           const on = point.id === here;
           return (
@@ -69,7 +70,7 @@ export function SavesBase<Point extends Checkpoint = Checkpoint>({
                 <span
                   className={cn(
                     "size-2 rounded-full transition-colors duration-200",
-                    on ? "bg-(--btn-tone)" : "border border-(--btn-faint) bg-(--btn-panel)",
+                    on ? "bg-(--btn-live)" : "border border-(--btn-faint) bg-(--btn-panel)",
                   )}
                 />
               </span>

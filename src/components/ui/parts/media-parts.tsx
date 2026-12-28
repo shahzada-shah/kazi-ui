@@ -55,7 +55,7 @@ export function SeekLine({
           style={{ width: `${loaded * 100}%` }}
         />
         <span
-          className={cn("absolute inset-y-0 start-0", plain ? "bg-(--btn-solid)" : "bg-white")}
+          className={cn("absolute inset-y-0 start-0", plain ? "bg-(--btn-live)" : "bg-white")}
           style={{ width: `${part * 100}%` }}
         />
       </span>
@@ -77,7 +77,7 @@ export function SeekLine({
         className={cn(
           "pointer-events-none absolute size-3 -translate-x-1/2 rounded-full rtl:translate-x-1/2 peer-focus-visible:outline-1 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-solid",
           plain
-            ? "border border-(--btn-solid) bg-(--btn-panel) peer-focus-visible:outline-(--btn-muted)"
+            ? "border border-(--btn-live) bg-(--btn-panel) peer-focus-visible:outline-(--btn-muted)"
             : "bg-white peer-focus-visible:outline-white",
         )}
         style={{ insetInlineStart: `${part * 100}%` }}

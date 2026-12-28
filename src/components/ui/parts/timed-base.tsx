@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
@@ -237,7 +238,7 @@ export function TimedBase<Run extends ScheduledRun = ScheduledRun>({
     });
   return (
     <SettingCard {...props} title={title} name="Scheduled runs" said={note?.text} end={action}>
-      <ul className="m-0 list-none p-0">
+      <ul ref={onScreen} className="kazi-list m-0 list-none p-0">
         {runs.map((run) => {
           const { paused, name, next } = run;
           const items = [

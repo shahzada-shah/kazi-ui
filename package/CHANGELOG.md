@@ -2,6 +2,44 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a new middle number can change how something is used.
 
+## 0.6.0
+
+New:
+
+- Control room, a new group: `AnalogValue`, `TrendLine`, `AlarmList`, `EquipmentStatus`, `SetpointField`, `LadderDiagram`, `SequenceChart`, `NetworkMap`, `Procedure`, `SignalRecorder`
+- Electrical, a new group: `SchematicEditor`, `DrawingViewer`, `CircuitDiagram`, `OneLineDiagram`, `Oscilloscope`, `BodePlot`, `PhasorDiagram`, `BreakerPanel`, `Pinout`, `TruthTable`, `ResistorCode`, `EngineeringInput`
+- Blog, a new group: `ArticleHeader`, `PostCard`, `AuthorCard`, `ArticleFigure`, `PullQuote`, `Footnotes`, `GlossaryTerm`, `SeriesNav`, `PostArchive`, `ReadAlong`
+- 27 icons for writing and blogs, such as `FeatherIcon`, `FootnoteIcon` and `ReadingTimeIcon`
+- Games, a new group: `ScoreCard`, `Standings`, `InventoryGrid`, `Hotbar`, `Compass`, `TierTrack`
+- `EffortSlider`: a few named stops, with a line that says what each one means
+- `PriorityPicker`: bars that fill up from low to urgent
+- `FigureBreakdown`: a number that opens to show how it was worked out
+- `StageChart`: which stage something was in, and when it changed
+- `ScoreBreakdown`: a score, and how much each part of it counts
+- `YearScrubber`: a row of lines to slide through years, taller where there is more
+- `CommitGraph`: commits with the lines of their branches beside them
+- `StageLine`: work that goes through stages, and what was sent back
+- `Coverflow`: covers that turn to the front one at a time
+- `Turntable`: a record that turns while something plays, with an arm to move
+- `TicketStub`: a ticket with a stub that comes off once it is used
+- `SearchPreview`: how a page looks in a search, and whether its texts fit
+
+Changed:
+
+- Color says something now. What is live is blue, what is done is green, and six colors tell lines, slices, people and tags apart. Buttons, switches and text stay black and white. An `accent` still takes the place of the main color. For the look from before, set `--live` and `--hue-1` to `--hue-6` to your grays
+- More of it moves: charts and signals draw themselves in, bars and dials rise to their value, power runs along live wires, and lists come in row by row. It waits until people can see it, stops off screen, and holds still for people who prefer less motion or with `motion="none"`
+- Fields ask browsers and password managers not to fill them in, or offer anything under them, until you say what it is for. Give an `Input` an `autoComplete`, such as `email` or `current-password`, and it is filled in as before. `PaymentMethods` and `SignaturePad` have `autofill` for this. If you have a sign-in or checkout form, add these
+- `Badge` has four more tones: `live`, `violet`, `teal` and `pink`
+- `CircuitDiagram` has `live`, for the parts with current in them
+- The groups have a clearer order: what every app needs, then bigger features, then what is made for one field. Some components moved to the group people look for them in. Nothing in your code changes.
+
+Fixed:
+
+- What slides along behind a row, a pop-up or a drawing stays in place when the page around it is drawn larger or smaller with `zoom`
+- A `Button` that is busy keeps its name for screen readers
+- `Bracket` and `TraceWaterfall` scroll sideways with the arrow keys where there is little room
+- Small counts on `Tabs`, the keys of `Kbd` and a `ChatBubble` that was not sent are easier to read
+
 ## 0.5.0
 
 New:

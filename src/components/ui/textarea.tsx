@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useLayoutEffect, useRef, type ComponentProps, type ReactNode } from "react";
+import { autofill } from "@/lib/autofill";
 import { cn } from "@/lib/cn";
 import { useStill } from "./parts/button-parts";
 import { Field, InsideLabel, join, typed, useText } from "./parts/field-parts";
@@ -114,6 +115,7 @@ export function Textarea({
       }}
     >
       <textarea
+        {...autofill(props.autoComplete)}
         {...props}
         ref={join(input, ref)}
         id={name}

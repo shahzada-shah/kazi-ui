@@ -67,7 +67,7 @@ export function StylesBase<Choice extends StyleChoice>({
             aria-hidden
             className={cn(
               "relative block aspect-square w-full overflow-clip rounded-[min(0.625rem,var(--btn-corner))] border bg-(--btn-soft) transition-[border-color] duration-150",
-              on ? "border-(--btn-tone)" : "border-(--btn-line) group-hover/pick:border-(--btn-faint)",
+              on ? "border-(--btn-live)" : "border-(--btn-line) group-hover/pick:border-(--btn-faint)",
             )}
           >
             {item.preview ??
@@ -79,7 +79,7 @@ export function StylesBase<Choice extends StyleChoice>({
                 </span>
               ))}
             {on && (
-              <span className="absolute end-1 bottom-1 grid size-4.5 place-items-center rounded-full bg-(--btn-solid) text-(--btn-on)">
+              <span className="absolute end-1 bottom-1 grid size-4.5 place-items-center rounded-full bg-(--btn-live-solid) text-(--btn-live-on)">
                 <CheckIcon size={12} weight="bold" />
               </span>
             )}

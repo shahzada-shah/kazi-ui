@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
@@ -77,7 +78,11 @@ export function PresenceBase({
           title={label}
           className="w-72 p-3"
           content={
-            <ul role="list" className="mt-1 grid max-h-72 list-none gap-0.5 overflow-y-auto [scrollbar-width:thin]">
+            <ul
+              ref={onScreen}
+              role="list"
+              className="kazi-list mt-1 grid max-h-72 list-none gap-0.5 overflow-y-auto [scrollbar-width:thin]"
+            >
               {people.map((person) => (
                 <Person
                   key={person.id}

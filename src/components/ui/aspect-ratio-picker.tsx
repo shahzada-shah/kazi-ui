@@ -40,7 +40,7 @@ function Outline({ of, on }: { of: string; on: boolean }) {
         strokeWidth="1.5"
         className={cn(
           "transition-colors duration-150",
-          on ? "fill-(--btn-on-soft) stroke-(--btn-tone)" : "fill-none stroke-(--btn-muted)",
+          on ? "fill-(--btn-on-soft) stroke-(--btn-live)" : "fill-none stroke-(--btn-muted)",
         )}
       />
     </svg>
@@ -102,7 +102,7 @@ export function AspectRatioPicker({
       tile={(_, on) =>
         cn(
           "grid min-w-0 justify-items-center gap-1 rounded-[min(0.625rem,var(--btn-corner))] border bg-(--btn-panel) px-1 py-2 transition-colors duration-150",
-          on ? "border-(--btn-tone)" : "border-(--btn-line) text-(--btn-muted)",
+          on ? "border-(--btn-live)" : "border-(--btn-line) text-(--btn-muted)",
           !on && !disabled && "hover:border-(--btn-faint)",
         )
       }

@@ -9,6 +9,7 @@ A one-line text field with a label, a hint and an error.
 - Hints and errors that open without a jump
 - Icons, fixed words before and after, a cross, a count and an eye for passwords
 - A minus and a plus for numbers
+- No browser offers under it, until you say what it is for with autoComplete
 
 ## When to use it
 

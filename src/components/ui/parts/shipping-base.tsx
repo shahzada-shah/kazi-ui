@@ -23,6 +23,8 @@ export type ShippingBaseProps<Option extends ShippingOption = ShippingOption> = 
   SettingCardProps,
   "defaultValue"
 > & {
+  /** Lets the browser fill in what people saved. */
+  autofill?: boolean;
   /** The countries you send to. */
   countries?: readonly { value: string; label: string }[];
   /** Finds what there is for a place. With a promise it waits, and says when that failed. */
@@ -65,6 +67,7 @@ export function ShippingBase<Option extends ShippingOption>({
   defaultOptions,
   onValueChange,
   hidePostcode = false,
+  autofill,
   currency = "USD",
   locale = "en-US",
   labels,
@@ -137,7 +140,7 @@ export function ShippingBase<Option extends ShippingOption>({
             <Input
               {...looks}
               label={say.postcode}
-              autoComplete="postal-code"
+              autoComplete={autofill ? "postal-code" : undefined}
               value={to.postcode}
               onValueChange={(postcode) => change({ postcode })}
               error={wrong === "postcode" ? say.code : undefined}

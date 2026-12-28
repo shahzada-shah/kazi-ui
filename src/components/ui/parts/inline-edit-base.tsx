@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode } from "react";
+import { autofill } from "@/lib/autofill";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
 import { line } from "./button-parts";
@@ -108,6 +109,7 @@ export function InlineEditBase({
     setSaid(`${savedLabel}: ${next || placeholder}`);
   };
   const shared = {
+    ...autofill(),
     "aria-label": label,
     "aria-invalid": Boolean(wrong) || undefined,
     value: draft ?? "",

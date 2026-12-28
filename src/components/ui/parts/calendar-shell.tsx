@@ -2,6 +2,7 @@
 
 import { useId, useRef, type ComponentProps, type CSSProperties, type ReactNode } from "react";
 import { DismissButton, useOverlay } from "react-aria";
+import { autofill } from "@/lib/autofill";
 import { useFloating } from "@/hooks/use-floating";
 import { cn } from "@/lib/cn";
 import { look } from "@/lib/look";
@@ -168,10 +169,10 @@ function Field<Value>({
           <CalendarIcon day={shown} />
         </button>
         <input
+          {...autofill()}
           ref={inputRef}
           id={id ?? own}
           type="text"
-          autoComplete="off"
           spellCheck={false}
           role="combobox"
           aria-haspopup="dialog"

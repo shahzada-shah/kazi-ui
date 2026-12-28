@@ -11,6 +11,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
+import { autofill } from "@/lib/autofill";
 import { useKept } from "@/hooks/use-kept";
 import { cn } from "@/lib/cn";
 import { marksOf, readAmount, showAmount, tidyAmount } from "./amount";
@@ -147,8 +148,8 @@ export function CurrencyBase({
     >
       {!sign && !last && mark}
       <input
+        {...autofill(props.autoComplete)}
         inputMode={marks.places ? "decimal" : "numeric"}
-        autoComplete="off"
         {...props}
         ref={join(input, ref)}
         id={field}

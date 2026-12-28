@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
@@ -94,10 +95,11 @@ export function MeterBase({
               aria-valuemax={full}
               aria-valuenow={Math.min(full, Math.max(0, value))}
               aria-valuetext={text}
+              ref={onScreen}
               className="h-(--thick) overflow-hidden rounded-(--btn-corner) bg-(--btn-soft-hover) rtl:-scale-x-100"
             >
               <span
-                className="block h-full rounded-[inherit] bg-(--btn-solid)"
+                className="kazi-grow-x block h-full rounded-[inherit] bg-(--btn-live)"
                 style={{
                   translate: `${(part - 1) * 100}% 0`,
                   transition: still ? "none" : "translate 600ms cubic-bezier(0.22, 1, 0.36, 1)",

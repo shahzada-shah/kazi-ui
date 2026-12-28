@@ -195,7 +195,7 @@ export function RailBase({
             }}
             className={cn(
               "relative h-12 w-16 shrink-0 cursor-pointer overflow-clip rounded-[min(0.5rem,var(--btn-corner))] border transition-[opacity,border-color] duration-150",
-              index === at ? "border-2 border-(--btn-tone)" : "border-(--btn-line) opacity-60 hover:opacity-100",
+              index === at ? "border-2 border-(--btn-live)" : "border-(--btn-line) opacity-60 hover:opacity-100",
               held === own && "z-1 opacity-100 outline-1 outline-(--btn-tone) outline-dashed",
               lineInside,
             )}

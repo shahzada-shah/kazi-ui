@@ -71,7 +71,7 @@ export function ContextMeter({
               r="6.5"
               pathLength={100}
               className={cn(
-                "stroke-(--btn-tone) [stroke-linecap:round]",
+                "stroke-(--btn-live) [stroke-linecap:round]",
                 !still && "transition-[stroke-dasharray] duration-600 ease-out",
               )}
               strokeDasharray={`${part * 100} 100`}
@@ -96,7 +96,7 @@ export function ContextMeter({
       <div {...meter} className="h-1 overflow-hidden rounded-full bg-(--btn-line)">
         <span
           className={cn(
-            "block h-full rounded-full bg-(--btn-tone)",
+            "block h-full rounded-full bg-(--btn-live)",
             !still && "transition-[width] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)]",
           )}
           style={{ width: `${part * 100}%` }}

@@ -9,6 +9,7 @@ import { Button } from "../button";
 import { fact, lineInside } from "./button-parts";
 import { dress, panel } from "./dress";
 import { CheckIcon } from "./signs";
+import { Sideways } from "./sideways";
 
 export type DecisionCriterion = {
   id: string;
@@ -125,12 +126,7 @@ export function DecisionBase<Option extends DecisionOption = DecisionOption>({
       {...dress({ ...looks, className, style }, panel, "w-full min-w-0 overflow-clip text-start text-sm")}
     >
       <h3 className="px-5 pt-5 pb-3 text-base font-semibold tracking-[-0.01em]">{title}</h3>
-      <div
-        role="region"
-        aria-label="Scores"
-        tabIndex={0}
-        className={cn("overflow-x-auto [contain:inline-size] [scrollbar-width:thin]", lineInside)}
-      >
+      <Sideways label="Scores">
         <table
           className="w-full border-collapse"
           onKeyDown={(event) => {
@@ -254,7 +250,7 @@ export function DecisionBase<Option extends DecisionOption = DecisionOption>({
             )}
           </tbody>
         </table>
-      </div>
+      </Sideways>
       {onDecide && options.length > 0 && (
         <div className="flex min-h-14 flex-wrap items-center gap-2 border-t border-(--btn-line) p-3">
           {done ? (

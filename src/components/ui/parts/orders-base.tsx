@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useId, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { Badge } from "../badge";
@@ -82,7 +83,7 @@ export function OrdersBase({
   return (
     <SettingCard {...props} title={title} name="Orders">
       {over}
-      <ul role="list" className="@container m-0 list-none p-0">
+      <ul ref={onScreen} role="list" className="kazi-list @container m-0 list-none p-0">
         {orders.map((order, index) => {
           const shows = open.includes(order.id);
           const count = order.items.reduce((sum, { quantity }) => sum + quantity, 0);
@@ -135,7 +136,12 @@ export function OrdersBase({
               <Reveal id={`${id}-${index}`} open={shows} still={still}>
                 <div className="grid gap-3 px-(--in) pt-1 pb-4">
                   {order.note && <p className="text-[0.8125rem] text-pretty text-(--btn-muted)">{order.note}</p>}
-                  <ul role="list" aria-label={`${count} in ${order.id}`} className="m-0 grid list-none gap-3 p-0">
+                  <ul
+                    ref={onScreen}
+                    role="list"
+                    aria-label={`${count} in ${order.id}`}
+                    className="kazi-list m-0 grid list-none gap-3 p-0"
+                  >
                     {order.items.map((item, place) => (
                       <li key={place} className="flex min-w-0 items-center gap-3">
                         <Thumb src={item.picture} className="size-10" />

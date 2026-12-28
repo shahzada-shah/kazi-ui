@@ -107,7 +107,7 @@ export function UsageQuota({
         <span
           className={cn(
             "block h-full origin-left rounded-full rtl:origin-right",
-            level === "danger" ? "bg-(--btn-red)" : level === "warning" ? "bg-(--btn-amber)" : "bg-(--btn-tone)",
+            level === "danger" ? "bg-(--btn-red)" : level === "warning" ? "bg-(--btn-amber)" : "bg-(--btn-live)",
             !still && "transition-transform duration-600 ease-[cubic-bezier(0.22,1,0.36,1)]",
           )}
           style={{ transform: `scaleX(${Math.min(1, Math.max(0, part))})` }}

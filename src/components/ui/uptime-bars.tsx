@@ -36,7 +36,7 @@ const NONE: readonly UptimeDay[] = [];
 const said = { up: "No trouble", partial: "Some trouble", down: "Down", unknown: "No data" };
 // The height says it too, so nobody needs the color.
 const bars = {
-  up: "h-full bg-(--btn-solid)",
+  up: "h-full bg-(--btn-green)",
   partial: "h-3/5 bg-(--btn-faint)",
   down: "h-3/10 bg-(--btn-red)",
   unknown: "h-full border border-dashed border-(--btn-line)",

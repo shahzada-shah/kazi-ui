@@ -108,7 +108,7 @@ export function AnchorBase({
           <span
             aria-hidden
             className={cn(
-              "absolute -start-px top-0 w-px bg-(--btn-tone)",
+              "absolute -start-px top-0 w-px bg-(--btn-live)",
               !still && "transition-[translate,height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
             )}
             style={{ height: box.height, translate: `0 ${box.top}px` }}

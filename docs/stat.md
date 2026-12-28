@@ -25,6 +25,7 @@ export function Example() {
       label="Passengers today"
       value="1,284"
       change="+12%"
+      good
       since="since yesterday"
     />
   );

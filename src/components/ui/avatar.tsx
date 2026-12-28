@@ -3,7 +3,7 @@
 import { Children, useState, type ComponentProps, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { look, type Look } from "@/lib/look";
-import { buttonColors, useStill } from "./parts/button-parts";
+import { hueOf, buttonColors, useStill } from "./parts/button-parts";
 
 export type AvatarStatus = "online" | "away" | "busy" | "offline";
 
@@ -37,11 +37,13 @@ export const initials = (name: string) => {
     .toLocaleUpperCase();
 };
 
-/** One of five shades, by the name, so people without a picture do not all look the same. */
+/** One of six colors, by the name, so people without a picture do not all look the same. */
 const shade = (name: string): CSSProperties => {
-  let sum = 7;
-  for (const letter of name) sum = (sum * 31 + letter.codePointAt(0)!) >>> 0;
-  return { backgroundColor: `color-mix(in srgb, var(--btn-tone) ${10 + (sum % 5) * 5}%, var(--btn-panel))` };
+  const color = hueOf(name);
+  return {
+    backgroundColor: `color-mix(in oklab, ${color} 18%, var(--btn-panel))`,
+    color: `color-mix(in oklab, ${color} 82%, var(--btn-text))`,
+  };
 };
 
 export function Avatar({
@@ -99,7 +101,7 @@ export function Avatar({
       {active && (
         <span
           aria-hidden
-          className="absolute -inset-[max(3px,calc(var(--size)*0.09))] animate-pulse rounded-[calc(var(--btn-corner)+max(3px,var(--size)*0.09))] border-[1.5px] border-(--btn-tone) opacity-60 motion-reduce:animate-none"
+          className="absolute -inset-[max(3px,calc(var(--size)*0.09))] animate-pulse rounded-[calc(var(--btn-corner)+max(3px,var(--size)*0.09))] border-[1.5px] border-(--btn-live) opacity-60 motion-reduce:animate-none"
         />
       )}
       <span

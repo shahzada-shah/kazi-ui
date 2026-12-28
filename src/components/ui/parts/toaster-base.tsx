@@ -404,7 +404,7 @@ function Message({
         <span
           key={version}
           aria-hidden
-          className="absolute inset-x-4 bottom-0 h-px origin-left animate-[look-drain_linear_both] bg-(--btn-tone) opacity-35 rtl:origin-right"
+          className="absolute inset-x-4 bottom-0 h-px origin-left animate-[look-drain_linear_both] bg-(--btn-live) opacity-35 rtl:origin-right"
           style={{ animationDuration: `${stay}ms`, animationPlayState: running && !leaving ? "running" : "paused" }}
         />
       )}

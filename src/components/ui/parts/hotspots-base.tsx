@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useState, type ComponentProps, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
@@ -112,9 +113,10 @@ export function HotspotsBase<Spot extends Hotspot = Hotspot>({
           />
           {parts?.under}
           <ol
+            ref={onScreen}
             role="list"
             aria-label={label}
-            className="m-0 list-none p-0"
+            className="kazi-list m-0 list-none p-0"
             onKeyDown={(event) => {
               // Only from a pin. In its panel the arrow keys do what they always do.
               if (!(event.target as HTMLElement).matches("[data-item]") || event.defaultPrevented) return;

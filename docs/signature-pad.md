@@ -54,6 +54,7 @@ Leave the typed name out only when it is not allowed.
 | `style` | `CSSProperties` |  | Styles of your own, on the outer element. |
 | `onValueChange` | `(value: SignatureValue \| null) => void` |  | Runs after each line, and on every letter of a name. Null when it is empty. |
 | `typing` | `boolean` | `true` | Lets people type their name instead. |
+| `autofill` | `boolean` |  | Lets the browser fill in what people saved. |
 | `labels` | `{ clear?: string; undo?: string; type?: string; draw?: string; name?: string }` |  | What the buttons and the field say. |
 | `name` | `string` |  | The name of the value in a form. |
 | `accent` | `"blue" \| "violet" \| "pink" \| "orange" \| "green" \| "teal" \| HexColor` |  | The main color: a named one, or any six-digit hex color. A mid tone is deepened until white text reads on it. |

@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { Avatar } from "../avatar";
@@ -111,7 +112,7 @@ export function FleetBase<Agent extends FleetAgent>({
             {group.name}
             <span className={cn("text-[0.75rem]", fact)}>{group.agents.length}</span>
           </h4>
-          <ul role="list" className="m-0 list-none p-0">
+          <ul ref={onScreen} role="list" className="kazi-list m-0 list-none p-0">
             {group.agents.map((agent) => (
               <li key={agent.id} className={cn(settingRow, "py-3")}>
                 <div className="flex min-w-0 items-start gap-3">

@@ -146,7 +146,7 @@ export function PlayerBase({
           >
             <span
               className={cn(
-                "absolute inset-y-0 start-0 w-(--at) bg-(--btn-solid)",
+                "absolute inset-y-0 start-0 w-(--at) bg-(--btn-live)",
                 !still && "transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
               )}
             />
@@ -158,7 +158,7 @@ export function PlayerBase({
                 aria-hidden
                 className={cn(
                   "absolute top-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-(--btn-panel) transition-colors duration-200 rtl:translate-x-1/2",
-                  index <= step ? "bg-(--btn-solid)" : "bg-(--btn-faint)",
+                  index <= step ? "bg-(--btn-live)" : "bg-(--btn-faint)",
                 )}
                 style={{ insetInlineStart: `${count > 1 ? (index / (count - 1)) * 100 : 100}%` }}
               />
@@ -166,7 +166,7 @@ export function PlayerBase({
           <span
             aria-hidden
             className={cn(
-              "absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-(--btn-panel) bg-(--btn-solid) rtl:translate-x-1/2",
+              "absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-(--btn-panel) bg-(--btn-live) rtl:translate-x-1/2",
               !still && "transition-[inset-inline-start] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
             )}
             style={{ insetInlineStart: "var(--at)" }}

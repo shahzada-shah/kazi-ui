@@ -1,6 +1,8 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import {
+  Fragment,
   useId,
   useMemo,
   useRef,
@@ -13,7 +15,7 @@ import {
 import { useKept } from "@/hooks/use-kept";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
-import { lineInside } from "./button-parts";
+import { hueOf, lineInside } from "./button-parts";
 import { dress, panel } from "./dress";
 import { layOut } from "./graph-layout";
 import { StateMark, type RunState } from "./state-mark";
@@ -218,16 +220,20 @@ export function GraphBase<Node extends WorkflowNode = WorkflowNode>({
                 </defs>
                 <g transform={`translate(${EDGE} ${EDGE})`}>
                   {lines.map(({ edge, path, back }) => (
-                    <path
-                      key={`${edge.from} ${edge.to} ${edge.label ?? ""}`}
-                      d={path}
-                      stroke="var(--btn-faint)"
-                      strokeWidth="1.25"
-                      strokeDasharray={back ? "4 4" : undefined}
-                      markerEnd={`url(#${base}-tip)`}
-                      className="transition-opacity duration-200"
-                      opacity={faded?.(edge.from) || faded?.(edge.to) ? 0.3 : 1}
-                    />
+                    <Fragment key={`${edge.from} ${edge.to} ${edge.label ?? ""}`}>
+                      <path
+                        d={path}
+                        stroke="var(--btn-faint)"
+                        strokeWidth="1.25"
+                        strokeDasharray={back ? "4 4" : undefined}
+                        markerEnd={`url(#${base}-tip)`}
+                        className="transition-opacity duration-200"
+                        opacity={faded?.(edge.from) || faded?.(edge.to) ? 0.3 : 1}
+                      />
+                      {byId(edge.to)?.state === "current" && (
+                        <path d={path} strokeWidth="3" className="kazi-flow stroke-(--btn-live)" />
+                      )}
+                    </Fragment>
                   ))}
                 </g>
               </svg>
@@ -263,7 +269,7 @@ export function GraphBase<Node extends WorkflowNode = WorkflowNode>({
                     onClick={() => setPicked(on ? null : id)}
                     className={cn(
                       "absolute flex cursor-pointer items-center gap-2.5 rounded-[min(0.75rem,var(--btn-corner))] border bg-(--btn-float) px-3 text-start transition-[background-color,border-color,opacity] duration-150 hover:bg-(--btn-soft)",
-                      on ? "border-(--btn-tone)" : "border-(--btn-line)",
+                      on ? "border-(--btn-live)" : "border-(--btn-line)",
                       faded?.(id) && "opacity-40",
                       lineInside,
                     )}
@@ -273,7 +279,9 @@ export function GraphBase<Node extends WorkflowNode = WorkflowNode>({
                     <span className="grid min-w-0">
                       <span className="line-clamp-2 leading-[1.125rem] font-medium">{node.label}</span>
                       {node.kind && (
-                        <span className="truncate font-mono text-[0.75rem] text-(--btn-muted)">{node.kind}</span>
+                        <span className="truncate font-mono text-[0.75rem]" style={{ color: hueOf(node.kind) }}>
+                          {node.kind}
+                        </span>
                       )}
                     </span>
                   </button>
@@ -283,7 +291,11 @@ export function GraphBase<Node extends WorkflowNode = WorkflowNode>({
           </div>
         </div>
       ) : (
-        <ol className="m-0 min-h-0 list-none overflow-y-auto p-1.5 [scrollbar-width:thin]" style={{ maxHeight }}>
+        <ol
+          ref={onScreen}
+          className="kazi-list m-0 min-h-0 list-none overflow-y-auto p-1.5 [scrollbar-width:thin]"
+          style={{ maxHeight }}
+        >
           {order.map((id, index) => {
             const node = byId(id);
             const next = nextOf(id);

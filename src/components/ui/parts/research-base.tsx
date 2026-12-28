@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import {
   Children,
   cloneElement,
@@ -217,7 +218,7 @@ export function ResearchBase<Source extends ResearchSource>({
           onOpen={(open) => setOpened({ ...opened, plan: open })}
           still={still}
         >
-          <ol role="list" className="m-0 grid list-none gap-2 p-0">
+          <ol ref={onScreen} role="list" className="kazi-list m-0 grid list-none gap-2 p-0">
             {plan.map(({ text, state = "done" }, index) => (
               <li key={index} className="flex items-start gap-2.5">
                 <StateMark state={state} className="mt-0.5" />
@@ -259,7 +260,7 @@ export function ResearchBase<Source extends ResearchSource>({
           onOpen={(open) => setOpened({ ...opened, sources: open })}
           still={still}
         >
-          <ol role="list" className="m-0 -mx-2 list-none p-0">
+          <ol ref={onScreen} role="list" className="kazi-list m-0 -mx-2 list-none p-0">
             {sources.map(({ title: name, href, detail }, index) => (
               <li
                 key={index}

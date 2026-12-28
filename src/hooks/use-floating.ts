@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, type RefObject } from "react";
 import { leave, stay } from "./leave";
+import { shrink, zoomOf } from "@/lib/scale";
 
 type Options = {
   /** What it hangs from: an element, or a spot such as where someone right-clicked. */
@@ -35,18 +36,21 @@ export function useFloating(
     let above: boolean | undefined;
 
     function place() {
-      const rect = from();
-      if (!rect || !panel) return;
+      const on = from();
+      if (!on || !panel) return;
+      const scale = zoomOf(panel);
+      const rect = shrink(on, scale);
+      const [wide, high] = [document.documentElement.clientWidth / scale, window.innerHeight / scale];
       const { style } = panel;
       // A phone's keyboard takes room from the bottom.
       const bottom = window.visualViewport
-        ? window.visualViewport.offsetTop + window.visualViewport.height
-        : window.innerHeight;
-      if (rect.bottom < 0 || rect.top > window.innerHeight) return onLost();
+        ? (window.visualViewport.offsetTop + window.visualViewport.height) / scale
+        : high;
+      if (rect.bottom < 0 || rect.top > high) return onLost();
 
       if (prefer === "start" || prefer === "end") {
         const { offsetWidth, offsetHeight } = panel;
-        const room = [rect.left - gap - EDGE, document.documentElement.clientWidth - rect.right - gap - EDGE];
+        const room = [rect.left - gap - EDGE, wide - rect.right - gap - EDGE];
         const wants = Number((prefer === "end") !== (getComputedStyle(panel).direction === "rtl"));
         const right = room[wants] >= offsetWidth || room[wants] >= room[1 - wants] ? wants : 1 - wants;
         panel.dataset.side = "beside";
@@ -68,12 +72,12 @@ export function useFloating(
       style.setProperty("--room", `${Math.max(above ? over : under, 96)}px`);
       panel.dataset.side = above ? "top" : "bottom";
       style.top = above ? "auto" : `${rect.bottom + gap}px`;
-      style.bottom = above ? `${window.innerHeight - rect.top + gap}px` : "auto";
+      style.bottom = above ? `${high - rect.top + gap}px` : "auto";
 
       const { offsetWidth: width } = panel;
       const right = (align === "end") !== (getComputedStyle(panel).direction === "rtl");
       const left = align === "center" ? rect.left + (rect.width - width) / 2 : right ? rect.right - width : rect.left;
-      const start = Math.max(EDGE, Math.min(left, document.documentElement.clientWidth - width - EDGE));
+      const start = Math.max(EDGE, Math.min(left, wide - width - EDGE));
       style.left = `${start}px`;
       // It grows out of the middle of what it hangs from.
       style.transformOrigin = `${Math.min(width, Math.max(0, rect.left + rect.width / 2 - start))}px ${above ? "100%" : "0"}`;

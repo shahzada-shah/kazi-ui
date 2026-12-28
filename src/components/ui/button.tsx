@@ -145,7 +145,16 @@ function Text({
   still: boolean;
   children: ReactNode;
 }) {
-  const other = typeof busy === "string" ? <span className={cn(spins && "animate-pulse")}>{busy}</span> : <Spinner />;
+  const other =
+    typeof busy === "string" ? (
+      <span className={cn(spins && "animate-pulse")}>{busy}</span>
+    ) : (
+      <>
+        <Spinner />
+        {/* The words are out of sight now, and the button still needs its name. */}
+        {busy && <span className="sr-only">{children}</span>}
+      </>
+    );
   // With an icon, that is what spins, and the words stay.
   const gives = Boolean(busy) && (spins || busy !== true);
   return <Stack at={gives ? 1 : 0} still={still} items={spins || busy !== true ? [children, other] : [children]} />;

@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import type { ComponentProps, KeyboardEvent, ReactNode } from "react";
 import { useToday } from "@/hooks/use-today";
 import { cn } from "@/lib/cn";
@@ -79,7 +80,7 @@ export const scales: Record<"week" | "month", RoadmapScale> = {
 
 const NONE: readonly RoadmapItem[] = [];
 const fills = {
-  solid: "bg-(--btn-solid)",
+  solid: "bg-(--btn-live)",
   soft: "border border-(--btn-line) [background:linear-gradient(var(--btn-soft-hover),var(--btn-soft-hover)),var(--btn-panel)]",
   outline: "border border-dashed border-(--btn-faint) bg-(--btn-panel)",
 };
@@ -191,7 +192,7 @@ export function RoadmapBase({
               </span>
             ))}
           </div>
-          <ul role="list" className="col-span-full m-0 grid list-none grid-cols-subgrid p-0">
+          <ul ref={onScreen} role="list" className="kazi-list col-span-full m-0 grid list-none grid-cols-subgrid p-0">
             {items.map((item) => {
               const span = saySpan({ from: item.start, to: item.end }, locale, false);
               const [left, right] = [Math.max(0, at(item.start)), Math.min(100, at(addDays(item.end, 1)))];
@@ -250,7 +251,7 @@ export function RoadmapBase({
                           <span
                             className={cn(
                               "pointer-events-none min-w-0 truncate px-2.5 text-[0.8125rem]",
-                              item.look === "solid" ? "text-(--btn-on)" : "text-(--btn-text)",
+                              item.look === "solid" ? "text-(--btn-live-on)" : "text-(--btn-text)",
                             )}
                           >
                             {item.detail}

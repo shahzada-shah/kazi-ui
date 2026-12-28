@@ -84,8 +84,7 @@ export const segment = (variant: ButtonVariant) =>
 /* ---------- Surfaces ---------- */
 
 /** A surface with a border that catches the light. Give it `--fill`, which has to be a color you cannot see through. */
-export const edged =
-  "kazi-see border border-transparent [background:var(--edged)]";
+export const edged = "kazi-see border border-transparent [background:var(--edged)]";
 
 /** A line around a surface that is not there until it is asked for. */
 export const outlined = "pointer-events-none absolute -inset-px rounded-[inherit] border border-(--btn-tone)";
@@ -117,6 +116,27 @@ export const lineInside =
 
 const mix = (color: string, amount: number) => `color-mix(in srgb, ${color} ${amount}%, transparent)`;
 
+/** Six colors that tell things apart. They say nothing about good or bad. */
+const hueColors = {
+  "--btn-hue-1": "var(--hue-1, light-dark(#0b66d0, #5aa9ff))",
+  "--btn-hue-2": "var(--hue-2, light-dark(#7446e0, #a892ff))",
+  "--btn-hue-3": "var(--hue-3, light-dark(#0b7a70, #3cc9b4))",
+  "--btn-hue-4": "var(--hue-4, light-dark(#c22a76, #f07ab8))",
+  "--btn-hue-5": "var(--hue-5, light-dark(#ad5209, #f0a35e))",
+  "--btn-hue-6": "var(--hue-6, light-dark(#17733f, #62cf8f))",
+};
+const hues = Object.keys(hueColors);
+
+/** The color of the first, second, third thing and so on. After six they start again. */
+export const hue = (index: number) => `var(${hues[index % hues.length]})`;
+
+/** Always the same color for the same name. */
+export const hueOf = (name: string) => {
+  let sum = 7;
+  for (const letter of name) sum = (sum * 31 + letter.codePointAt(0)!) >>> 0;
+  return hue(sum);
+};
+
 /** Its colors, from the theme around it: Kazi UI's, one that follows shadcn/ui, or the browser's own. */
 export function buttonColors(themed: boolean, accented: boolean, danger = false): CSSProperties {
   const text = "var(--foreground, CanvasText)";
@@ -128,6 +148,12 @@ export function buttonColors(themed: boolean, accented: boolean, danger = false)
     "--btn-red": red,
     "--btn-green": "var(--success, light-dark(#17733f, #62cf8f))",
     "--btn-amber": "var(--warning, light-dark(#8f5600, #eeb257))",
+    // What is going on now, and what a chart draws. An accent takes its place.
+    "--btn-live": danger ? red : "var(--tone, var(--live, light-dark(#0b66d0, #5aa9ff)))",
+    "--btn-live-solid": danger ? red : "var(--live-solid, var(--live, light-dark(#0b66d0, #5aa9ff)))",
+    "--btn-live-on": danger ? panel : `var(--live-on, ${panel})`,
+    "--btn-star": "var(--tone, light-dark(#c98a00, #f5c451))",
+    ...hueColors,
     "--btn-panel": panel,
     "--btn-solid": danger
       ? red
@@ -481,12 +507,8 @@ export function Note({
   const panel = useRef<HTMLSpanElement>(null);
   useFloating(panel, showing, {
     onLost,
-    from() {
-      const rect = of.current?.getBoundingClientRect();
-      const width = panel.current?.offsetWidth ?? 0;
-      // Centered on the button.
-      return rect && new DOMRect(rect.left + (rect.width - width) / 2, rect.top, width, rect.height);
-    },
+    align: "center",
+    from: () => of.current?.getBoundingClientRect(),
   });
   return (
     <span

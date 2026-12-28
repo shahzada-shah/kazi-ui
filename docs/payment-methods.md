@@ -81,6 +81,7 @@ It says so.
 | `onMainChange` | `(id: string) => void` |  | Runs when another one is to be used. |
 | `onRemove` | `(id: string) => unknown` |  | Runs when one is taken away. When it gives a promise, the row waits for it. |
 | `onAdd` | `(card: CardDetails) => SavedCard \| void \| Promise<SavedCard \| void>` |  | Runs with a new card. Send it to your payment company and give back what to show. Without it, none can be added. |
+| `autofill` | `boolean` |  | Lets the browser fill in what people saved. |
 | `empty` | `ReactNode` | `"No card yet"` | What it says without a card. |
 | `labels` | `Partial<typeof words>` |  | The words on the small parts. |
 | `accent` | `"blue" \| "violet" \| "pink" \| "orange" \| "green" \| "teal" \| HexColor` |  | The main color: a named one, or any six-digit hex color. A mid tone is deepened until white text reads on it. |

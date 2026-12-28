@@ -12,7 +12,7 @@ import {
 import { useKept } from "@/hooks/use-kept";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
-import { fact, lineInside } from "./button-parts";
+import { hue, fact, lineInside } from "./button-parts";
 import type { MenuItem } from "./menu-parts";
 import { MenuButton } from "./menu-button";
 import { ArrowDownIcon, ArrowRightIcon, ArrowUpIcon, MoreIcon } from "./signs";
@@ -150,7 +150,7 @@ export function KanbanBase({
         onKeyDown={keys}
         className="flex snap-x items-start gap-3 overflow-x-auto overscroll-x-contain pb-2 [contain:inline-size] [scrollbar-width:thin]"
       >
-        {columns.map((column) => {
+        {columns.map((column, place) => {
           const folded = parts?.folded?.includes(column.id);
           const more = parts?.column?.(column, move);
           return (
@@ -167,6 +167,7 @@ export function KanbanBase({
             >
               <div className={cn("flex items-center gap-2", folded ? "flex-col py-1" : "h-9 ps-2.5")}>
                 {parts?.head?.(column)}
+                <span aria-hidden className="size-2 shrink-0 rounded-full" style={{ background: hue(place) }} />
                 <h3
                   id={`${id}-${column.id}`}
                   className={cn("min-w-0 truncate font-medium", folded ? "py-1 [writing-mode:vertical-rl]" : "")}

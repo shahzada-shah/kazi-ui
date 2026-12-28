@@ -1,5 +1,5 @@
 /* Made by a script from the drawings. A change made here is lost the next time it runs. */
-export type IconCategory = "Arrows" | "Interface" | "Files and text" | "People and messages" | "Media and devices" | "Time, places and weather" | "Things" | "Work and code";
+export type IconCategory = "Arrows" | "Interface" | "Files and text" | "People and messages" | "Media and devices" | "Time, places and weather" | "Things" | "Work and code" | "Writing and blogs";
 export type IconMeta = {
   /** What it is called, such as `"Bell"`. */
   name: string;
@@ -366,5 +366,34 @@ export const iconMeta: readonly IconMeta[] = /*#__PURE__*/ [
     ["NodeBranch", "condition if", "decision"],
     ["NodeMerge", "combine flow", "join"],
     ["NodeLoop", "repeat flow again"],
+  ]),
+  /*#__PURE__*/ read("Writing and blogs", [
+    ["FountainPen", "write author ink", "nib"],
+    ["Feather", "write author light", "quill"],
+    ["Typewriter", "write author draft machine"],
+    ["Eraser", "remove rub correct"],
+    ["Signature", "name autograph", "sign"],
+    ["PenLine", "write underline draft"],
+    ["Draft", "unfinished article document"],
+    ["Publish", "post release live article"],
+    ["Series", "parts chapters collection"],
+    ["TableOfContents", "headings index", "outline"],
+    ["Paragraph", "text block", "pilcrow"],
+    ["DropCap", "initial letter text article"],
+    ["Blockquote", "citation text", "pull quote"],
+    ["Footnote", "reference note mark text"],
+    ["Caption", "image text figure description"],
+    ["CoverImage", "featured picture article hero"],
+    ["Embed", "insert code frame media"],
+    ["Glossary", "dictionary terms definitions"],
+    ["ReadingTime", "minutes read article length"],
+    ["WordCount", "length characters text number"],
+    ["SpellCheck", "grammar proofread correct"],
+    ["ReaderMode", "focus article", "reading view"],
+    ["ReadAloud", "listen article audio", "text to speech"],
+    ["Glasses", "read view spectacles"],
+    ["Byline", "name writer article", "author"],
+    ["Permalink", "address page", "article link"],
+    ["BookmarkPlus", "save read later add"],
   ]),
 ].flat();

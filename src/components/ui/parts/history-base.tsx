@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useId, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
@@ -101,7 +102,7 @@ export function HistoryBase<Item extends Chat>({
         className={cn(
           "group/chat relative flex min-w-0 items-center rounded-[min(0.5rem,var(--btn-corner))] transition-colors duration-150",
           now
-            ? "bg-(--btn-soft) font-medium before:absolute before:inset-y-2.5 before:start-0 before:w-0.5 before:rounded-full before:bg-(--btn-tone)"
+            ? "bg-(--btn-soft) font-medium before:absolute before:inset-y-2.5 before:start-0 before:w-0.5 before:rounded-full before:bg-(--btn-live)"
             : "text-(--btn-muted) hover:bg-(--btn-soft) hover:text-(--btn-text)",
         )}
       >
@@ -147,8 +148,9 @@ export function HistoryBase<Item extends Chat>({
               </p>
             )}
             <ul
+              ref={onScreen}
               aria-labelledby={name ? `${id}-${index}` : undefined}
-              className="grid grid-cols-[minmax(0,1fr)] gap-0.5"
+              className="kazi-list grid grid-cols-[minmax(0,1fr)] gap-0.5"
             >
               {items.map(row)}
             </ul>

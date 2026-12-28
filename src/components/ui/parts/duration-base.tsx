@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { autofill } from "@/lib/autofill";
 import { useFormReset } from "@/hooks/use-form-reset";
 import { useKept } from "@/hooks/use-kept";
 import { cn } from "@/lib/cn";
@@ -176,9 +177,9 @@ export function DurationBase({
             : parts.map((unit, at) => (
                 <span key={unit} className={cn("flex items-baseline gap-0.5", fact, "text-[0.95em]")}>
                   <input
+                    {...autofill()}
                     type="text"
                     inputMode="numeric"
-                    autoComplete="off"
                     role="spinbutton"
                     aria-label={label ? `${label}, ${unit}` : unit}
                     aria-valuenow={counts[at]}

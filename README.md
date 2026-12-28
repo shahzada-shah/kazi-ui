@@ -20,8 +20,8 @@ Premium React components with real motion, fine lines and every detail finished.
 
 <table>
 <tr>
-<td align="center" width="25%"><h3>285</h3><sub>components<br>in 19 groups</sub></td>
-<td align="center" width="25%"><h3>333</h3><sub>icons, drawn<br>for this library</sub></td>
+<td align="center" width="25%"><h3>335</h3><sub>components<br>in 23 groups</sub></td>
+<td align="center" width="25%"><h3>360</h3><sub>icons, drawn<br>for this library</sub></td>
 <td align="center" width="25%"><h3>4</h3><sub>looks, each in<br>light and dark</sub></td>
 <td align="center" width="25%"><h3>0</h3><sub>scripts run<br>on install</sub></td>
 </tr>
@@ -49,7 +49,7 @@ Every part of these screens comes from this library.
 
 ## Four looks
 
-The same screen, with one attribute changed. Without a name it stays black, white and gray.
+The same screen, with one attribute changed. Without a name, buttons and text are black and white, and color shows what is live.
 
 ```html
 <html data-look="hearth" data-theme="dark">
@@ -82,24 +82,28 @@ The same screen, with one attribute changed. Without a name it stays black, whit
 | | | |
 | :--- | :--- | ---: |
 | [Actions](docs/README.md#actions) | Buttons, and the menus and bars around them. | 22 |
-| [Forms](docs/README.md#forms) | Fields, pickers and switches. | 40 |
-| [Date and time](docs/README.md#date-and-time) | Calendars, schedules and times of day. | 9 |
-| [Navigation](docs/README.md#navigation) | Sidebars, tabs, menus and links between pages. | 16 |
-| [Overlays](docs/README.md#overlays) | Dialogs, popovers, tooltips and tours. | 9 |
-| [Feedback](docs/README.md#feedback) | Loading, progress, messages and empty pages. | 9 |
-| [Data](docs/README.md#data) | Tables, lists, charts and numbers. | 32 |
-| [Layout](docs/README.md#layout) | Cards, panels, grids and frames for an app. | 14 |
-| [Media](docs/README.md#media) | Images, sound and video. | 17 |
-| [Motion](docs/README.md#motion) | Text and views that move when they change. | 9 |
-| [Touch](docs/README.md#touch) | Swipes, each with a button that does the same. | 2 |
-| [Chat](docs/README.md#chat) | Messages, prompts and what an assistant shows. | 17 |
-| [Pickers](docs/README.md#pickers) | Emoji, icons and seats. | 3 |
-| [Files and polls](docs/README.md#files-and-polls) | Attachments, previews, polls and brackets. | 10 |
-| [Collaboration](docs/README.md#collaboration) | Comments, sharing and who is online. | 3 |
-| [Code](docs/README.md#code) | Source, diffs, logs and JSON. | 6 |
-| [Agents](docs/README.md#agents) | Plans, runs, approvals and costs. | 24 |
-| [Commerce](docs/README.md#commerce) | Prices, carts, invoices and orders. | 13 |
-| [Settings](docs/README.md#settings) | Keys, permissions, webhooks and team pages. | 30 |
+| [Forms](docs/README.md#forms) | Fields, pickers and switches. | 34 |
+| [Pickers](docs/README.md#pickers) | Colors, sizes, emoji, icons and seats. | 8 |
+| [Date and time](docs/README.md#date-and-time) | Calendars, schedules and times of day. | 12 |
+| [Navigation](docs/README.md#navigation) | Sidebars, tabs, menus and links between pages. | 17 |
+| [Overlays](docs/README.md#overlays) | Dialogs, popovers, tooltips and tours. | 10 |
+| [Feedback](docs/README.md#feedback) | Loading, progress, messages and empty pages. | 11 |
+| [Data](docs/README.md#data) | Tables, lists, charts and numbers. | 31 |
+| [Layout](docs/README.md#layout) | Cards, panels, grids and frames for an app. | 18 |
+| [Media](docs/README.md#media) | Images, sound and video. | 21 |
+| [Motion](docs/README.md#motion) | Text and views that move when they change. | 10 |
+| [Touch](docs/README.md#touch) | Swipes, each with a button that does the same. | 3 |
+| [Chat](docs/README.md#chat) | Messages, prompts and what an assistant shows. | 18 |
+| [Agents](docs/README.md#agents) | Plans, runs, approvals and costs. | 31 |
+| [Collaboration](docs/README.md#collaboration) | Comments, sharing, polls and who is online. | 8 |
+| [Files](docs/README.md#files) | Uploads, imports, attachments and previews. | 6 |
+| [Code](docs/README.md#code) | Source, diffs, logs, traces and JSON. | 9 |
+| [Settings](docs/README.md#settings) | Keys, permissions, webhooks and sign-in. | 12 |
+| [Electrical](docs/README.md#electrical) | Circuits, signals, panels and parts for engineers. | 12 |
+| [Control room](docs/README.md#control-room) | Readings, limits, alarms and logic for machines. | 10 |
+| [Blog](docs/README.md#blog) | Headers, quotes, footnotes and lists of articles. | 13 |
+| [Commerce](docs/README.md#commerce) | Prices, carts, invoices and orders. | 11 |
+| [Games](docs/README.md#games) | Scores, brackets, inventories and maps. | 8 |
 
 Each one has [a page](docs/README.md) with a picture, examples and every option.
 

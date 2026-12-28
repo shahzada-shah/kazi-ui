@@ -53,7 +53,7 @@ export function ProgressBase({
   const move = (name: string): CSSProperties => ({
     transition: time ? `${name} ${time}ms ${ease}, background-color 300ms, stroke 300ms` : "none",
   });
-  const fill = state === "failed" ? "bg-(--btn-red)" : "bg-(--btn-solid)";
+  const fill = state === "failed" ? "bg-(--btn-red)" : "bg-(--btn-live)";
   const ended = state !== "running";
 
   const number =
@@ -122,7 +122,7 @@ export function ProgressBase({
               pathLength={1}
               strokeDasharray="1 2"
               strokeLinecap="round"
-              className={state === "failed" ? "stroke-(--btn-red)" : "stroke-(--btn-solid)"}
+              className={state === "failed" ? "stroke-(--btn-red)" : "stroke-(--btn-live)"}
               style={{
                 strokeDashoffset: known ? 1 - part : 0.72,
                 opacity: known && part === 0 ? 0 : 1,

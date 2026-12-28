@@ -160,7 +160,11 @@ export function JsonBase({
                   ) : (
                     <span
                       className={cn(
-                        kind === "string" ? "text-(--btn-text)" : "text-(--btn-tone)",
+                        kind === "string"
+                          ? "text-(--btn-hue-3)"
+                          : kind === "number"
+                            ? "text-(--btn-hue-5)"
+                            : "text-(--btn-hue-2)",
                         (kind === "null" || kind === "boolean") && "italic",
                       )}
                     >

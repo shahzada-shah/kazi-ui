@@ -171,11 +171,7 @@ export function ShellBase({
               {inspector && toggle("inspector")}
             </>
           }
-          className={cn(
-            "kazi-see shrink-0 bg-(--ground)",
-            !inPlace && "sticky top-0 z-20",
-            navbar?.className,
-          )}
+          className={cn("kazi-see shrink-0 bg-(--ground)", !inPlace && "sticky top-0 z-20", navbar?.className)}
         />
         <div className={cn("flex min-w-0 flex-1", inPlace && "min-h-0")}>
           {sidebar && (

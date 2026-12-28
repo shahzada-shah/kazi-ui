@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "@/lib/cn";
 import type { ComponentProps } from "react";
 import type { Look } from "@/lib/look";
 import { dress } from "./parts/dress";
@@ -66,7 +67,7 @@ export function Sparkline({
       {...props}
       {...dress(
         { accent, theme, motion, corners, className, style },
-        "inline-block shrink-0 align-middle text-(--btn-tone)",
+        "inline-block shrink-0 align-middle text-(--btn-live)",
       )}
     >
       <svg
@@ -75,13 +76,15 @@ export function Sparkline({
         height={height}
         viewBox={`0 0 ${width} ${height}`}
         fill="none"
-        className="block max-w-full"
+        className={cn("block max-w-full", !bars && "kazi-draw")}
       >
         {!values.length && <path d={`M0 ${height / 2}H${width}`} stroke="var(--btn-line)" strokeDasharray="3 3" />}
         {bars
           ? values.map((value, index) => (
               <rect
                 key={index}
+                className="kazi-grow-y [transform-box:fill-box]"
+                style={{ ["--step" as string]: index }}
                 x={index * slot + (slot - wide) / 2}
                 y={Math.min(y(value), y(0))}
                 width={wide}

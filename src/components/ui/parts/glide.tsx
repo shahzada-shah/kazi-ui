@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type RefObject } from "react";
 import { cn } from "@/lib/cn";
+import { scaleOf, shrink } from "@/lib/scale";
 
 /**
  * A quiet surface that glides to the thing someone is at, in a box of things marked with `data-glide`.
@@ -39,7 +40,8 @@ export function Glide({
           : !found.matches(":focus-visible")
       )
         return;
-      const [around, at] = [area.getBoundingClientRect(), found.getBoundingClientRect()];
+      const scale = scaleOf(area);
+      const [around, at] = [area, found].map((each) => shrink(each.getBoundingClientRect(), scale));
       // It only glides from one to another. At first it is simply there.
       mark.style.transitionProperty =
         shown && !still ? "translate, width, height, opacity" : still ? "none" : "opacity";

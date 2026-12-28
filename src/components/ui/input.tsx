@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type ComponentProps, type ReactNode } from "react";
+import { autofill } from "@/lib/autofill";
 import { cn } from "@/lib/cn";
 import { fact, useStill } from "./parts/button-parts";
 import { Field, Gone, fieldButton, InsideLabel, join, typed, useText } from "./parts/field-parts";
@@ -131,6 +132,7 @@ export function Input({
           </span>
         )}
         <input
+          {...autofill(props.autoComplete)}
           {...props}
           ref={join(input, ref)}
           id={name}

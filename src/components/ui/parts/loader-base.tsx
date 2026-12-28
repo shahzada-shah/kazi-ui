@@ -97,7 +97,7 @@ export function LoaderBase({
         >
           <span
             className={cn(
-              "absolute inset-y-0 start-0 rounded-full bg-(--btn-tone)",
+              "absolute inset-y-0 start-0 rounded-full bg-(--btn-live)",
               known && !still && "transition-[width] duration-300 ease-out",
             )}
             style={{ width: known ? `${value * 100}%` : "40%", ...(!known && still && { insetInlineStart: "30%" }) }}

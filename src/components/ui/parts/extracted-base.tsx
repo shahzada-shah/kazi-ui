@@ -123,7 +123,7 @@ export function ExtractedBase({
                     className={cn(
                       "absolute cursor-pointer rounded-[0.25rem] border transition-[border-color,background-color] duration-200",
                       on
-                        ? "border-(--btn-tone) bg-[color-mix(in_oklab,var(--btn-tone)_12%,transparent)]"
+                        ? "border-(--btn-live) bg-[color-mix(in_oklab,var(--btn-tone)_12%,transparent)]"
                         : "border-(--btn-faint) hover:border-(--btn-muted)",
                       field.box && !on && "border-dashed",
                     )}

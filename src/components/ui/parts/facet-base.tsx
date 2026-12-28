@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode } from "react";
+import { autofill } from "@/lib/autofill";
 import { useKept } from "@/hooks/use-kept";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
@@ -145,13 +146,14 @@ function Builder({
           }}
         >
           <input
+            {...autofill()}
             data-first=""
             aria-label={`${facet.label ?? facet.key}, ${say.is.toLowerCase()}`}
             value={value}
             onChange={(event) => setValue(event.target.value)}
             className={cn(
               typed,
-              "h-8 flex-1 rounded-[min(0.6875rem,var(--btn-corner))] border! border-(--btn-line)! bg-(--btn-well) px-3 focus:border-(--btn-tone)!",
+              "h-8 flex-1 rounded-[min(0.6875rem,var(--btn-corner))] border! border-(--btn-line)! bg-(--btn-well) px-3 focus:border-(--btn-live)!",
             )}
           />
           <Button {...looks} size="small" type="submit" disabled={!value.trim()}>
@@ -373,7 +375,7 @@ export function FacetBase<Token extends SearchToken>({
             ))}
             <li className={cn("flex-1 px-1", tokens.length ? "min-w-14" : "min-w-32")}>
               <input
-                autoComplete="off"
+                {...autofill(props.autoComplete)}
                 spellCheck={false}
                 {...props}
                 ref={join(input, ref)}

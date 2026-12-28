@@ -144,7 +144,7 @@ export function CarouselBase({
                 <span
                   className={cn(
                     "block h-0.5 rounded-full transition-[width,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                    index === at ? "w-6 bg-(--btn-solid)" : "w-3 bg-(--btn-faint) group-hover/line:bg-(--btn-muted)",
+                    index === at ? "w-6 bg-(--btn-live)" : "w-3 bg-(--btn-faint) group-hover/line:bg-(--btn-muted)",
                   )}
                 />
               </button>

@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import type { ComponentProps } from "react";
 import { useNow } from "@/hooks/use-now";
 import { cn } from "@/lib/cn";
@@ -199,7 +200,7 @@ export function Clock({
         {under && <span className="text-[0.8125rem] text-(--btn-muted)">{under}</span>}
       </div>
       {cities.length > 0 && (
-        <ul role="list" className="m-0 list-none border-t border-(--btn-line) p-0">
+        <ul ref={onScreen} role="list" className="kazi-list m-0 list-none border-t border-(--btn-line) p-0">
           {cities.map((city) => {
             const there = at === null ? null : read(at, city.zone);
             const between = there && here ? there.away - here.away : 0;

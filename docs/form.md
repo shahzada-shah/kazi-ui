@@ -33,7 +33,6 @@ export function Example() {
           <Input
             name="name"
             label="Name"
-            autoComplete="name"
             required
             error={errors.name}
           />
@@ -41,7 +40,6 @@ export function Example() {
             name="email"
             type="email"
             label="Email"
-            autoComplete="email"
             required
             error={errors.email}
           />

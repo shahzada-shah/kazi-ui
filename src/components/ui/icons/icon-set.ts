@@ -7,3 +7,4 @@ export * from "./icons-media";
 export * from "./icons-places";
 export * from "./icons-things";
 export * from "./icons-work";
+export * from "./icons-writing";

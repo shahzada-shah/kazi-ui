@@ -28,7 +28,7 @@ export function Example() {
         type="password"
         label="New password"
         defaultValue="harbor 42"
-        autoComplete="new-password"
+        autoComplete="off"
       />
       <PasswordStrength of="new-password" />
     </div>

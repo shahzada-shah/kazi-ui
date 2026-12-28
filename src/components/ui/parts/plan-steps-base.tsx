@@ -1,5 +1,7 @@
 "use client";
 
+import { autofill } from "@/lib/autofill";
+import { onScreen } from "@/lib/on-screen";
 import { useId, useState, type ReactNode } from "react";
 import { useKept } from "@/hooks/use-kept";
 import { cn } from "@/lib/cn";
@@ -105,6 +107,7 @@ export function StepsBase<Step extends PlanStep>({
     <span className="block py-0.5 leading-snug">
       {writes?.id === step.id ? (
         <input
+          {...autofill()}
           id={`${id}-field`}
           aria-label={`Step ${kept.indexOf(step) + 1}`}
           value={writes.text}
@@ -117,7 +120,7 @@ export function StepsBase<Step extends PlanStep>({
             finish(event.key === "Enter");
             focus(step.id);
           }}
-          className={cn(typed, "w-full border-b border-(--btn-tone) font-medium")}
+          className={cn(typed, "w-full border-b border-(--btn-live) font-medium")}
         />
       ) : done ? (
         <span className="block font-medium text-pretty">{parts?.text?.(step) ?? step.text}</span>
@@ -202,7 +205,7 @@ export function StepsBase<Step extends PlanStep>({
     >
       {parts?.head?.(kept)}
       {done ? (
-        <ol className="m-0 list-none border-t border-(--btn-line) p-0">
+        <ol ref={onScreen} className="kazi-list m-0 list-none border-t border-(--btn-line) p-0">
           {kept.map((step, index) => (
             <li key={step.id} className="flex gap-3 px-(--in) py-2 not-first:border-t not-first:border-(--btn-line)">
               <span aria-hidden className={cn("mt-1 w-[2ch] shrink-0 text-end text-(--btn-muted)", fact)}>
@@ -249,6 +252,7 @@ export function StepsBase<Step extends PlanStep>({
           >
             <PlusIcon aria-hidden className="size-4 shrink-0 text-(--btn-muted)" />
             <input
+              {...autofill()}
               id={`${id}-new`}
               aria-label={say.add}
               placeholder={say.add}

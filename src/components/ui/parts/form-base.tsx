@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useId, useRef, useState, type ComponentProps, type FocusEvent, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
@@ -141,7 +142,7 @@ export function FormBase({
               <p id={`${id}-wrong`} role="alert" className="font-medium">
                 {summary(wrong.length)}
               </p>
-              <ul className="m-0 mt-1 list-none p-0 text-(--btn-muted)">
+              <ul ref={onScreen} className="kazi-list m-0 mt-1 list-none p-0 text-(--btn-muted)">
                 {wrong.map(({ name, label, text }) => (
                   <li key={name}>
                     <button

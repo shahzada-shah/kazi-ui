@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useId, useState, type ReactNode } from "react";
 import { useKept } from "@/hooks/use-kept";
 import { cn } from "@/lib/cn";
@@ -78,7 +79,7 @@ export function WebhooksBase<Delivery extends WebhookDelivery = WebhookDelivery>
   const [open, setOpen] = useState(defaultOpen);
   return (
     <SettingCard {...props} title={title} name="Webhooks" end={action}>
-      <ul className="m-0 list-none p-0">
+      <ul ref={onScreen} className="kazi-list m-0 list-none p-0">
         {endpoints.map((endpoint) => {
           const { url, events = NOTHING, status = "working", deliveries = NOTHING } = endpoint;
           const opened = open.includes(endpoint.id);
@@ -141,7 +142,7 @@ export function WebhooksBase<Delivery extends WebhookDelivery = WebhookDelivery>
                       Nothing was sent yet
                     </p>
                   )}
-                  <ul aria-label={`Sent to ${url}`} className="m-0 list-none p-0">
+                  <ul ref={onScreen} aria-label={`Sent to ${url}`} className="kazi-list m-0 list-none p-0">
                     {deliveries.map((delivery) => {
                       const { code, event, ms, date } = delivery;
                       const face = (

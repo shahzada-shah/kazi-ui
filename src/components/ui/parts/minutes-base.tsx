@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useId, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
@@ -132,7 +133,7 @@ export function MinutesBase<Moment extends MeetingMoment>({
     </section>
   );
   const list = (notes: readonly (string | MeetingNote)[], marks: boolean) => (
-    <ul role="list" className="m-0 grid list-none gap-2 p-0">
+    <ul ref={onScreen} role="list" className="kazi-list m-0 grid list-none gap-2 p-0">
       {notes.map(noteOf).map(({ text, at }, index) => (
         <li
           key={index}
@@ -167,7 +168,7 @@ export function MinutesBase<Moment extends MeetingMoment>({
           {actions.length > 0 &&
             part(
               say.actions,
-              <ul role="list" className="m-0 grid list-none gap-2.5 p-0">
+              <ul ref={onScreen} role="list" className="kazi-list m-0 grid list-none gap-2.5 p-0">
                 {actions.map(({ id: key, text, who, at, done = false }) => (
                   <li key={key} className="flex items-start gap-2.5">
                     <Checkbox
@@ -214,7 +215,7 @@ export function MinutesBase<Moment extends MeetingMoment>({
               "outline-offset-[-2px]",
             )}
           >
-            <ol role="list" className="m-0 list-none p-0">
+            <ol ref={onScreen} role="list" className="kazi-list m-0 list-none p-0">
               {transcript.map((moment, index) => (
                 <li
                   key={moment.id}

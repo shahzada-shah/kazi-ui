@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { useKept } from "@/hooks/use-kept";
 import { cn } from "@/lib/cn";
@@ -171,7 +172,7 @@ export function HelpBase<Article extends HelpArticle = HelpArticle>({
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto px-1.5 pb-1.5 [scrollbar-width:thin]">
               {!asked && first?.(({ id }) => setView(id))}
-              <ul aria-label="Articles" className="m-0 grid list-none p-0">
+              <ul ref={onScreen} aria-label="Articles" className="kazi-list m-0 grid list-none p-0">
                 {found
                   .filter(({ id }) => asked || !apart.includes(id))
                   .map((each) => (

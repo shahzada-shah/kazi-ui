@@ -83,7 +83,7 @@ Name each cross after what it takes off.
 | Name | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `children` | `ReactNode` |  | What it says, in a word or two. |
-| `tone` | `"neutral" \| "success" \| "warning" \| "danger"` | `"neutral"` | What kind of news it is. Neutral has no color, and is right for most. |
+| `tone` | `"neutral" \| "live" \| "violet" \| "teal" \| "pink" \| "success" \| "warning" \| "danger"` | `"neutral"` | What kind of news it is. Neutral has no color. Violet, teal and pink say nothing about good or bad: they tell kinds apart. |
 | `variant` | `"soft" \| "solid" \| "outline" \| "plain"` |  | How much it stands out. Plain is only words, with a dot or an icon. |
 | `size` | `"small" \| "medium" \| "large"` | `"medium"` | How large it is. |
 | `icon` | `ReactNode` |  | A small icon before the words. |

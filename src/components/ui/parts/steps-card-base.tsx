@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useId, useState, type ComponentProps, type ReactNode } from "react";
 import { useKept } from "@/hooks/use-kept";
 import { cn } from "@/lib/cn";
@@ -145,7 +146,7 @@ export function StepsCardBase<Step extends OnboardingStep>({
       >
         <span
           className={cn(
-            "block h-full rounded-full bg-(--btn-solid)",
+            "block h-full rounded-full bg-(--btn-live)",
             !still && "transition-[width] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)]",
           )}
           style={{ width: `${steps.length ? (count / steps.length) * 100 : 0}%` }}
@@ -156,7 +157,7 @@ export function StepsCardBase<Step extends OnboardingStep>({
           {all && finished ? (
             finished
           ) : (
-            <ol className="m-0 grid list-none p-0">
+            <ol ref={onScreen} className="kazi-list m-0 grid list-none p-0">
               {steps.map((step) => {
                 const { id, label, hint, href, locked } = step;
                 const on = checked.includes(id);
@@ -197,7 +198,9 @@ export function StepsCardBase<Step extends OnboardingStep>({
                         onClick={() => mark(id, !on)}
                         className={cn(
                           "relative mt-3 grid size-4.5 shrink-0 cursor-pointer place-items-center rounded-full border transition-colors duration-150 before:absolute before:-inset-2.5 disabled:cursor-default",
-                          on ? "border-(--btn-solid) bg-(--btn-solid) text-(--btn-on)" : "border-(--btn-faint)",
+                          on
+                            ? "border-(--btn-live-solid) bg-(--btn-live-solid) text-(--btn-live-on)"
+                            : "border-(--btn-faint)",
                           line,
                         )}
                       >

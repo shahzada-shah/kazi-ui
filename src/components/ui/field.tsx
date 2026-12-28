@@ -1,6 +1,7 @@
 "use client";
 
 import { cloneElement, isValidElement, useId, type ComponentProps, type ReactElement, type ReactNode } from "react";
+import { autofill } from "@/lib/autofill";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
 import type { ButtonSize } from "./parts/button-props";
@@ -130,7 +131,11 @@ export function Field({
       {typeof children === "function"
         ? children(control)
         : isValidElement(children) && !group
-          ? cloneElement(children, control)
+          ? cloneElement(children, {
+              ...(/^(input|textarea)$/.test(String(children.type)) &&
+                autofill((children.props as ComponentProps<"input">).autoComplete)),
+              ...control,
+            })
           : children}
       <Reveal open={Boolean(said)} still={still}>
         <p

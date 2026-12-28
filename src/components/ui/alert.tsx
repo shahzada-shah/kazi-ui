@@ -61,9 +61,7 @@ export function Alert({
       {...dress(
         { accent, theme, motion, corners, className, style },
         "flex w-full min-w-0 gap-3 p-3 text-start text-sm",
-        variant === "outline"
-          ? panel
-          : "rounded-(--btn-round) border border-transparent bg-(--btn-soft)",
+        variant === "outline" ? panel : "rounded-(--btn-round) border border-transparent bg-(--btn-soft)",
         alone && "items-center",
       )}
     >

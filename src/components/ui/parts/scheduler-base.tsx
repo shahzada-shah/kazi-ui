@@ -45,8 +45,8 @@ export type EventGrip = { props?: ComponentProps<"button">; inside?: ReactNode; 
 
 const NONE: readonly SchedulerEvent[] = [];
 const kinds = {
-  solid: "border-transparent bg-(--btn-solid) text-(--btn-on)",
-  soft: "border-(--btn-line) bg-[color-mix(in_srgb,var(--btn-tone)_9%,var(--btn-panel))]",
+  solid: "border-transparent bg-(--btn-live-solid) text-(--btn-live-on)",
+  soft: "border-[color-mix(in_oklab,var(--btn-live)_30%,var(--btn-panel))] bg-[color-mix(in_oklab,var(--btn-live)_14%,var(--btn-panel))]",
   outline: "border-dashed border-(--btn-faint) bg-(--btn-panel)",
 };
 
@@ -212,7 +212,7 @@ export function SchedulerBase({
                 <span
                   className={cn(
                     "grid h-6 min-w-6 place-items-center rounded-full px-1 font-medium tabular-nums",
-                    each === today ? "bg-(--btn-solid) text-(--btn-on)" : "text-(--btn-text)",
+                    each === today ? "bg-(--btn-live-solid) text-(--btn-live-on)" : "text-(--btn-text)",
                   )}
                 >
                   {Number(each.slice(8))}
@@ -257,11 +257,11 @@ export function SchedulerBase({
                       }}
                     >
                       <span className={cn("block truncate font-medium", !small && "leading-4")}>{event.title}</span>
-                      <span className={cn("block truncate opacity-70", fact, "text-[0.6875rem]")}>
+                      <span className={cn("block truncate", fact, "text-[0.6875rem]")}>
                         {small || lanes > 2 ? begins : short}
                       </span>
                       {!small && to - from >= 75 && event.detail && (
-                        <span className="block truncate opacity-70">{event.detail}</span>
+                        <span className="block truncate">{event.detail}</span>
                       )}
                       {more?.inside}
                     </button>

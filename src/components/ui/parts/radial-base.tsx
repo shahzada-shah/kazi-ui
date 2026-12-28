@@ -17,6 +17,7 @@ import { useFadeAway } from "@/hooks/use-fade-away";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
 import { rove } from "@/lib/rove";
+import { zoomOf } from "@/lib/scale";
 import { Button } from "../button";
 import { edged, lineInside, useStill } from "./button-parts";
 import { MenuRow, useMenuKeys, type MenuItem } from "./menu-parts";
@@ -93,14 +94,16 @@ export function RadialBase<Item extends RadialItem>({
     setAt(null);
     onOpenChange?.(next !== null);
   };
-  const show = (box: DOMRect | undefined, byKey: boolean) => {
+  const show = (from: HTMLElement | null, byKey: boolean) => {
     const edge = FAR + 44;
     const inside = (middle: number, room: number) => Math.max(edge, Math.min(middle, room - edge));
-    if (box)
+    if (from) {
+      const [box, scale] = [from.getBoundingClientRect(), zoomOf(from)];
       setSpot({
-        x: inside(box.left + box.width / 2, window.innerWidth),
-        y: inside(box.top + box.height / 2, window.innerHeight),
+        x: inside((box.left + box.width / 2) / scale, window.innerWidth / scale),
+        y: inside((box.top + box.height / 2) / scale, window.innerHeight / scale),
       });
+    }
     set(layout === "auto" ? (still || byKey ? "list" : "circle") : layout);
   };
   const close = () => {
@@ -112,7 +115,7 @@ export function RadialBase<Item extends RadialItem>({
   usePopup(anchor, list, { open: open === "list", onClose: () => set(null), gap: 6 });
 
   const flip = useRef(() => {});
-  useEffect(() => void (flip.current = () => (open ? close() : show(anchor.current?.getBoundingClientRect(), true))));
+  useEffect(() => void (flip.current = () => (open ? close() : show(anchor.current, true))));
   useEffect(() => {
     if (!shortcut) return;
     const press = (event: globalThis.KeyboardEvent) => {
@@ -191,7 +194,7 @@ export function RadialBase<Item extends RadialItem>({
             trigger.props.onClick?.(event);
             if (event.defaultPrevented) return;
             if (open) set(null);
-            else show(event.currentTarget.getBoundingClientRect(), event.detail === 0);
+            else show(event.currentTarget, event.detail === 0);
           },
         } as object)}
       </span>

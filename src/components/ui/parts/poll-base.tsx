@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useId, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
@@ -88,7 +89,7 @@ export function PollBase<Option extends PollOption>({
       <p id={`${id}-name`} className="font-medium text-pretty">
         {question}
       </p>
-      <ul className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-2">
+      <ul ref={onScreen} className="kazi-list mt-3 grid grid-cols-[minmax(0,1fr)] gap-2">
         {list.map((option) => {
           const own = option.value === picked;
           const part = total ? count(option) / total : 0;
@@ -100,7 +101,9 @@ export function PollBase<Option extends PollOption>({
                   aria-hidden
                   className={cn(
                     "absolute inset-y-0 start-0",
-                    own ? "bg-(--btn-soft-hover)" : "bg-(--btn-soft)",
+                    own
+                      ? "bg-[color-mix(in_oklab,var(--btn-live)_24%,transparent)]"
+                      : "bg-[color-mix(in_oklab,var(--btn-live)_10%,transparent)]",
                     !still && "transition-[width] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] starting:w-0!",
                   )}
                   style={{ width: share }}
@@ -122,7 +125,7 @@ export function PollBase<Option extends PollOption>({
           );
           const shape = cn(
             "relative flex min-h-10 w-full items-center gap-2 overflow-clip rounded-[min(0.625rem,var(--btn-corner))] border px-3 text-start",
-            own ? "border-(--btn-tone)" : "border-(--btn-line)",
+            own ? "border-(--btn-live)" : "border-(--btn-line)",
           );
           return (
             <li key={option.value}>

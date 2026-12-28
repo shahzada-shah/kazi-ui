@@ -200,7 +200,7 @@ export function ReferencesBase({
         onDrop={drop}
         className={cn(
           "relative flex min-h-12 items-center justify-center gap-2 rounded-[min(0.75rem,var(--btn-corner))] border border-dashed px-4 font-medium transition-colors duration-150 has-focus-visible:outline-1 has-focus-visible:outline-offset-1 has-focus-visible:outline-(--btn-muted) has-focus-visible:outline-solid",
-          over ? "border-(--btn-tone) bg-(--btn-soft)" : "border-(--btn-faint)",
+          over ? "border-(--btn-live) bg-(--btn-soft)" : "border-(--btn-faint)",
           room > 0 && !disabled ? "cursor-pointer hover:bg-(--btn-soft)" : "cursor-default text-(--btn-muted)",
         )}
       >

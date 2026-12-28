@@ -9,6 +9,7 @@ import {
   type PointerEvent,
   type ReactNode,
 } from "react";
+import { autofill } from "@/lib/autofill";
 import { useKept } from "@/hooks/use-kept";
 import { cn } from "@/lib/cn";
 import { pull } from "@/lib/pull";
@@ -158,8 +159,8 @@ export function ScrubBase({
         {handle ?? <GripIcon className="rotate-90" />}
       </span>
       <input
+        {...autofill(props.autoComplete)}
         inputMode="decimal"
-        autoComplete="off"
         {...props}
         ref={join(input, ref)}
         id={field}

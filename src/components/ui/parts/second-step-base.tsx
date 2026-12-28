@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { Button } from "../button";
@@ -90,7 +91,7 @@ export function SecondStepBase({
       said={busy ? "Checking the code" : ""}
     >
       {step === "code" && (
-        <ol className="m-0 grid list-none p-0">
+        <ol ref={onScreen} className="kazi-list m-0 grid list-none p-0">
           <li className={cn(settingRow, "flex flex-wrap items-start gap-x-6 gap-y-4 py-5")}>
             <div className="grid min-w-0 flex-1 basis-52 justify-items-start gap-2">
               <p className="font-medium">1. Scan this with an app for codes</p>
@@ -151,7 +152,10 @@ export function SecondStepBase({
               When you lose your phone, one of them lets you in. Each works once.
             </p>
           </div>
-          <ul className="m-0 grid list-none grid-cols-2 gap-x-6 gap-y-2 rounded-[min(0.75rem,var(--btn-corner))] bg-(--btn-soft) px-4 py-3.5 font-mono text-[0.8125rem] tabular-nums sm:grid-cols-[repeat(auto-fill,minmax(7rem,1fr))]">
+          <ul
+            ref={onScreen}
+            className="kazi-list m-0 grid list-none grid-cols-2 gap-x-6 gap-y-2 rounded-[min(0.75rem,var(--btn-corner))] bg-(--btn-soft) px-4 py-3.5 font-mono text-[0.8125rem] tabular-nums sm:grid-cols-[repeat(auto-fill,minmax(7rem,1fr))]"
+          >
             {backupCodes.map((each) => (
               <li key={each}>{each}</li>
             ))}
@@ -186,7 +190,10 @@ export function SecondStepBase({
           tabIndex={-1}
           className={cn(settingRow, "grid justify-items-center gap-3 py-8 text-center outline-none")}
         >
-          <span aria-hidden className="grid size-9 place-items-center rounded-full bg-(--btn-solid) text-(--btn-on)">
+          <span
+            aria-hidden
+            className="grid size-9 place-items-center rounded-full bg-(--btn-live-solid) text-(--btn-live-on)"
+          >
             <CheckIcon size={16} />
           </span>
           <p role="status">It is on. You need your phone the next time you sign in.</p>

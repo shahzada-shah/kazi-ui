@@ -25,9 +25,19 @@
   --primary-to: #1a1a1e;
   --primary-foreground: #fafafa;
 
-  --info: #35353b;
-  --info-solid: #1a1a1e;
-  --info-surface: #ececee;
+  /* Color says something: what is live now, and which one is which. */
+  --live: #0b66d0;
+  --live-surface: #e3effc;
+  --hue-1: #0b66d0;
+  --hue-2: #7446e0;
+  --hue-3: #0b7a70;
+  --hue-4: #c22a76;
+  --hue-5: #ad5209;
+  --hue-6: #17733f;
+
+  --info: #0b5cbc;
+  --info-solid: #0b66d0;
+  --info-surface: #e3effc;
   --success: #17733f;
   --success-surface: #e0f4e8;
   --warning: #8f5600;
@@ -59,9 +69,18 @@
   --primary-to: #dfdfe2;
   --primary-foreground: #141414;
 
-  --info: #dfdfe2;
-  --info-solid: #ededed;
-  --info-surface: #2a2a2c;
+  --live: #5aa9ff;
+  --live-surface: #11283f;
+  --hue-1: #5aa9ff;
+  --hue-2: #a892ff;
+  --hue-3: #3cc9b4;
+  --hue-4: #f07ab8;
+  --hue-5: #f0a35e;
+  --hue-6: #62cf8f;
+
+  --info: #7dbcff;
+  --info-solid: #5aa9ff;
+  --info-surface: #11283f;
   --success: #62cf8f;
   --success-surface: #12301f;
   --warning: #eeb257;

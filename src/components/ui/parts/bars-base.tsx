@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import type { ComponentProps, ReactNode } from "react";
 import { useInView } from "@/hooks/use-in-view";
 import { cn } from "@/lib/cn";
@@ -104,7 +105,11 @@ export function BarsBase<Item extends BarItem>({
       {list.length === 0 ? (
         <p className="py-4 text-center text-sm text-(--btn-muted)">{empty}</p>
       ) : (
-        <ol aria-label={typeof title === "string" ? title : undefined} className="m-0 grid list-none gap-1 p-0">
+        <ol
+          ref={onScreen}
+          aria-label={typeof title === "string" ? title : undefined}
+          className="kazi-list m-0 grid list-none gap-1 p-0"
+        >
           {list.map((item, index) => {
             const share = full > 0 ? Math.max(0, Math.min(1, item.value / full)) : 0;
             const shape = cn(
@@ -127,7 +132,7 @@ export function BarsBase<Item extends BarItem>({
                   <span
                     aria-hidden
                     className={cn(
-                      "absolute inset-y-0 start-0 rounded-[inherit] bg-(--btn-on-soft)",
+                      "absolute inset-y-0 start-0 rounded-[inherit] bg-[color-mix(in_oklab,var(--btn-live)_22%,transparent)]",
                       !still && "transition-[width] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)]",
                     )}
                     style={{

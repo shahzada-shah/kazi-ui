@@ -17,6 +17,8 @@ export type SignatureBaseProps = FramedProps & {
   onValueChange?: (value: SignatureValue | null) => void;
   /** Lets people type their name instead. */
   typing?: boolean;
+  /** Lets the browser fill in what people saved. */
+  autofill?: boolean;
   /** What the buttons and the field say. */
   labels?: { clear?: string; undo?: string; type?: string; draw?: string; name?: string };
   /** The name of the value in a form. */
@@ -43,6 +45,7 @@ const trace = (points: readonly Point[]) =>
 export function SignatureBase({
   onValueChange,
   typing = true,
+  autofill,
   labels,
   name,
   label = "Signature",
@@ -133,7 +136,7 @@ export function SignatureBase({
             size={given.size}
             aria-label={labels?.name ?? "Your full name"}
             placeholder={labels?.name ?? "Your full name"}
-            autoComplete="name"
+            autoComplete={autofill ? "name" : undefined}
             disabled={disabled}
             value={typed}
             onValueChange={(next) => {

@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
@@ -135,7 +136,10 @@ export function PageHeader({
         tabs.length > 0 &&
         (links ? (
           <nav aria-label="Parts of this page" className="border-b border-(--btn-line)">
-            <ul className="-mb-px flex list-none gap-1 overflow-x-auto overscroll-x-contain p-0 [scrollbar-width:none]">
+            <ul
+              ref={onScreen}
+              className="kazi-list -mb-px flex list-none gap-1 overflow-x-auto overscroll-x-contain p-0 [scrollbar-width:none]"
+            >
               {tabs.map(({ label, value = label, count, href }) => {
                 const on = value === chosen;
                 return (

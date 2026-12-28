@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
@@ -85,6 +86,7 @@ export function GaugeBase({
         aria-valuemax={max}
         aria-valuenow={Math.min(max, Math.max(min, value))}
         aria-valuetext={`${format(value)}${says ? `, ${says}` : ""}`}
+        ref={onScreen}
         className="relative max-w-full"
         style={{ width: across[size] }}
       >
@@ -101,7 +103,7 @@ export function GaugeBase({
             pathLength={1}
             strokeWidth={thick}
             strokeDasharray="1 2"
-            className="stroke-(--btn-solid)"
+            className="kazi-fill stroke-(--btn-live)"
             style={{
               strokeDashoffset: 1 - part,
               opacity: part === 0 ? 0 : 1,

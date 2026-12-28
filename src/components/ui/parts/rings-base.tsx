@@ -4,8 +4,7 @@ import { useRef, type ComponentProps, type ReactNode } from "react";
 import { useInView } from "@/hooks/use-in-view";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
-import { fact, useStill } from "./button-parts";
-import { shades } from "./chart-parts";
+import { hue, fact, useStill } from "./button-parts";
 import { dress } from "./dress";
 
 export type ActivityRing = {
@@ -81,7 +80,7 @@ export function Rings({
                 strokeLinecap="round"
                 strokeDasharray="100 200"
                 strokeDashoffset={seen || still ? 100 - part * 100 : 100}
-                style={{ stroke: "var(--btn-tone)", strokeOpacity: shades[index] }}
+                style={{ stroke: hue(index) }}
                 className={cn(
                   !still && "transition-[stroke-dashoffset] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)]",
                 )}
@@ -153,8 +152,8 @@ export function RingsBase({
               <>
                 <span
                   aria-hidden
-                  className="size-2.5 shrink-0 rounded-full bg-(--btn-tone)"
-                  style={{ opacity: shades[index] }}
+                  className="size-2.5 shrink-0 rounded-full bg-(--btn-live)"
+                  style={{ background: hue(index) }}
                 />
                 <span className="grid min-w-0">
                   <span className="flex items-baseline gap-2">

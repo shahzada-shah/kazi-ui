@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { Badge } from "../badge";
@@ -90,7 +91,7 @@ export function FlagsBase<Flag extends FeatureFlag>({
           />
         </div>
       )}
-      <ul role="list" className="m-0 list-none p-0">
+      <ul ref={onScreen} role="list" className="kazi-list m-0 list-none p-0">
         {shown.map((flag) => {
           const { id, name, description, environments = [], rollout = 100, locked } = flag;
           const on = waits.get(id) ?? Boolean(flag.on);

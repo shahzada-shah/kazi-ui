@@ -1,6 +1,15 @@
 "use client";
 
-import { useId, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode } from "react";
+import { onScreen } from "@/lib/on-screen";
+import {
+  type CSSProperties,
+  useId,
+  useRef,
+  useState,
+  type ComponentProps,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
 import { useToday } from "@/hooks/use-today";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
@@ -17,7 +26,7 @@ import {
   weekday,
   weekStartOf,
 } from "../calendar-dates";
-import { fact, lineInside } from "./button-parts";
+import { hueOf, fact, lineInside } from "./button-parts";
 import { dress, panel } from "./dress";
 
 export type GanttTask = {
@@ -256,7 +265,7 @@ export function GanttBase({
                 />
               ))}
             </div>
-            <ul role="list" className="col-span-full m-0 grid list-none grid-cols-subgrid p-0">
+            <ul ref={onScreen} role="list" className="kazi-list col-span-full m-0 grid list-none grid-cols-subgrid p-0">
               {tasks.map((task, index) => {
                 const last = endOf(task);
                 const [left, right] = [Math.max(0, at(task.start)), Math.min(1, at(addDays(last, 1)))];
@@ -304,20 +313,25 @@ export function GanttBase({
                             aria-hidden
                             onClick={() => onTaskPress?.(task)}
                             className={cn(
-                              "absolute top-1/2 z-1 flex h-6 -translate-y-1/2 items-center rounded-[min(0.375rem,var(--btn-corner))] border border-(--btn-faint) bg-(--btn-panel)",
+                              "absolute top-1/2 z-1 flex h-6 -translate-y-1/2 items-center kazi-grow-x rounded-[min(0.375rem,var(--btn-corner))] border border-[color-mix(in_oklab,var(--own)_45%,var(--btn-panel))] bg-(--btn-panel)",
                               onTaskPress && "cursor-pointer",
                               added?.className,
                             )}
-                            style={{
-                              insetInlineStart: `calc(${left * 100}% + 1px)`,
-                              width: `calc(${(right - left) * 100}% - 2px)`,
-                              ...added?.style,
-                            }}
+                            style={
+                              {
+                                insetInlineStart: `calc(${left * 100}% + 1px)`,
+                                width: `calc(${(right - left) * 100}% - 2px)`,
+                                "--own": hueOf(task.id),
+                                ...added?.style,
+                              } as CSSProperties
+                            }
                           >
                             <span
                               className={cn(
                                 "absolute inset-y-0 start-0 rounded-[inherit]",
-                                done === undefined ? "w-full bg-(--btn-soft-hover)" : "bg-(--btn-faint)",
+                                done === undefined
+                                  ? "w-full bg-[color-mix(in_oklab,var(--own)_16%,transparent)]"
+                                  : "bg-[color-mix(in_oklab,var(--own)_30%,transparent)]",
                               )}
                               style={done === undefined ? undefined : { width: `${done}%` }}
                             />
@@ -333,7 +347,7 @@ export function GanttBase({
                             aria-hidden
                             onClick={() => onTaskPress?.(task)}
                             className={cn(
-                              "absolute top-1/2 z-1 size-3 -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-[2px] bg-(--btn-solid) rtl:translate-x-1/2",
+                              "absolute top-1/2 z-1 size-3 -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-[2px] bg-(--btn-live) rtl:translate-x-1/2",
                               onTaskPress && "cursor-pointer",
                             )}
                             style={{ insetInlineStart: `${(left + 0.5 / days) * 100}%` }}
@@ -349,10 +363,10 @@ export function GanttBase({
               {!hideToday && today >= begin && today <= finish && (
                 <span
                   data-today=""
-                  className="absolute inset-y-0 w-px bg-(--btn-tone)"
+                  className="absolute inset-y-0 w-px bg-(--btn-live)"
                   style={{ insetInlineStart: `${(at(today) + 0.5 / days) * 100}%` }}
                 >
-                  <span className="absolute -start-[2.5px] top-0 size-1.5 rounded-full bg-(--btn-tone)" />
+                  <span className="absolute -start-[2.5px] top-0 size-1.5 rounded-full bg-(--btn-live)" />
                 </span>
               )}
               {cursor && (

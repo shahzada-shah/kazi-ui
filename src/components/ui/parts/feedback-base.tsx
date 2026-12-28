@@ -98,7 +98,7 @@ export function FeedbackBase({
     >
       {sent ? (
         <div ref={done} tabIndex={-1} role="status" className="flex gap-3 outline-none">
-          <span className="grid size-8 shrink-0 place-items-center rounded-(--btn-corner) bg-(--btn-solid) text-(--btn-on)">
+          <span className="grid size-8 shrink-0 place-items-center rounded-(--btn-corner) bg-(--btn-live-solid) text-(--btn-live-on)">
             <CheckIcon size={16} weight="bold" />
           </span>
           <div>

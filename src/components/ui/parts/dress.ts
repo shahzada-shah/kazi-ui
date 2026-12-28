@@ -24,7 +24,7 @@ export const panel = cn(edged, "rounded-(--btn-round) [--fill:var(--btn-panel)]"
 
 /** The colors of the four kinds of news. */
 export const toneText: Record<Tone, string> = {
-  info: "text-(--btn-tone)",
+  info: "text-(--btn-live)",
   success: "text-(--btn-green)",
   warning: "text-(--btn-amber)",
   danger: "text-(--btn-red)",

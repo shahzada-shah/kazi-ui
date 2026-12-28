@@ -10,8 +10,8 @@ export type BadgeProps = ComponentProps<"span"> &
   Look & {
     /** What it says, in a word or two. */
     children?: ReactNode;
-    /** What kind of news it is. Neutral has no color, and is right for most. */
-    tone?: "neutral" | "success" | "warning" | "danger";
+    /** What kind of news it is. Neutral has no color. Violet, teal and pink say nothing about good or bad: they tell kinds apart. */
+    tone?: "neutral" | "live" | "violet" | "teal" | "pink" | "success" | "warning" | "danger";
     /** How much it stands out. Plain is only words, with a dot or an icon. */
     variant?: "soft" | "solid" | "outline" | "plain";
     /** How large it is. */
@@ -62,6 +62,10 @@ const tones: Record<NonNullable<BadgeProps["tone"]>, CSSProperties> = {
     "--badge-solid": "var(--btn-solid)",
     "--badge-on": "var(--btn-on)",
   } as CSSProperties,
+  live: colored("live", "var(--btn-live)"),
+  violet: colored("violet", "var(--btn-hue-2)"),
+  teal: colored("teal", "var(--btn-hue-3)"),
+  pink: colored("pink", "var(--btn-hue-4)"),
   success: colored("success", "var(--btn-green)"),
   warning: colored("warning", "var(--btn-amber)"),
   danger: colored("danger", "var(--btn-red)"),

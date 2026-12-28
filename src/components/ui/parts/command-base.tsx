@@ -10,6 +10,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
+import { autofill } from "@/lib/autofill";
 import { useKept } from "@/hooks/use-kept";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
@@ -195,6 +196,7 @@ function Search({ id, items, label, placeholder, empty, crumbs, onBack, status, 
       <div className="flex h-12 shrink-0 items-center gap-2.5 border-b border-(--btn-line) px-4">
         {crumbs ?? <SearchIcon className="size-4.5 shrink-0 text-(--btn-muted)" />}
         <input
+          {...autofill()}
           autoFocus
           type="text"
           role="combobox"
@@ -203,7 +205,6 @@ function Search({ id, items, label, placeholder, empty, crumbs, onBack, status, 
           aria-controls={`${id}-list`}
           aria-activedescendant={active ? place(active) : undefined}
           aria-autocomplete="list"
-          autoComplete="off"
           spellCheck={false}
           placeholder={placeholder}
           value={text}

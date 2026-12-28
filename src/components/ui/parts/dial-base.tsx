@@ -188,7 +188,7 @@ export function DialBase({
                   strokeLinecap="round"
                   className={cn(
                     "transition-[stroke] duration-150",
-                    each <= angle(now) + 0.01 ? "stroke-(--btn-tone)" : "stroke-(--btn-faint)",
+                    each <= angle(now) + 0.01 ? "stroke-(--btn-live)" : "stroke-(--btn-faint)",
                   )}
                 />
               );
@@ -200,7 +200,7 @@ export function DialBase({
                 !still && !turning && "transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
               )}
             >
-              <path d="M50 18v8" strokeWidth="3" strokeLinecap="round" className="stroke-(--btn-tone)" />
+              <path d="M50 18v8" strokeWidth="3" strokeLinecap="round" className="stroke-(--btn-live)" />
             </g>
             {around?.(angle, now)}
           </svg>

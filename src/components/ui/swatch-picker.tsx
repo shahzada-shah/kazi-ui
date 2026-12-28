@@ -54,7 +54,7 @@ export function SwatchPicker({
           "grid place-items-center border p-[3px] transition-[border-color] duration-150",
           across[size],
           round ? "rounded-full" : "rounded-[min(0.5rem,var(--btn-corner))]",
-          on ? "border-(--btn-tone)" : "border-transparent",
+          on ? "border-(--btn-live)" : "border-transparent",
           !on && !item.off && "hover:border-(--btn-faint)",
         )
       }

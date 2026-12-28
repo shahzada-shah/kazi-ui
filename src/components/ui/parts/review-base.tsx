@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { useKept } from "@/hooks/use-kept";
 import { cn } from "@/lib/cn";
@@ -104,8 +105,9 @@ export function ReviewBase<Thread extends ReviewThread = ReviewThread>({
       {file && (
         <div className="grid grid-cols-[minmax(0,1fr)] border-t border-(--btn-line) @2xl:grid-cols-[14rem_minmax(0,1fr)]">
           <ul
+            ref={onScreen}
             aria-label="Files"
-            className="m-0 max-h-48 list-none overflow-y-auto p-1.5 [scrollbar-width:thin] @2xl:max-h-none @2xl:border-e @2xl:border-(--btn-line)"
+            className="kazi-list m-0 max-h-48 list-none overflow-y-auto p-1.5 [scrollbar-width:thin] @2xl:max-h-none @2xl:border-e @2xl:border-(--btn-line)"
           >
             {files.map(({ name }) => {
               const on = name === file.name;
@@ -196,7 +198,7 @@ export function ReviewBase<Thread extends ReviewThread = ReviewThread>({
                             writing === name && "opacity-100",
                           )}
                         >
-                          <span className="grid size-5 place-items-center rounded-[min(0.3125rem,var(--btn-corner))] bg-(--btn-solid) text-(--btn-on)">
+                          <span className="grid size-5 place-items-center rounded-[min(0.3125rem,var(--btn-corner))] bg-(--btn-live-solid) text-(--btn-live-on)">
                             <MessagePlusIcon size={12} />
                           </span>
                         </button>

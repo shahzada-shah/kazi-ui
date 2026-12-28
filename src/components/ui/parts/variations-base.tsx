@@ -111,7 +111,7 @@ export function VariationsBase<Item extends Variation>({
               key={item.id}
               className={cn(
                 "min-w-0 overflow-clip rounded-[min(0.75rem,var(--btn-corner))] border bg-(--btn-panel) transition-colors duration-150",
-                on ? "border-(--btn-tone)" : "border-(--btn-line) hover:border-(--btn-faint)",
+                on ? "border-(--btn-live)" : "border-(--btn-line) hover:border-(--btn-faint)",
               )}
             >
               <label className={cn("relative block cursor-pointer", lineAround, "-outline-offset-2")}>

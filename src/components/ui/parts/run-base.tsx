@@ -179,7 +179,7 @@ export function RunBase({
           <span
             className={cn(
               "block h-full origin-left rtl:origin-right",
-              status === "failed" ? "bg-(--btn-red)" : "bg-(--btn-tone)",
+              status === "failed" ? "bg-(--btn-red)" : "bg-(--btn-live)",
               !still && "transition-transform duration-600 ease-[cubic-bezier(0.22,1,0.36,1)]",
             )}
             style={{ transform: `scaleX(${Math.min(1, step / steps)})` }}

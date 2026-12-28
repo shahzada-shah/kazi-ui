@@ -117,7 +117,7 @@ export function TrimBase({
                 <span
                   key={index}
                   className={cn(
-                    "min-w-0 flex-1 rounded-full bg-(--btn-solid) transition-opacity duration-150",
+                    "min-w-0 flex-1 rounded-full bg-(--btn-live) transition-opacity duration-150",
                     (middle < range.from || middle > range.to) && "opacity-20",
                   )}
                   style={{ height: levels.length ? `${Math.max(4, Math.min(1, levels[index]) * 100)}%` : "4px" }}
@@ -127,7 +127,7 @@ export function TrimBase({
           </div>
           <span
             aria-hidden
-            className="pointer-events-none absolute -inset-y-2 border-y border-(--btn-solid)"
+            className="pointer-events-none absolute -inset-y-2 border-y border-(--btn-live)"
             style={{ insetInlineStart: part(range.from), insetInlineEnd: `calc(100% - ${part(range.to)})` }}
           />
           {over}
@@ -144,7 +144,7 @@ export function TrimBase({
               onKeyDown={(event) => keys(event, side)}
               onPointerDown={(event) => drag(event, side)}
               className={cn(
-                "absolute -inset-y-2 z-1 grid w-3 cursor-ew-resize touch-none place-items-center bg-(--btn-solid) outline-none before:absolute before:inset-y-0 before:-inset-x-2 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--btn-muted) focus-visible:outline-solid",
+                "absolute -inset-y-2 z-1 grid w-3 cursor-ew-resize touch-none place-items-center bg-(--btn-live) outline-none before:absolute before:inset-y-0 before:-inset-x-2 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--btn-muted) focus-visible:outline-solid",
                 side === "from"
                   ? "-translate-x-full rounded-s-[min(0.375rem,var(--btn-corner))] rtl:translate-x-full"
                   : "rounded-e-[min(0.375rem,var(--btn-corner))]",

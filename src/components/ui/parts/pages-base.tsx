@@ -208,7 +208,7 @@ export function PagesBase<Page extends FilePage>({
                     inert
                     className={cn(
                       "block w-full overflow-hidden rounded-[min(0.25rem,var(--btn-corner))] border bg-white text-black transition-[border-color] duration-150",
-                      index === at ? "border-(--btn-tone)" : "border-(--btn-line) group-hover:border-(--btn-faint)",
+                      index === at ? "border-(--btn-live)" : "border-(--btn-line) group-hover:border-(--btn-faint)",
                     )}
                     style={{ aspectRatio: ratio }}
                   >

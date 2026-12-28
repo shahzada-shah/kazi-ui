@@ -18,7 +18,7 @@ export const Keys = ({ keys }: { keys: string }) => (
       (key, index) => (
         <span
           key={index}
-          className="grid h-5 min-w-5 place-items-center rounded-[min(0.3125rem,var(--btn-corner))] bg-[color-mix(in_srgb,currentColor_13%,transparent)] px-1"
+          className="grid h-5 min-w-5 place-items-center rounded-[min(0.3125rem,var(--btn-corner))] bg-[color-mix(in_srgb,currentColor_12%,transparent)] px-1"
         >
           {key}
         </span>

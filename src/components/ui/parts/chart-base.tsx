@@ -1,5 +1,7 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
+import { hue } from "./button-parts";
 import {
   useId,
   useState,
@@ -178,7 +180,12 @@ export function ChartBase({
           No numbers yet
         </p>
       ) : lying ? (
-        <div data-plot="" aria-hidden className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2.5">
+        <div
+          ref={onScreen}
+          data-plot=""
+          aria-hidden
+          className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2.5"
+        >
           {labels.map((label, index) => (
             <div key={index} className="contents">
               <span className="max-w-40 truncate text-[0.8125rem] text-(--btn-muted)">{label}</span>
@@ -195,15 +202,16 @@ export function ChartBase({
                       <span className="relative h-full w-full">
                         <span
                           className={cn(
-                            "absolute inset-y-0 min-w-px bg-(--btn-solid)",
+                            "kazi-grow-x absolute inset-y-0 min-w-px bg-(--btn-live)",
                             value < 0
-                              ? "rounded-s-[min(0.25rem,var(--btn-corner))]"
+                              ? "origin-right! rounded-s-[min(0.25rem,var(--btn-corner))]"
                               : "rounded-e-[min(0.25rem,var(--btn-corner))]",
                           )}
                           style={{
                             insetInlineStart: `${from}%`,
                             width: `${to - from}%`,
-                            opacity: shades[each],
+                            background: hue(each),
+                            ["--step" as string]: index,
                             ...fill?.(each),
                           }}
                         />
@@ -260,7 +268,7 @@ export function ChartBase({
                 </span>
               ))}
             </div>
-            <div data-plot="" className="relative" style={{ height }}>
+            <div ref={onScreen} data-plot="" className="relative" style={{ height }}>
               {backdrop !== "lines" && <Field kind={backdrop} id={own} />}
               {marks.map((mark) => (
                 <span
@@ -278,7 +286,7 @@ export function ChartBase({
                   <svg
                     viewBox="0 0 100 100"
                     preserveAspectRatio="none"
-                    className="absolute inset-0 size-full overflow-visible"
+                    className="kazi-draw absolute inset-0 size-full overflow-visible"
                     fill="none"
                   >
                     {series.map(({ name, values }, index) =>
@@ -290,11 +298,11 @@ export function ChartBase({
                           )
                           .join("");
                         return (
-                          <g key={`${name}-${run[0][0]}`} stroke="var(--btn-solid)" opacity={shades[index]}>
+                          <g key={`${name}-${run[0][0]}`} stroke={hue(index)}>
                             {variant === "area" && (
                               <path
                                 d={`${line}V${100 - zero}H${along(run[0][0])}Z`}
-                                fill="var(--btn-solid)"
+                                fill={hue(index)}
                                 fillOpacity={0.1}
                                 stroke="none"
                               />
@@ -323,8 +331,8 @@ export function ChartBase({
                               style={{ left: `${along(index)}%`, bottom: `${at(value)}%` }}
                             >
                               <span
-                                className="block size-full rounded-full bg-(--btn-solid)"
-                                style={{ opacity: shades[each] }}
+                                className="block size-full rounded-full bg-(--btn-live)"
+                                style={{ background: hue(each) }}
                               />
                             </span>
                           ),
@@ -343,8 +351,8 @@ export function ChartBase({
                       >
                         <span className="absolute -start-1 -top-1 size-2 rounded-full bg-(--btn-panel)">
                           <span
-                            className="block size-full rounded-full bg-(--btn-solid)"
-                            style={{ opacity: shades[index] }}
+                            className="block size-full rounded-full bg-(--btn-live)"
+                            style={{ background: hue(index) }}
                           />
                         </span>
                         {showValues && (
@@ -367,7 +375,7 @@ export function ChartBase({
                           className="pointer-events-none absolute z-1 size-0"
                           style={{ left: `${along(index)}%`, bottom: `${at(value)}%` }}
                         >
-                          <span className="absolute -start-1.5 -top-1.5 size-3 rounded-full border-2 border-(--btn-solid) bg-(--btn-panel)" />
+                          <span className="absolute -start-1.5 -top-1.5 size-3 rounded-full border-2 border-(--btn-live) bg-(--btn-panel)" />
                           {now && (
                             <span
                               className={cn(
@@ -398,15 +406,17 @@ export function ChartBase({
                             <span key={name} className="relative h-full max-w-6 min-w-0 flex-1">
                               <span
                                 className={cn(
-                                  "absolute inset-x-0 min-h-px bg-(--btn-solid)",
+                                  "kazi-grow-y absolute inset-x-0 min-h-px bg-(--btn-live)",
                                   value < 0
-                                    ? "rounded-b-[min(0.25rem,var(--btn-corner))]"
+                                    ? "origin-top! rounded-b-[min(0.25rem,var(--btn-corner))]"
                                     : "rounded-t-[min(0.25rem,var(--btn-corner))]",
                                 )}
                                 style={{
                                   bottom: `${from}%`,
                                   height: `${to - from}%`,
-                                  opacity: shades[each],
+                                  background: hue(each),
+                                  ["--step" as string]: index,
+                                  ["--step" as string]: index,
                                   ...fill?.(each),
                                 }}
                               />
@@ -517,20 +527,13 @@ const Field = ({ kind, id }: { kind: "grid" | "dots"; id: string }) => (
 const Swatch = ({ index, lined, style }: { index: number; lined: boolean; style?: CSSProperties }) =>
   lined ? (
     <svg viewBox="0 0 18 4" aria-hidden className="h-1 w-4.5">
-      <path
-        d="M1 2H17"
-        stroke="var(--btn-solid)"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeDasharray={dashes[index]}
-        opacity={shades[index]}
-      />
+      <path d="M1 2H17" stroke={hue(index)} strokeWidth="2" strokeLinecap="round" strokeDasharray={dashes[index]} />
     </svg>
   ) : (
     <span
       aria-hidden
-      className="size-2.5 rounded-[0.1875rem] bg-(--btn-solid)"
-      style={{ opacity: shades[index], ...style }}
+      className="size-2.5 rounded-[0.1875rem] bg-(--btn-live)"
+      style={{ background: hue(index), ...style }}
     />
   );
 

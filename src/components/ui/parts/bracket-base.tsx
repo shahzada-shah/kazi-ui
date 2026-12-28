@@ -1,10 +1,12 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
 import { dress, panel } from "./dress";
 import { CheckIcon } from "./signs";
+import { Sideways } from "./sideways";
 
 export type BracketSide = {
   name: string;
@@ -101,8 +103,12 @@ export function BracketBase({
         only !== undefined && "@container",
       )}
     >
-      <div className="overflow-x-auto [contain:inline-size] [scrollbar-width:thin]">
-        <ol aria-label={label} className={cn("flex min-w-max gap-8 p-px", only !== undefined && "@max-xl:min-w-0")}>
+      <Sideways label={label}>
+        <ol
+          ref={onScreen}
+          aria-label={label}
+          className={cn("kazi-list flex min-w-max gap-8 p-px", only !== undefined && "@max-xl:min-w-0")}
+        >
           {rounds.map(({ name, matches }, round) => (
             <li
               key={round}
@@ -112,7 +118,7 @@ export function BracketBase({
               )}
             >
               <p className="pb-3 text-[0.8125rem] font-medium text-(--btn-muted)">{name}</p>
-              <ol className="flex flex-1 flex-col">
+              <ol ref={onScreen} className="kazi-list flex flex-1 flex-col">
                 {matches.map((match, index) => {
                   const next = rounds[round + 1];
                   // Two matches meet in the next round. The line goes from one to the middle between both.
@@ -153,7 +159,7 @@ export function BracketBase({
             </li>
           ))}
         </ol>
-      </div>
+      </Sideways>
     </div>
   );
 }

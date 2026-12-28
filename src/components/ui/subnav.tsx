@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, type ComponentProps, type ReactNode } from "re
 import { useIndicator } from "@/hooks/use-indicator";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
+import { scaleOf } from "@/lib/scale";
 import { fact, lineInside, useStill } from "./parts/button-parts";
 import type { ButtonSize } from "./parts/button-props";
 import { dress } from "./parts/dress";
@@ -59,7 +60,7 @@ export function Subnav({
     const item = list.current?.querySelector<HTMLElement>("[aria-current]");
     const box = list.current?.closest<HTMLElement>("[data-scroll]");
     if (!item || !box || box.scrollWidth <= box.clientWidth) return;
-    const left = item.getBoundingClientRect().left - box.getBoundingClientRect().left;
+    const left = (item.getBoundingClientRect().left - box.getBoundingClientRect().left) / scaleOf(box);
     if (left < 0 || left + item.offsetWidth > box.clientWidth)
       box.scrollLeft += left - (box.clientWidth - item.offsetWidth) / 2;
   }, [at]);
@@ -123,7 +124,7 @@ export function Subnav({
             <span
               aria-hidden
               className={cn(
-                "absolute bottom-0 left-0 h-0.5 rounded-full bg-(--btn-tone)",
+                "absolute bottom-0 left-0 h-0.5 rounded-full bg-(--btn-live)",
                 !still && "transition-[translate,width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
               )}
               style={{ width: mark.width - 20, translate: `${mark.left + 10}px 0` }}

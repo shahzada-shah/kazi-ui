@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useId, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
@@ -55,8 +56,8 @@ export type LanesBaseProps<Span extends AgentSpan = AgentSpan> = Omit<ComponentP
 
 const words: Record<RunState, string> = { done: "done", current: "at work", waiting: "waiting", failed: "failed" };
 const looksOf: Record<RunState, string> = {
-  done: "border-transparent bg-(--btn-tone) text-(--btn-on) [--on:var(--btn-panel)]",
-  current: "border-(--btn-tone) bg-(--btn-panel) text-(--btn-text)",
+  done: "border-transparent bg-(--btn-live-solid) text-(--btn-live-on) [--on:var(--btn-live-on)]",
+  current: "border-(--btn-live) bg-(--btn-panel) text-(--btn-text)",
   waiting: "border-dashed border-(--btn-faint) bg-(--btn-panel) text-(--btn-muted)",
   failed: "border-(--btn-red) bg-(--btn-panel) text-(--btn-red)",
 };
@@ -168,9 +169,10 @@ export function LanesBase<Span extends AgentSpan>({
       ) : (
         <div className="flex" dir="ltr">
           <ul
+            ref={onScreen}
             role="list"
             aria-hidden
-            className="m-0 w-28 shrink-0 list-none border-e border-(--btn-line) p-0 pt-8 @container sm:w-36"
+            className="kazi-list m-0 w-28 shrink-0 list-none border-e border-(--btn-line) p-0 pt-8 @container sm:w-36"
           >
             {agents.map(({ id: own, name, detail, icon }) => (
               <li
@@ -217,10 +219,11 @@ export function LanesBase<Span extends AgentSpan>({
               ))}
               {lanes.map(({ agent, own }, lane) => (
                 <ul
+                  ref={onScreen}
                   key={agent.id}
                   role="list"
                   aria-label={agent.name}
-                  className="relative m-0 list-none border-t border-(--btn-line) p-0"
+                  className="kazi-list relative m-0 list-none border-t border-(--btn-line) p-0"
                   style={{ height: LANE }}
                 >
                   {own.map((span) => {
@@ -302,7 +305,7 @@ export function LanesBase<Span extends AgentSpan>({
               {now !== undefined && (
                 <span
                   aria-hidden
-                  className="pointer-events-none absolute inset-y-0 w-px bg-(--btn-tone)"
+                  className="pointer-events-none absolute inset-y-0 w-px bg-(--btn-live)"
                   style={{ left: `min(${place(now)}, 100% - 1px)` }}
                 />
               )}

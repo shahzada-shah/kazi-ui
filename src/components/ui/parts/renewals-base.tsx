@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useState, type ComponentProps, type ReactNode } from "react";
 import { useToday } from "@/hooks/use-today";
 import { cn } from "@/lib/cn";
@@ -202,7 +203,7 @@ export function RenewalsBase({
                       className={cn(
                         "grid size-6 place-items-center rounded-full",
                         fact,
-                        day === today ? "bg-(--btn-solid) font-medium text-(--btn-on)" : "text-(--btn-muted)",
+                        day === today ? "bg-(--btn-live-solid) font-medium text-(--btn-live-on)" : "text-(--btn-muted)",
                         !inside && "opacity-40",
                       )}
                     >
@@ -223,7 +224,7 @@ export function RenewalsBase({
                           title={sayDay(day, locale)}
                           className="w-64"
                           content={
-                            <ul role="list" className="m-0 grid list-none gap-2.5 p-0">
+                            <ul ref={onScreen} role="list" className="kazi-list m-0 grid list-none gap-2.5 p-0">
                               {list.map((item) => (
                                 <li key={item.id} className="flex items-center gap-2.5">
                                   <Mark item={item} size={28} looks={looks} />

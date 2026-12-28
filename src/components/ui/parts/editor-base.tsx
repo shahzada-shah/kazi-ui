@@ -10,6 +10,7 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
+import { autofill } from "@/lib/autofill";
 import { useFormReset } from "@/hooks/use-form-reset";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
@@ -293,6 +294,7 @@ export function EditorBase({
               }}
             >
               <input
+                {...autofill()}
                 autoFocus
                 aria-label="Address"
                 placeholder="https://"

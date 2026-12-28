@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { autofill } from "@/lib/autofill";
 import { useFadeAway } from "@/hooks/use-fade-away";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
@@ -158,6 +159,7 @@ export function Chooser<Item extends Choosable>({
             <div className="flex h-10 shrink-0 items-center gap-2.5 border-b border-(--btn-line) px-3.5">
               <SearchIcon className="size-4 shrink-0 text-(--btn-muted)" />
               <input
+                {...autofill()}
                 data-first=""
                 type="text"
                 role="combobox"
@@ -166,7 +168,6 @@ export function Chooser<Item extends Choosable>({
                 aria-autocomplete="list"
                 aria-label={search}
                 placeholder={search}
-                autoComplete="off"
                 value={text}
                 {...list}
                 onChange={(event) => {

@@ -10,6 +10,6 @@ export function ticks(low: number, high: number, count = 4) {
   return Array.from({ length: to - from + 1 }, (_, index) => Number(((from + index) * step).toPrecision(12)));
 }
 
-/** From dark to light, and each line with a dash of its own, so they are told apart without colors. */
+/** Each line has a dash of its own as well as a color, so nobody depends on the color. */
 export const shades = [1, 0.62, 0.4, 0.24];
 export const dashes = [undefined, "5 4", "1.5 4", "9 3 2 3"];

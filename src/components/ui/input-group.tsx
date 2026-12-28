@@ -1,6 +1,7 @@
 "use client";
 
 import { Children, Fragment, useId, useRef, type ReactNode } from "react";
+import { autofill } from "@/lib/autofill";
 import { cn } from "@/lib/cn";
 import type { InputProps } from "./input";
 import { fact } from "./parts/button-parts";
@@ -80,6 +81,7 @@ export function InputGroup({
       <span className="-mx-3 flex h-full min-w-0 flex-1 items-center">
         <Side>{start}</Side>
         <input
+          {...autofill(props.autoComplete)}
           {...props}
           ref={join(input, ref)}
           id={name}

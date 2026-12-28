@@ -13,6 +13,7 @@ import {
 import { leave, stay } from "@/hooks/leave";
 import { cn } from "@/lib/cn";
 import { look } from "@/lib/look";
+import { shrink, zoomOf } from "@/lib/scale";
 import { CloseButton } from "../close-button";
 import { buttonColors, edged, line, useStill } from "./button-parts";
 import { readPace } from "./choice-parts";
@@ -56,8 +57,9 @@ const hidden = {
 
 /** From what was pressed to the place of the dialog. It only shows a part of itself on the way, so nothing in it is stretched. */
 function unfold(element: HTMLElement, from: HTMLElement): Keyframe[] | undefined {
-  const [at, to] = [from.getBoundingClientRect(), element.getBoundingClientRect()];
-  if (!at.width || !to.width || at.bottom < 0 || at.top > window.innerHeight) return;
+  const scale = zoomOf(element);
+  const [at, to] = [from, element].map((each) => shrink(each.getBoundingClientRect(), scale));
+  if (!at.width || !to.width || at.bottom < 0 || at.top > window.innerHeight / scale) return;
   const [across, down] = [Math.max(0, to.width - at.width) / 2, Math.max(0, to.height - at.height) / 2];
   const round = Math.min(parseFloat(getComputedStyle(from).borderTopLeftRadius) || 0, at.height / 2);
   return [

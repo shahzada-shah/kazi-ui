@@ -19,6 +19,15 @@
   --primary-to: color-mix(in oklab, var(--accent), black 14%);
   --primary-foreground: var(--accent-foreground);
   --tone: var(--info);
+  --live-solid: var(--accent);
+  --live-on: var(--accent-foreground);
+  --live-surface: var(--info-surface);
+  --hue-1: var(--tone);
+  --hue-2: color-mix(in oklab, var(--tone) 66%, var(--surface, Canvas));
+  --hue-3: color-mix(in oklab, var(--tone) 44%, var(--surface, Canvas));
+  --hue-4: color-mix(in oklab, var(--tone) 28%, var(--surface, Canvas));
+  --hue-5: color-mix(in oklab, var(--tone) 54%, var(--surface, Canvas));
+  --hue-6: color-mix(in oklab, var(--tone) 36%, var(--surface, Canvas));
   --control: var(--info-surface);
   --control-hover: color-mix(in oklab, var(--accent) 26%, var(--surface, transparent));
 }
@@ -172,6 +181,64 @@ dialog[inert]::backdrop {
 @keyframes look-label-out {
   from { opacity: 1; }
   to { opacity: 0; filter: blur(5px); transform: translateY(-0.45em); }
+}
+
+/*
+ * How things come in and what keeps moving. `onScreen` in on-screen.ts marks what is out of sight,
+ * so an entrance waits until people can see it, and nothing moves where nobody looks.
+ */
+@keyframes look-draw { from { clip-path: inset(-12px 100% -12px -12px); } to { clip-path: inset(-12px); } }
+@keyframes look-grow-x { from { transform: scaleX(0); } }
+@keyframes look-grow-y { from { transform: scaleY(0); } }
+@keyframes look-arrive { from { opacity: 0; transform: translateY(6px); } }
+@keyframes look-flow { to { stroke-dashoffset: -24; } }
+@keyframes look-fill { from { stroke-dashoffset: 1; } }
+@keyframes look-out { from { transform: scale(0) rotate(-35deg); } }
+@keyframes look-run { from { background-position: 0 0; } to { background-position: 40px 0; } }
+@keyframes look-run-down { from { background-position: 0 0; } to { background-position: 0 40px; } }
+@keyframes look-beat { 50% { opacity: 0.35; } }
+@keyframes look-ripple { from { opacity: 0.5; transform: scale(1); } to { opacity: 0; transform: scale(2.4); } }
+
+.kazi-draw { animation: look-draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--step, 0) * 70ms) backwards; }
+.kazi-grow-x { transform-origin: left; animation: look-grow-x 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--step, 0) * 40ms) backwards; }
+[dir="rtl"] .kazi-grow-x { transform-origin: right; }
+.kazi-grow-y { transform-origin: bottom; animation: look-grow-y 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--step, 0) * 40ms) backwards; }
+.kazi-arrive { animation: look-arrive 0.45s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--step, 0) * 45ms) backwards; }
+.kazi-flow { stroke-dasharray: 3 9; stroke-linecap: round; animation: look-flow 1.6s linear infinite; }
+/* A round scale that fills up, and an arrow that swings out from the middle. */
+.kazi-fill { animation: look-fill 1s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.kazi-out { animation: look-out 0.8s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--step, 0) * 70ms) backwards; }
+/* Something passing along a line that is on: power, a signal, an answer. */
+.kazi-run { background-image: linear-gradient(90deg, transparent 50%, color-mix(in srgb, var(--btn-panel) 65%, transparent) 75%, transparent); background-size: 40px 100%; animation: look-run 1.4s linear infinite; }
+.kazi-run-down { background-image: linear-gradient(180deg, transparent 50%, color-mix(in srgb, var(--btn-panel) 65%, transparent) 75%, transparent); background-size: 100% 40px; animation: look-run-down 1.4s linear infinite; }
+/* What a list holds comes in one after another. A new row comes in on its own. */
+.kazi-list > * { animation: look-arrive 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.kazi-list > :nth-child(2) { animation-delay: 45ms; }
+.kazi-list > :nth-child(3) { animation-delay: 90ms; }
+.kazi-list > :nth-child(4) { animation-delay: 135ms; }
+.kazi-list > :nth-child(5) { animation-delay: 180ms; }
+.kazi-list > :nth-child(6) { animation-delay: 225ms; }
+.kazi-list > :nth-child(7) { animation-delay: 270ms; }
+.kazi-list > :nth-child(8) { animation-delay: 315ms; }
+.kazi-beat { animation: look-beat 1.8s ease-in-out infinite; }
+.kazi-ripple { position: relative; }
+.kazi-ripple::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: inherit;
+  animation: look-ripple 1.8s ease-out infinite;
+}
+[data-away] :is(.kazi-draw, .kazi-grow-x, .kazi-grow-y, .kazi-arrive, .kazi-fill, .kazi-out, .kazi-list > *, .kazi-run, .kazi-run-down, .kazi-flow, .kazi-beat, .kazi-ripple::before) { animation-play-state: paused; }
+[data-away].kazi-list > * { animation-play-state: paused; }
+[data-motion="none"] :is(.kazi-draw, .kazi-grow-x, .kazi-grow-y, .kazi-arrive, .kazi-fill, .kazi-out, .kazi-list > *, .kazi-run, .kazi-run-down, .kazi-flow, .kazi-beat, .kazi-ripple::before) { animation: none; }
+[data-motion="none"] .kazi-flow { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kazi-draw, .kazi-grow-x, .kazi-grow-y, .kazi-arrive, .kazi-fill, .kazi-out, .kazi-list > *, .kazi-beat, .kazi-ripple::before { animation: none !important; }
+  .kazi-flow, .kazi-ripple::before { display: none; }
+  .kazi-run, .kazi-run-down { background-image: none; animation: none !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {

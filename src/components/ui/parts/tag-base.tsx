@@ -9,10 +9,11 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
+import { autofill } from "@/lib/autofill";
 import { useKept } from "@/hooks/use-kept";
 import { useReflow } from "@/hooks/use-reflow";
 import { cn } from "@/lib/cn";
-import { lineInside, useStill } from "./button-parts";
+import { hueOf, lineInside, useStill } from "./button-parts";
 import { Field, join, typed } from "./field-parts";
 import type { FieldBaseProps } from "./field-props";
 import { CloseIcon } from "./signs";
@@ -157,7 +158,11 @@ export function TagBase({
             <li
               key={tag}
               data-flow={tag}
-              className="inline-flex h-[calc(var(--btn)-0.625rem)] max-w-full items-center rounded-[min(0.4375rem,var(--btn-corner))] bg-(--btn-soft-hover) ps-2 text-[0.93em]"
+              className="inline-flex h-[calc(var(--btn)-0.625rem)] max-w-full items-center rounded-[min(0.4375rem,var(--btn-corner))] ps-2 text-[0.93em]"
+              style={{
+                background: `color-mix(in oklab, ${hueOf(tag)} 15%, transparent)`,
+                color: `color-mix(in oklab, ${hueOf(tag)} 80%, var(--btn-text))`,
+              }}
             >
               {draw?.(tag, index, tools) ?? <span className="truncate">{tag}</span>}
               <button
@@ -176,7 +181,7 @@ export function TagBase({
           ))}
           <li data-flow="" className="min-w-28 flex-1 px-1.5">
             <input
-              autoComplete="off"
+              {...autofill(props.autoComplete)}
               {...props}
               ref={join(input, ref)}
               id={base}

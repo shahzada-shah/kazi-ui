@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useKept } from "@/hooks/use-kept";
 import { cn } from "@/lib/cn";
@@ -157,7 +158,7 @@ export function WishesBase<Item extends FeedbackRequest = FeedbackRequest>({
           />
         </div>
       )}
-      <ol className="m-0 list-none p-0">
+      <ol ref={onScreen} className="kazi-list m-0 list-none p-0">
         {shown.map((request) => {
           const on = mine.includes(request.id);
           const votes = (request.votes ?? 0) + (on ? 1 : 0);

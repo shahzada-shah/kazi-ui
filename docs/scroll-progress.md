@@ -21,7 +21,7 @@ import { ScrollProgress } from "kazi-ui";
 
 export function Example() {
   return (
-    <div className="h-56 overflow-y-auto rounded-xl border border-black/10 dark:border-white/10">
+    <div tabIndex={0} className="h-56 overflow-y-auto rounded-xl border border-black/10 dark:border-white/10">
       <ScrollProgress of="parent" />
       <div className="grid gap-4 p-5">
         <p>

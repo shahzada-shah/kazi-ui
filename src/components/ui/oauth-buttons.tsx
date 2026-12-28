@@ -127,7 +127,7 @@ export function OAuthButtons({
               (marks ? (
                 <span
                   aria-hidden
-                  className="absolute -end-0.5 -top-0.5 size-2.5 rounded-full border-2 border-(--btn-panel) bg-(--btn-tone)"
+                  className="absolute -end-0.5 -top-0.5 size-2.5 rounded-full border-2 border-(--btn-panel) bg-(--btn-live)"
                 />
               ) : (
                 <span aria-hidden className="pointer-events-none absolute end-0 -top-2 me-3">

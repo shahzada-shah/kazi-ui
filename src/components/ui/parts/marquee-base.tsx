@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
+import { scaleOf } from "@/lib/scale";
 import { Button } from "../button";
 import { lineInside, Swap, useStill } from "./button-parts";
 import { PauseIcon, PlayIcon } from "./signs";
@@ -56,10 +57,11 @@ export function MarqueeBase({
     let long = 0;
     const start = () => {
       const once = element.firstElementChild!.getBoundingClientRect();
-      const next = (down ? once.height : once.width) + gap;
+      const scale = scaleOf(element.parentElement!);
+      const next = (down ? once.height : once.width) / scale + gap;
       if (next <= gap) return;
       const room = element.parentElement!.getBoundingClientRect();
-      setCopies(Math.min(24, Math.max(1, Math.ceil((down ? room.height : room.width) / next))));
+      setCopies(Math.min(24, Math.max(1, Math.ceil((down ? room.height : room.width) / scale / next))));
       if (next === long) return;
       long = next;
       const at = moving.current?.effect?.getComputedTiming().progress ?? 0;

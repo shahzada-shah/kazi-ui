@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useId, useState, type ReactNode } from "react";
 import { useNow } from "@/hooks/use-now";
 import { cn } from "@/lib/cn";
@@ -154,7 +155,7 @@ export function ActivityBase<Item extends ActivityItem = ActivityItem>({
           <h4 className="border-t border-(--btn-line) px-(--in) pt-3 pb-1 text-[0.8125rem] font-normal text-(--btn-muted)">
             {nameOf(day)}
           </h4>
-          <ul className="m-0 list-none p-0 pb-1.5">
+          <ul ref={onScreen} className="kazi-list m-0 list-none p-0 pb-1.5">
             {each.map((item) => {
               const opened = open.includes(item.id);
               return (

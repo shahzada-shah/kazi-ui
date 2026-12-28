@@ -1,10 +1,10 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
-import { fact, lineInside } from "./button-parts";
-import { shades } from "./chart-parts";
+import { hue, fact, lineInside } from "./button-parts";
 import { dress, panel } from "./dress";
 import { smallMoney } from "./short-count";
 import { ToggleGroupBase } from "./toggle-group-base";
@@ -117,16 +117,16 @@ export function TokensBase({
                   total[kind] > 0 && (
                     <span
                       key={kind}
-                      className="h-full min-w-1 bg-(--btn-tone)"
-                      style={{ flexGrow: total[kind], flexBasis: 0, opacity: shades[index] }}
+                      className="h-full min-w-1 bg-(--btn-live)"
+                      style={{ flexGrow: total[kind], flexBasis: 0, background: hue(index) }}
                     />
                   ),
               )}
           </span>
-          <ul className="m-0 flex list-none flex-wrap gap-x-5 gap-y-1 p-0 text-[0.8125rem]">
+          <ul ref={onScreen} className="kazi-list m-0 flex list-none flex-wrap gap-x-5 gap-y-1 p-0 text-[0.8125rem]">
             {kinds.map(([kind, name], index) => (
               <li key={kind} className="flex items-center gap-2">
-                <span aria-hidden className="size-2 rounded-full bg-(--btn-tone)" style={{ opacity: shades[index] }} />
+                <span aria-hidden className="size-2 rounded-full bg-(--btn-live)" style={{ background: hue(index) }} />
                 <span className="text-(--btn-muted)">{name}</span>
                 <span className={fact}>{number(total[kind])}</span>
               </li>

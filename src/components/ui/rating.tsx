@@ -98,7 +98,7 @@ export function Rating({
           data-full={full || undefined}
           className={cn(
             star,
-            "col-start-1 row-start-1 text-(--btn-tone)",
+            "col-start-1 row-start-1 text-(--btn-star)",
             !still && !readOnly && "transition-[opacity,scale] duration-200 ease-[cubic-bezier(0.34,1.7,0.64,1)]",
             !full && "scale-50 opacity-0",
           )}

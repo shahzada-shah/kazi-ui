@@ -28,6 +28,7 @@ const PANELS = [
   "DateTimePicker",
   "BookingPicker",
   "DataToolbar",
+  "ConnectionPicker",
   "PropertyInspector",
   "Survey",
   "PaymentMethods",
@@ -47,9 +48,11 @@ const PANELS = [
   "HelpPanel",
   "PivotTable",
 ];
-const ONE_PANEL = 22;
+const ONE_PANEL = 22.5;
+/** A whole drawing app: a canvas, thirty-one symbols, their fields and undo. */
+const APPS = { SchematicEditor: 31 };
 /** All components together, so that nothing large slips in unseen. Raise it when new components need it, after a look at the list this prints. */
-const ALL_COMPONENTS = 460;
+const ALL_COMPONENTS = 545;
 /** An app with one icon, and all of them, in kilobytes after gzip. Apps load the ones they use. */
 const ONE_ICON = 1.8;
 /** An app with one icon that moves. */
@@ -217,7 +220,7 @@ for (const [name, Component] of Object.entries(library)) {
 
 costs.sort(([, a], [, b]) => b - a);
 for (const [name, cost] of costs) {
-  const most = PANELS.includes(name) ? ONE_PANEL : ONE_COMPONENT;
+  const most = APPS[name] ?? (PANELS.includes(name) ? ONE_PANEL : ONE_COMPONENT);
   expect(cost <= most, `An app with only ${name} gets ${cost.toFixed(1)} kB. The limit is ${most} kB.`);
 }
 

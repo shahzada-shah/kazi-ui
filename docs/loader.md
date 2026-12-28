@@ -5,7 +5,7 @@ Dots, bars and lines for a short wait.
 <picture><source media="(prefers-color-scheme: dark)" srcset="../.github/media/loader-dark.png"><img src="../.github/media/loader-light.png" alt="Loader" width="560"></picture>
 
 - Three dots, a short bar, or a square of dots
-- Black, white and gray, or your accent
+- Blue while something runs, or your accent
 - Says what is loading, on the page or only to a screen reader
 - Stands still for people who asked for less motion
 

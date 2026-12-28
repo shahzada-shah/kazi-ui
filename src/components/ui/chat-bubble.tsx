@@ -87,7 +87,7 @@ export function ChatBubble({
                 : "border border-transparent bg-(--btn-soft)",
             !joined &&
               (sent ? "rounded-ee-[min(0.25rem,var(--btn-corner))]" : "rounded-es-[min(0.25rem,var(--btn-corner))]"),
-            state === "failed" && "opacity-60",
+            state === "failed" && "opacity-85",
           )}
         >
           {children}

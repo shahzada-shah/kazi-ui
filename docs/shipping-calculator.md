@@ -62,6 +62,7 @@ It shows the answer at once.
 | `title` | `ReactNode` | `"Delivery costs"` | What stands over it. |
 | `description` | `ReactNode` |  | A line under the title. |
 | `variant` | `"card" \| "plain"` |  | A panel with a line around it, or without one for inside a Dialog. |
+| `autofill` | `boolean` |  | Lets the browser fill in what people saved. |
 | `countries` | `readonly { value: string; label: string }[]` | `[]` | The countries you send to. |
 | `onEstimate` | `(to: ShippingDestination) => readonly Option[] \| Promise<readonly Option[]>` |  | Finds what there is for a place. With a promise it waits, and says when that failed. |
 | `defaultDestination` | `Partial<ShippingDestination>` |  | What is filled in at the start. |

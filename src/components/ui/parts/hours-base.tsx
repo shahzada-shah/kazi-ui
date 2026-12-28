@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useId, type ReactNode } from "react";
 import { useKept } from "@/hooks/use-kept";
 import { cn } from "@/lib/cn";
@@ -66,7 +67,7 @@ export function HoursBase({
   const small = size === "large" ? "medium" : "small";
   return (
     <Framed id={id} group given={{ ...given, size, label, disabled }}>
-      <ul className="@container m-0 list-none divide-y divide-(--btn-line) p-0">
+      <ul ref={onScreen} className="kazi-list @container m-0 list-none divide-y divide-(--btn-line) p-0">
         {Array.from({ length: 7 }, (_, index) => (first + index) % 7).map((day) => {
           const spans = hours[day] ?? [];
           const name = dayName(day, locale);
@@ -91,7 +92,7 @@ export function HoursBase({
                 {spans.length === 0 && (
                   <p className="flex min-h-8 items-center text-(--btn-muted)">{labels?.closed ?? "Closed"}</p>
                 )}
-                <ul className="m-0 grid list-none gap-2 p-0">
+                <ul ref={onScreen} className="kazi-list m-0 grid list-none gap-2 p-0">
                   {spans.map((span, index) => {
                     const wrong = sayWrong(spans, index);
                     const change = (part: Partial<TimeSpan>) =>

@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useMemo, useState, type ComponentProps, type ReactNode, type Ref, type UIEvent } from "react";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
@@ -182,7 +183,7 @@ export function LogsBase<Entry extends LogEntry>({
             {entries.length === 0 ? empty : "No line fits these filters"}
           </p>
         ) : (
-          <ol className="m-0 list-none p-0">
+          <ol ref={onScreen} className="kazi-list m-0 list-none p-0">
             {list.map((entry) => {
               const date = new Date(entry.time);
               const plain = (

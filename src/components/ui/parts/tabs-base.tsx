@@ -270,7 +270,7 @@ export function TabsBase({
                     !on && "hidden",
                     underlined
                       ? cn(
-                          "rounded-full bg-(--btn-tone)",
+                          "rounded-full bg-(--btn-live)",
                           vertical ? "inset-y-2 start-0 w-[1.5px]" : "bottom-0 left-0 h-[1.5px] w-full",
                         )
                       : cn(
@@ -286,7 +286,7 @@ export function TabsBase({
                 )}
                 <span className="truncate">{tab.label}</span>
                 {tab.detail !== undefined && (
-                  <span className="rounded-[min(0.3125rem,var(--btn-corner))] bg-(--btn-soft) px-[0.4em] font-mono text-[0.8em] leading-[1.55] font-normal tabular-nums opacity-80">
+                  <span className="rounded-[min(0.3125rem,var(--btn-corner))] bg-(--btn-soft) px-[0.4em] font-mono text-[0.8em] leading-[1.55] font-normal tabular-nums opacity-90">
                     {tab.detail}
                   </span>
                 )}

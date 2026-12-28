@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { fact, line } from "./button-parts";
@@ -96,7 +97,7 @@ export function TrialsBase<Case extends EvaluationCase = EvaluationCase>({
                     "inline-flex h-8 items-center gap-1.5 rounded-(--btn-corner) border px-3 text-[0.8125rem] transition-colors duration-150 disabled:opacity-45",
                     line,
                     kind === each
-                      ? "border-(--btn-tone) bg-(--btn-soft)"
+                      ? "border-(--btn-live) bg-(--btn-soft)"
                       : "border-(--btn-line) enabled:hover:border-(--btn-faint)",
                   )}
                 >
@@ -110,8 +111,9 @@ export function TrialsBase<Case extends EvaluationCase = EvaluationCase>({
         </div>
       )}
       <ul
+        ref={onScreen}
         aria-label="What was tried"
-        className="m-0 max-h-96 list-none overflow-y-auto border-t border-(--btn-line) p-0 [scrollbar-width:thin]"
+        className="kazi-list m-0 max-h-96 list-none overflow-y-auto border-t border-(--btn-line) p-0 [scrollbar-width:thin]"
       >
         {shown.map((item) => {
           const { one, Sign, tone } = kinds[kindOf(item)];

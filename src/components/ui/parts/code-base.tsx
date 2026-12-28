@@ -99,7 +99,7 @@ export function CodeBase({
           {text[index]}
         </span>
       )}
-      {at === index && !text[index] && <span className="h-[1.1em] w-px bg-(--btn-tone) motion-safe:animate-pulse" />}
+      {at === index && !text[index] && <span className="h-[1.1em] w-px bg-(--btn-live) motion-safe:animate-pulse" />}
       <span
         className={cn(
           outlined,

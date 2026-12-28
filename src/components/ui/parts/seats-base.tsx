@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
@@ -212,7 +213,10 @@ export function SeatsBase({
           ))}
         </div>
       </div>
-      <ul className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2 text-(--btn-muted) [--seat:1.125rem]">
+      <ul
+        ref={onScreen}
+        className="kazi-list mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2 text-(--btn-muted) [--seat:1.125rem]"
+      >
         {(["free", "picked", "taken"] as const).map((state) => (
           <li key={state} className="flex items-center gap-1.5">
             <span aria-hidden className={cn(seatShape, "rounded-[min(0.25rem,var(--btn-corner))]", shape[state])}>

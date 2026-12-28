@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useKept } from "@/hooks/use-kept";
 import { cn } from "@/lib/cn";
@@ -47,6 +48,8 @@ export type CardsBaseProps = SettingCardProps & {
   onRemove?: (id: string) => unknown;
   /** Runs with a new card. Send it to your payment company and give back what to show. Without it, none can be added. */
   onAdd?: (card: CardDetails) => SavedCard | void | Promise<SavedCard | void>;
+  /** Lets the browser fill in what people saved. */
+  autofill?: boolean;
   /** What it says without a card. */
   empty?: ReactNode;
   /** The words on the small parts. */
@@ -148,6 +151,7 @@ export function CardsBase({
   onMainChange,
   onRemove,
   onAdd,
+  autofill,
   empty = "No card yet",
   labels,
   title = "Payment methods",
@@ -269,7 +273,7 @@ export function CardsBase({
                 label={say.number}
                 name="card-number"
                 inputMode="numeric"
-                autoComplete="cc-number"
+                autoComplete={autofill ? "cc-number" : undefined}
                 placeholder="1234 1234 1234 1234"
                 value={spaced(draft.number)}
                 error={wrong.number}
@@ -285,7 +289,7 @@ export function CardsBase({
               label={say.expires}
               name="card-expires"
               inputMode="numeric"
-              autoComplete="cc-exp"
+              autoComplete={autofill ? "cc-exp" : undefined}
               placeholder="MM / YY"
               value={
                 draft.expires.length > 2 ? `${draft.expires.slice(0, 2)} / ${draft.expires.slice(2)}` : draft.expires
@@ -310,7 +314,7 @@ export function CardsBase({
               label={say.code}
               name="card-code"
               inputMode="numeric"
-              autoComplete="cc-csc"
+              autoComplete={autofill ? "cc-csc" : undefined}
               placeholder={brand === "amex" ? "1234" : "123"}
               value={draft.code}
               error={wrong.code}
@@ -322,7 +326,7 @@ export function CardsBase({
                 {...looks}
                 label={say.name}
                 name="card-name"
-                autoComplete="cc-name"
+                autoComplete={autofill ? "cc-name" : undefined}
                 value={draft.name}
                 error={wrong.name}
                 onValueChange={(text) => set("name", text)}
@@ -347,7 +351,7 @@ export function CardsBase({
       )}
       {kept.length === 0 && !open && <Nothing>{empty}</Nothing>}
       {kept.length > 0 && (
-        <ul role="list" className="@container m-0 list-none p-0">
+        <ul ref={onScreen} role="list" className="kazi-list @container m-0 list-none p-0">
           {kept.map((card) => {
             const [year, month] = card.expires.split("-");
             const call = `${names[card.brand ?? "other"]} ending in ${card.last4}`;

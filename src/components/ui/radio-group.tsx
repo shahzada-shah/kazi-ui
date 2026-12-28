@@ -4,6 +4,7 @@ import { useId, useLayoutEffect, useRef, useState, type ComponentProps, type Rea
 import { useFormReset } from "@/hooks/use-form-reset";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
+import { scaleOf, shrink } from "@/lib/scale";
 import type { ButtonSize } from "./parts/button-props";
 import { useStill } from "./parts/button-parts";
 import { Choice, choiceFrame, lineAround, namedBy, readPace, realInput } from "./parts/choice-parts";
@@ -97,8 +98,10 @@ export function RadioGroup({
     const [old, now] = [find(from), find(picked)];
     if (!now) return;
     // On cards, the line around the old one travels to the new one.
+    const scale = scaleOf(now);
+    const place = (each?: HTMLElement | null) => each && shrink(each.getBoundingClientRect(), scale);
     const [was, is] = [old, now].map((each) =>
-      each?.closest("label")?.querySelector<HTMLElement>("[data-frame]")?.getBoundingClientRect(),
+      place(each?.closest("label")?.querySelector<HTMLElement>("[data-frame]")),
     );
     if (kind === "glide" && was && is)
       now
@@ -116,7 +119,7 @@ export function RadioGroup({
           ],
           { duration: time * 1.25, easing: "cubic-bezier(0.32, 0.9, 0.3, 1)" },
         );
-    const [a, b] = [old?.getBoundingClientRect(), now.getBoundingClientRect()];
+    const [a, b] = [place(old), shrink(now.getBoundingClientRect(), scale)];
     // Straight up or down it can glide. Sideways it would run over the words.
     if (kind === "glide" && a && Math.abs(a.left - b.left) < 2) {
       const way = a.top - b.top;

@@ -107,7 +107,7 @@ export function DockBase({
               <span
                 aria-hidden
                 className={cn(
-                  "absolute rounded-full bg-(--btn-tone)",
+                  "absolute rounded-full bg-(--btn-live)",
                   column ? "inset-y-0 start-0.5 my-auto h-1 w-1" : "inset-x-0 bottom-0.5 mx-auto h-1 w-1",
                 )}
               />

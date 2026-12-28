@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useId, useState, type ComponentProps, type FormEvent, type ReactNode } from "react";
 import { useKept } from "@/hooks/use-kept";
 import { cn } from "@/lib/cn";
@@ -199,7 +200,7 @@ export function AccessBase({
       <p role="status" className="text-[0.8125rem] text-(--btn-muted) not-empty:mt-2">
         {state.done}
       </p>
-      <ul role="list" aria-label={say.people} className="mt-3 grid list-none gap-1">
+      <ul ref={onScreen} role="list" aria-label={say.people} className="kazi-list mt-3 grid list-none gap-1">
         {list.map((person) => (
           <Person key={person.id} looks={looks} name={person.name} hint={person.email} avatar={person.avatar}>
             {person.owner || readOnly ? (

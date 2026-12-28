@@ -10,6 +10,7 @@ import {
   type PointerEvent,
   type ReactNode,
 } from "react";
+import { autofill } from "@/lib/autofill";
 import { cn } from "@/lib/cn";
 import { pull } from "@/lib/pull";
 import { Button } from "../button";
@@ -227,6 +228,7 @@ export function RowsBase<Value>({
           const wrong = left.includes(key) ? check?.(value, index) : undefined;
           const note = wrong ? `${base}-${key}` : undefined;
           const box = {
+            ...autofill(),
             disabled,
             "aria-invalid": Boolean(wrong) || undefined,
             "aria-describedby": note,

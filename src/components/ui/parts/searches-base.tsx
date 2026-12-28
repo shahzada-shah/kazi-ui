@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
@@ -54,7 +55,7 @@ export function SearchesBase({
 }) {
   const running = searches.find((each) => each.running);
   const list = (
-    <ol aria-label={label} className="grid gap-4">
+    <ol ref={onScreen} aria-label={label} className="kazi-list grid gap-4">
       {searches.map(({ id, query, sources = [], running: looks }) => (
         <li key={id} className="flex min-w-0 gap-2.5">
           {looks ? (
@@ -65,7 +66,7 @@ export function SearchesBase({
           <div className="min-w-0 flex-1">
             <p className="font-medium text-pretty">{query}</p>
             {sources.length > 0 && (
-              <ul className="mt-1.5 grid gap-1">
+              <ul ref={onScreen} className="kazi-list mt-1.5 grid gap-1">
                 {sources.map(({ title, href, site = siteOf(href) }) => (
                   <li key={href} className="flex min-w-0">
                     <a

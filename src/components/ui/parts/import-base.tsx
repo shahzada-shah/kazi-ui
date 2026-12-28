@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
@@ -212,7 +213,7 @@ export function ImportBase<Column extends ImportColumn = ImportColumn>({
           </div>
         )}
         {step === 1 && (
-          <ul className="m-0 list-none p-0">
+          <ul ref={onScreen} className="kazi-list m-0 list-none p-0">
             {columns.map((column) => {
               const place = at(column);
               const example = rows.find((row) => row[place])?.[place];
@@ -322,7 +323,10 @@ export function ImportBase<Column extends ImportColumn = ImportColumn>({
         )}
         {step === 4 && (
           <div className="grid justify-items-center gap-3 px-(--in) py-8 text-center">
-            <span aria-hidden className="grid size-9 place-items-center rounded-full bg-(--btn-solid) text-(--btn-on)">
+            <span
+              aria-hidden
+              className="grid size-9 place-items-center rounded-full bg-(--btn-live-solid) text-(--btn-live-on)"
+            >
               <CheckIcon size={16} />
             </span>
             <p role="status">

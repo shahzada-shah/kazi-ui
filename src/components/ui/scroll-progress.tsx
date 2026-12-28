@@ -77,7 +77,7 @@ export function ScrollProgress({
     >
       <div
         className={cn(
-          "h-full origin-left bg-(--btn-tone) rtl:origin-right",
+          "h-full origin-left bg-(--btn-live) rtl:origin-right",
           !still && "transition-transform duration-150 ease-out",
         )}
         style={{ transform: `scaleX(${value / 100})` }}

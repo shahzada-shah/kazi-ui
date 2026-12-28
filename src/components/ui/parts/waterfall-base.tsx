@@ -3,8 +3,9 @@
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
-import { fact } from "./button-parts";
+import { hue, fact } from "./button-parts";
 import { dress, panel } from "./dress";
+import { Sideways } from "./sideways";
 
 export type TraceSpan = {
   id: string;
@@ -94,7 +95,7 @@ export function WaterfallBase<Span extends TraceSpan>({
         variant === "card" && panel,
       )}
     >
-      <div className="overflow-x-auto [contain:inline-size] [scrollbar-width:thin]">
+      <Sideways label={label}>
         <table aria-label={label} className="w-full min-w-md table-fixed border-collapse">
           <thead>
             <tr className="h-9 border-b border-(--btn-line) text-[0.75rem] font-medium text-(--btn-muted)">
@@ -154,13 +155,13 @@ export function WaterfallBase<Span extends TraceSpan>({
                       <span
                         className={cn(
                           "absolute top-1/2 h-2.5 min-w-1 -translate-y-1/2 rounded-[min(0.1875rem,var(--btn-corner))]",
-                          bad
-                            ? "bg-(--btn-red)"
-                            : depth === 0
-                              ? "bg-(--btn-tone)"
-                              : "bg-[color-mix(in_srgb,var(--btn-tone)_45%,var(--btn-panel))]",
+                          bad ? "bg-(--btn-red)" : "kazi-grow-x",
                         )}
-                        style={{ insetInlineStart: at(span.start), width: at(span.duration) }}
+                        style={{
+                          insetInlineStart: at(span.start),
+                          width: at(span.duration),
+                          background: bad ? undefined : hue(depth),
+                        }}
                       />
                     </span>
                   </td>
@@ -174,7 +175,7 @@ export function WaterfallBase<Span extends TraceSpan>({
             })}
           </tbody>
         </table>
-      </div>
+      </Sideways>
     </div>
   );
 }

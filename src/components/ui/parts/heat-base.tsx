@@ -4,6 +4,7 @@ import { useState, type ComponentProps, type KeyboardEvent, type ReactNode } fro
 import { useToday } from "@/hooks/use-today";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
+import { scaleOf, shrink } from "@/lib/scale";
 import { addDays, countDays, dateOf, firstWeekday, formatDay, weekdayNames, weekStartOf } from "../calendar-dates";
 import { fact, line } from "./button-parts";
 import { dress } from "./dress";
@@ -43,7 +44,7 @@ export type HeatBaseProps = Omit<ComponentProps<"div">, "children"> &
 const NONE: readonly HeatDay[] = [];
 const shades = [
   "var(--btn-soft)",
-  ...[28, 50, 74, 100].map((part) => `color-mix(in srgb, var(--btn-tone) ${part}%, var(--btn-panel))`),
+  ...[28, 50, 74, 100].map((part) => `color-mix(in srgb, var(--btn-live) ${part}%, var(--btn-panel))`),
 ];
 const plain = (value: number) => value.toLocaleString("en-US");
 
@@ -53,14 +54,16 @@ function toNewest(box: HTMLElement | null) {
   const days = [...box.querySelectorAll<HTMLElement>("[data-day]")];
   const newest = days.filter((day) => day.dataset.some).sort((a, b) => (a.dataset.day! < b.dataset.day! ? 1 : -1))[0];
   const rtl = getComputedStyle(box).direction === "rtl";
-  const [frame, day] = [box.getBoundingClientRect(), newest?.getBoundingClientRect()];
-  box.scrollLeft += !day
-    ? rtl
-      ? -box.scrollWidth
-      : box.scrollWidth
-    : rtl
-      ? Math.min(0, day.left - frame.left - 24)
-      : Math.max(0, day.right - frame.right + 24);
+  const scale = scaleOf(box);
+  const [frame, day] = [box, newest].map((each) => each && shrink(each.getBoundingClientRect(), scale));
+  box.scrollLeft +=
+    !day || !frame
+      ? rtl
+        ? -box.scrollWidth
+        : box.scrollWidth
+      : rtl
+        ? Math.min(0, day.left - frame.left - 24)
+        : Math.max(0, day.right - frame.right + 24);
 }
 
 export type HeatParts = {

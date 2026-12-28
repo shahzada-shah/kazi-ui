@@ -21,6 +21,14 @@
   --color-primary-from: var(--primary-from);
   --color-primary-to: var(--primary-to);
   --color-primary-foreground: var(--primary-foreground);
+  --color-live: var(--live);
+  --color-live-surface: var(--live-surface);
+  --color-hue-1: var(--hue-1);
+  --color-hue-2: var(--hue-2);
+  --color-hue-3: var(--hue-3);
+  --color-hue-4: var(--hue-4);
+  --color-hue-5: var(--hue-5);
+  --color-hue-6: var(--hue-6);
   --color-info: var(--info);
   --color-info-solid: var(--info-solid);
   --color-info-surface: var(--info-surface);

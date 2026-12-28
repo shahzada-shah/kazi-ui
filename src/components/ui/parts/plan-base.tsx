@@ -152,18 +152,14 @@ export function PlanBase({
         <table aria-label={label} className="w-full table-fixed border-collapse text-sm">
           <thead
             className={cn(
-              sticky !== undefined &&
-                "sticky z-1 [&_th]:bg-(--btn-panel) [&_th:last-child]:rounded-se-(--btn-round)",
+              sticky !== undefined && "sticky z-1 [&_th]:bg-(--btn-panel) [&_th:last-child]:rounded-se-(--btn-round)",
             )}
             style={{ top: sticky }}
           >
             <tr className="align-top">
               <th
                 scope="col"
-                className={cn(
-                  "w-[45%] rounded-ss-(--btn-round) p-5",
-                  few ? "@md:w-[34%]" : "@2xl:w-[28%]",
-                )}
+                className={cn("w-[45%] rounded-ss-(--btn-round) p-5", few ? "@md:w-[34%]" : "@2xl:w-[28%]")}
               >
                 <span className="sr-only">{say.feature}</span>
               </th>

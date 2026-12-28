@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { Avatar } from "../avatar";
@@ -181,7 +182,8 @@ export function PeopleBase<Person extends DirectoryPerson = DirectoryPerson>({
         </div>
       ) : (
         <ul
-          className="m-0 list-none overflow-y-auto border-t border-(--btn-line) p-0 [scrollbar-width:thin]"
+          ref={onScreen}
+          className="kazi-list m-0 list-none overflow-y-auto border-t border-(--btn-line) p-0 [scrollbar-width:thin]"
           style={{ maxHeight }}
         >
           {shown.map((person) => (

@@ -47,7 +47,7 @@ export type IconArt = {
   dots?: string;
   /**
    * The quiet fill behind the lines in duotone.
-   * @deprecated Duotone leaves this package in 0.5.0. Use `solid` or `line`.
+   * @deprecated Duotone leaves this package in a later version. Use `solid` or `line`.
    */
   tone?: string;
   /** Whether it points somewhere, so it turns around where people read from the right. */

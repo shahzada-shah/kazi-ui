@@ -83,7 +83,7 @@ export function ColorBase({
                   className={cn(
                     "relative grid size-8 place-items-center rounded-[min(0.5rem,var(--btn-corner))] border transition-[border-color] duration-150",
                     lineAround,
-                    on ? "border-(--btn-tone)" : "border-transparent hover:border-(--btn-faint)",
+                    on ? "border-(--btn-live)" : "border-transparent hover:border-(--btn-faint)",
                   )}
                 >
                   <span

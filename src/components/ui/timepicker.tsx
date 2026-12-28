@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type ComponentProps, type ReactNode } from "react";
+import { autofill } from "@/lib/autofill";
 import { useFormReset } from "@/hooks/use-form-reset";
 import { cn } from "@/lib/cn";
 import { halfDays, isTime, readTime, toMinutes, toTime, writeTime } from "./parts/day-time";
@@ -125,13 +126,13 @@ export function Timepicker({
         <path d="M12 7.25V12l3 2" />
       </svg>
       <input
+        {...autofill(props.autoComplete)}
         aria-label={label ? undefined : "Time"}
         {...props}
         ref={join(input, ref)}
         id={base}
         type="text"
         inputMode={halves ? "text" : "numeric"}
-        autoComplete="off"
         disabled={disabled}
         readOnly={readOnly}
         placeholder={placeholder ?? (halves ? "9:00 AM" : "09:00")}

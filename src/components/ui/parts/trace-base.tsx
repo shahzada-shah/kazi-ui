@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useId, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import type { Look } from "@/lib/look";
@@ -87,7 +88,7 @@ export function TraceBase<Step extends TraceStep>({
         {status}
       </span>
       <Reveal open={shows} still={still} id={id}>
-        <ol className="pt-2">
+        <ol ref={onScreen} className="kazi-list pt-2">
           {list.map((step, index) => (
             <li
               key={step.id}

@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { useKept } from "@/hooks/use-kept";
 import { cn } from "@/lib/cn";
@@ -142,7 +143,7 @@ export function MemoryBase<Item extends MemoryItem = MemoryItem>({
                 {!readOnly && groupEnd?.(category || "Others", each, () => remove(each))}
               </div>
             )}
-            <ul className="m-0 grid list-none grid-cols-[minmax(0,1fr)] p-0">
+            <ul ref={onScreen} className="kazi-list m-0 grid list-none grid-cols-[minmax(0,1fr)] p-0">
               {each.map((item) => (
                 <li key={item.id} className="border-t border-(--btn-line) py-2.5">
                   {editing?.id === item.id ? (

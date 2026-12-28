@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { Avatar } from "../avatar";
@@ -122,7 +123,7 @@ export function AuditBase<Event extends AuditEvent>({
         )
       }
     >
-      <ol className="@container m-0 list-none p-0">
+      <ol ref={onScreen} className="kazi-list @container m-0 list-none p-0">
         {shown.map((event) => (
           <li key={event.id} className={cn(settingRow, "py-2.5")}>
             <div className="flex min-w-0 items-center gap-3">

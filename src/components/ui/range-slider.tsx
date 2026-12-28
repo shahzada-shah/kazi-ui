@@ -105,7 +105,7 @@ export function RangeSlider({
       <div className="group/slider relative flex h-6 items-center" style={{ "--part": part } as CSSProperties}>
         <span aria-hidden className="h-(--track) w-full overflow-hidden rounded-(--btn-corner) bg-(--btn-on-soft)">
           <span
-            className={cn("block h-full bg-(--btn-solid)", error && "bg-(--btn-red)")}
+            className={cn("block h-full bg-(--btn-live)", error && "bg-(--btn-red)")}
             style={{ width: "calc(var(--thumb) / 2 + var(--part) * (100% - var(--thumb)))" }}
           />
         </span>
@@ -135,7 +135,7 @@ export function RangeSlider({
           aria-hidden
           className={cn(
             "pointer-events-none absolute size-(--thumb) rounded-(--btn-corner) border bg-(--btn-panel) transition-[scale] duration-150",
-            error ? "border-(--btn-red)" : "border-(--btn-solid)",
+            error ? "border-(--btn-red)" : "border-(--btn-live)",
             "peer-focus-visible:outline-1 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-solid peer-focus-visible:outline-(--btn-muted) peer-active:scale-90 motion-reduce:transition-none",
           )}
           style={{ insetInlineStart: "calc(var(--part) * (100% - var(--thumb)))" }}

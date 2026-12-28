@@ -244,7 +244,7 @@ export function RulerBase({
           >
             <span
               aria-hidden
-              className="absolute inset-y-1.5 left-1/2 w-0.5 -translate-x-1/2 rounded-full bg-(--btn-tone) group-focus-visible/thumb:outline-1 group-focus-visible/thumb:outline-offset-2 group-focus-visible/thumb:outline-(--btn-muted) group-focus-visible/thumb:outline-solid"
+              className="absolute inset-y-1.5 left-1/2 w-0.5 -translate-x-1/2 rounded-full bg-(--btn-live) group-focus-visible/thumb:outline-1 group-focus-visible/thumb:outline-offset-2 group-focus-visible/thumb:outline-(--btn-muted) group-focus-visible/thumb:outline-solid"
             />
           </span>
         ))}

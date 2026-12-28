@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import {
   Children,
   cloneElement,
@@ -104,7 +105,7 @@ export function CitationsBase({
             {label}
           </p>
           {list?.((number) => `${id}-${number}`, `${id}-label`) ?? (
-            <ol aria-labelledby={`${id}-label`} className="-mx-2">
+            <ol ref={onScreen} aria-labelledby={`${id}-label`} className="kazi-list -mx-2">
               {sources.map(({ title, href, detail }, index) => (
                 <li
                   key={index}

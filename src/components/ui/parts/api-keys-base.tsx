@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { Badge } from "../badge";
@@ -168,7 +169,7 @@ export function ApiKeysBase<Key extends ApiKey = ApiKey>({
           </div>
         </div>
       )}
-      <ul className="m-0 list-none p-0">
+      <ul ref={onScreen} className="kazi-list m-0 list-none p-0">
         {keys.map((key) => {
           const { status = "active" } = key;
           const [tone, word] = stands[status];

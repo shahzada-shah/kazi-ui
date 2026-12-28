@@ -191,8 +191,9 @@ function List({ named, rows, marked, off, onMark, onAll, onMove, onKey }: ListPr
   return (
     <div
       ref={box}
-      role="listbox"
-      aria-multiselectable
+      // A list with nothing in it is no list to choose from.
+      role={rows.length ? "listbox" : "group"}
+      aria-multiselectable={rows.length ? true : undefined}
       aria-labelledby={named}
       tabIndex={rows.length ? undefined : 0}
       onKeyDown={keys}

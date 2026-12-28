@@ -1,5 +1,6 @@
 "use client";
 
+import { onScreen } from "@/lib/on-screen";
 import { useId, useState, type ComponentProps, type ReactNode } from "react";
 import { useToday } from "@/hooks/use-today";
 import { cn } from "@/lib/cn";
@@ -146,7 +147,7 @@ export function NoticeBase({
                 {group.name}
               </p>
             )}
-            <ul role="list" className="m-0 list-none p-0">
+            <ul ref={onScreen} role="list" className="kazi-list m-0 list-none p-0">
               {group.items.map((item) => {
                 const press = {
                   "data-item": item.id,
