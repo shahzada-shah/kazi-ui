@@ -1,6 +1,6 @@
 {
   "name": "kazi-ui",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "description": "React components with some life in them.",
   "keywords": ["react", "react-components", "component-library", "ui", "tailwindcss", "dark-mode", "accessibility", "calendar", "date-picker", "dropdown", "icons", "svg-icons"],
   "license": "MIT",

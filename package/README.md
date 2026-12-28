@@ -4,27 +4,25 @@
 
 285 React components and 333 icons that share one set of colors, corners and motion. They work in light and dark, from the keyboard, and with a screen reader. Style them with a few props or with your own Tailwind classes.
 
-| | | |
-| :--- | :--- | ---: |
-| [Actions](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#actions) | Buttons, and the menus and bars around them. | 22 |
-| [Forms](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#forms) | Fields, pickers and switches. | 40 |
-| [Date and time](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#date-and-time) | Calendars, schedules and times of day. | 9 |
-| [Navigation](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#navigation) | Sidebars, tabs, menus and links between pages. | 16 |
-| [Overlays](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#overlays) | Dialogs, popovers, tooltips and tours. | 9 |
-| [Feedback](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#feedback) | Loading, progress, messages and empty pages. | 9 |
-| [Data](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#data) | Tables, lists, charts and numbers. | 32 |
-| [Layout](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#layout) | Cards, panels, grids and frames for an app. | 14 |
-| [Media](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#media) | Images, sound and video. | 17 |
-| [Motion](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#motion) | Text and views that move when they change. | 9 |
-| [Touch](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#touch) | Swipes, each with a button that does the same. | 2 |
-| [Chat](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#chat) | Messages, prompts and what an assistant shows. | 17 |
-| [Pickers](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#pickers) | Emoji, icons and seats. | 3 |
-| [Files and polls](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#files-and-polls) | Attachments, previews, polls and brackets. | 10 |
-| [Collaboration](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#collaboration) | Comments, sharing and who is online. | 3 |
-| [Code](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#code) | Source, diffs, logs and JSON. | 6 |
-| [Agents](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#agents) | Plans, runs, approvals and costs. | 24 |
-| [Commerce](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#commerce) | Prices, carts, invoices and orders. | 13 |
-| [Settings](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#settings) | Keys, permissions, webhooks and team pages. | 30 |
+- **[Actions](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#actions)** (22): buttons, and the menus and bars around them.
+- **[Forms](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#forms)** (40): fields, pickers and switches.
+- **[Date and time](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#date-and-time)** (9): calendars, schedules and times of day.
+- **[Navigation](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#navigation)** (16): sidebars, tabs, menus and links between pages.
+- **[Overlays](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#overlays)** (9): dialogs, popovers, tooltips and tours.
+- **[Feedback](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#feedback)** (9): loading, progress, messages and empty pages.
+- **[Data](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#data)** (32): tables, lists, charts and numbers.
+- **[Layout](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#layout)** (14): cards, panels, grids and frames for an app.
+- **[Media](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#media)** (17): images, sound and video.
+- **[Motion](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#motion)** (9): text and views that move when they change.
+- **[Touch](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#touch)** (2): swipes, each with a button that does the same.
+- **[Chat](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#chat)** (17): messages, prompts and what an assistant shows.
+- **[Pickers](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#pickers)** (3): emoji, icons and seats.
+- **[Files and polls](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#files-and-polls)** (10): attachments, previews, polls and brackets.
+- **[Collaboration](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#collaboration)** (3): comments, sharing and who is online.
+- **[Code](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#code)** (6): source, diffs, logs and JSON.
+- **[Agents](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#agents)** (24): plans, runs, approvals and costs.
+- **[Commerce](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#commerce)** (13): prices, carts, invoices and orders.
+- **[Settings](https://github.com/shahzada-shah/kazi-ui/blob/main/docs/README.md#settings)** (30): keys, permissions, webhooks and team pages.
 
 ## Install
 

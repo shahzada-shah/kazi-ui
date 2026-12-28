@@ -2,6 +2,12 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a new middle number can change how something is used.
 
+## 0.4.4
+
+Fixed:
+
+- The README lists the groups of components as a plain list instead of a table. Nothing in the code changed
+
 ## 0.4.3
 
 Fixed:
